@@ -5,6 +5,7 @@ import {
   RenderJob,
   RenderScene,
 } from '../types/renderManifest';
+import { speakNarration, stopSpeech } from '../utils/speechAudio';
 import {
   AlertCircle,
   Camera,
@@ -97,6 +98,7 @@ export const StoryPlayerModal: React.FC<StoryPlayerModalProps> = ({
   useEffect(() => {
     if (!isOpen) {
       setIsPlaying(false);
+      stopSpeech();
       if (voiceAudioRef.current) voiceAudioRef.current.pause();
       if (bgmAudioRef.current) bgmAudioRef.current.pause();
       return;
@@ -106,6 +108,10 @@ export const StoryPlayerModal: React.FC<StoryPlayerModalProps> = ({
     setCurrentSceneIndex(0);
     setSceneElapsedTime(0);
     lastTimestampRef.current = null;
+
+    stopSpeech();
+    const script = captions.words?.map((w) => w.word).join(' ') || job.title;
+    speakNarration(script, 1.05);
 
     if (voiceAudioRef.current) {
       voiceAudioRef.current.currentTime = 0;
@@ -170,10 +176,14 @@ export const StoryPlayerModal: React.FC<StoryPlayerModalProps> = ({
   const togglePlay = () => {
     if (isPlaying) {
       setIsPlaying(false);
+      stopSpeech();
       voiceAudioRef.current?.pause();
       bgmAudioRef.current?.pause();
     } else {
       setIsPlaying(true);
+      stopSpeech();
+      const script = captions.words?.map((w) => w.word).join(' ') || job.title;
+      speakNarration(script, 1.05);
       voiceAudioRef.current?.play().catch(() => {});
       bgmAudioRef.current?.play().catch(() => {});
     }
@@ -458,15 +468,15 @@ export const StoryPlayerModal: React.FC<StoryPlayerModalProps> = ({
 
             {/* 6. Dynamic Kinetic Captions in 9:16 Safe Zone (Above TikTok Bottom Bar) */}
             {activeChunk && (
-              <div className="absolute bottom-28 left-4 right-14 z-40 flex flex-wrap items-center justify-center gap-2 text-center pointer-events-none">
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1.5 bg-black/60 backdrop-blur-md rounded-2xl border border-white/10 shadow-2xl">
+              <div className="absolute bottom-28 left-4 right-14 z-40 flex flex-wrap items-center justify-center gap-3 text-center pointer-events-none">
+                <div className="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 bg-black/65 backdrop-blur-md rounded-2xl border border-white/10 shadow-2xl">
                   {activeChunk.words.map((w, idx) => {
                     const isActive =
                       globalElapsedSec >= w.startSec && globalElapsedSec < w.endSec;
                     return (
                       <span
                         key={idx}
-                        className={`font-black uppercase tracking-wider text-sm transition-all duration-100 ${
+                        className={`font-black uppercase tracking-wider text-sm transition-all duration-100 mx-2 inline-block ${
                           isActive
                             ? 'text-amber-400 scale-110 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]'
                             : 'text-white/90'

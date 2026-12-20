@@ -25,6 +25,7 @@ import { StoryPlayerModal } from './components/StoryPlayerModal';
 import { loadActiveDraft, saveDraft } from './data/draftsStorage';
 import { PRESET_JOBS } from './data/samplePresets';
 import { RenderJob, UserSettings } from './types/renderManifest';
+import { speakNarration, stopSpeech } from './utils/speechAudio';
 import {
   AlertCircle,
   Camera,
@@ -147,6 +148,60 @@ export default function App() {
     }
   };
 
+  // Synchronize Live Remotion Monitor (9:16) Play/Pause with SpeechSynthesis
+  useEffect(() => {
+    let cleanupListeners: (() => void) | null = null;
+
+    const setupPlayerEvents = () => {
+      const player = playerRef.current;
+      if (!player) return;
+
+      const scriptText =
+        job.captions.words && job.captions.words.length > 0
+          ? job.captions.words.map((w) => w.word).join(' ')
+          : job.title || 'Welcome to LoopReel Studio';
+
+      const onPlay = () => {
+        stopSpeech();
+        speakNarration(scriptText, 1.05);
+      };
+
+      const onPause = () => {
+        stopSpeech();
+      };
+
+      const onSeeked = () => {
+        stopSpeech();
+      };
+
+      const onEnded = () => {
+        stopSpeech();
+      };
+
+      player.addEventListener('play', onPlay);
+      player.addEventListener('pause', onPause);
+      player.addEventListener('seeked', onSeeked);
+      player.addEventListener('ended', onEnded);
+
+      cleanupListeners = () => {
+        player.removeEventListener('play', onPlay);
+        player.removeEventListener('pause', onPause);
+        player.removeEventListener('seeked', onSeeked);
+        player.removeEventListener('ended', onEnded);
+        stopSpeech();
+      };
+    };
+
+    setupPlayerEvents();
+    const timeout = setTimeout(setupPlayerEvents, 300);
+
+    return () => {
+      clearTimeout(timeout);
+      cleanupListeners?.();
+      stopSpeech();
+    };
+  }, [job]);
+
   const openAutoPostFromRender = (videoUrl: string, coverUrl: string) => {
     setAutoPostData({ videoUrl, coverUrl });
   };
@@ -159,10 +214,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-200">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden max-w-[100vw] w-full">
       {/* Top Application Header */}
-      <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-40 overflow-x-hidden w-full">
+        <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-x-hidden">
           {/* Logo & Branding */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-black">
@@ -258,7 +313,7 @@ export default function App() {
       </header>
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start overflow-x-hidden">
         {/* Left Column (7 cols): Studio Controls & Review Queue */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {/* Job Title & Specs Bar */}

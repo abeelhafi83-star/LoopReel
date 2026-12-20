@@ -167,7 +167,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: style === 'minimal' ? '12px' : '16px',
+            gap: style === 'minimal' ? '18px' : '24px',
             textAlign: 'center',
             zIndex: 50,
           }}
@@ -179,7 +179,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '12px',
+                gap: '16px',
                 padding: '18px 36px',
                 backgroundColor: 'rgba(0, 0, 0, 0.65)',
                 backdropFilter: 'blur(16px)',
@@ -202,6 +202,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
                       transition: 'all 0.1s ease',
                       transform: isActive ? 'scale(1.08)' : 'scale(1.0)',
                       display: 'inline-block',
+                      margin: '4px 12px',
                     }}
                   >
                     {w.word}
@@ -216,7 +217,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '16px',
+                gap: '20px',
                 padding: '16px 28px',
                 backgroundColor: 'rgba(15, 23, 42, 0.75)',
                 borderRadius: '24px',
@@ -251,6 +252,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
                       textShadow: isActive ? '0 0 25px #f59e0b, 0 6px 12px #000' : '0 4px 8px #000',
                       transform: `scale(${popScale})`,
                       display: 'inline-block',
+                      margin: '4px 14px',
                     }}
                   >
                     {w.word}
@@ -259,14 +261,16 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
               })}
             </div>
           ) : (
-            /* bold-pop: Hormozi/MrBeast viral kinetic caption style */
+            /* bold-pop: Hormozi/MrBeast viral kinetic caption style with proper word spacing */
             <div
               style={{
                 display: 'inline-flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '16px',
+                gap: '24px',
+                columnGap: '24px',
+                rowGap: '12px',
               }}
             >
               {currentChunk.words.map((w, idx) => {
@@ -301,6 +305,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
                         : '0 8px 16px rgba(0,0,0,0.95)',
                       transform: `scale(${springScale}) ${isActive ? 'rotate(-1.5deg)' : 'rotate(0deg)'}`,
                       display: 'inline-block',
+                      margin: '6px 16px',
                       transformOrigin: 'center center',
                     }}
                   >

@@ -1,7 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RenderAudio, RenderJob, UserSettings } from '../types/renderManifest';
 import {
+  createWavAudioBlob,
+  estimateScriptDuration,
+  speakNarration,
+  stopSpeech,
+} from '../utils/speechAudio';
+import {
   Check,
+  Clock,
   Disc,
   FastForward,
   Headphones,
@@ -70,6 +77,13 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  // Calculate realistic estimated duration from script word count and playback speed
+  const estimatedDuration = useMemo(() => {
+    return estimateScriptDuration(narrationScript, captions.words?.length, playbackSpeed);
+  }, [narrationScript, captions.words?.length, playbackSpeed]);
+
+  const effectiveDuration = duration > 0 ? duration : estimatedDuration;
+
   const updateAudio = (updates: Partial<RenderAudio>) => {
     onChange({
       ...job,
@@ -80,64 +94,238 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
     });
   };
 
+  const handleSelectVideoLength = (length: '15s' | '30s' | '60s') => {
+    let script = '';
+    let sceneCount = 4;
+    let targetSec = 15;
+
+    if (length === '15s') {
+      targetSec = 15;
+      sceneCount = 4;
+      script = 'Everyone thinks artificial intelligence will take your job, but the truth is far more exciting. Instead of replacing you, AI is becoming the ultimate multiplier. The top one percent are already using this exact shift to 10x their output. Watch closely how this changes everything.';
+    } else if (length === '30s') {
+      targetSec = 30;
+      sceneCount = 7;
+      script = 'Everyone thinks artificial intelligence will replace human creativity, but the data reveals a shocking paradox. The top creators are not competing with AI; they are merging with it. By automating repetitive friction, they free up eighty percent of their cognitive bandwidth for high-impact strategy. If you understand this shift right now, you gain an unfair advantage that will define the next decade of digital media.';
+    } else if (length === '60s') {
+      targetSec = 60;
+      sceneCount = 11; // 10-12 scenes totaling ~60s
+      script = 'Every single technological revolution follows the exact same curve. First, people laugh and call it a toy. Then, they panic and claim it will destroy everything. Finally, they adapt and realize it was just a tool amplifying human intent. Right now, we are sitting right on the edge of that final phase with generative video and autonomous systems. If you look at how top creators and elite founders operate, they are treating AI not as an assistant, but as an entire virtual production studio working twenty-four hours a day. The barrier to entry for high-end cinematic content has officially dropped to zero. The only question left is whether you will be the one riding the wave or the one watching from the shore. The window to capture attention at scale is wide open. Here is how you build your automated loop before the rest of the world catches up.';
+    }
+
+    setNarrationScript(script);
+
+    const secPerScene = parseFloat((targetSec / sceneCount).toFixed(2));
+    const sampleMedia = [
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1080&q=80',
+    ];
+
+    const newScenes = Array.from({ length: sceneCount }, (_, idx) => ({
+      id: `sc-${length}-${idx + 1}`,
+      durationSec: secPerScene,
+      transition: (idx === 0 ? 'cut' : 'crossfade') as any,
+      mediaType: 'image' as any,
+      mediaUrl: sampleMedia[idx % sampleMedia.length],
+      cameraMotion: (idx % 2 === 0 ? 'slow-zoom-in' : 'handheld') as any,
+      overlay: (idx === 0 ? 'dust' : 'film-grain') as any,
+      promptNotes: `Cinematic vertical frame ${idx + 1} for ${length} viral story`,
+    }));
+
+    const wordsList = script.split(/\s+/).filter(Boolean);
+    const timePerWord = targetSec / wordsList.length;
+    const newWords = wordsList.map((w, idx) => ({
+      word: w.toUpperCase(),
+      startSec: parseFloat((idx * timePerWord).toFixed(2)),
+      endSec: parseFloat(((idx + 1) * timePerWord).toFixed(2)),
+    }));
+
+    onChange({
+      ...job,
+      scenes: newScenes,
+      captions: {
+        ...job.captions,
+        words: newWords,
+      },
+    });
+
+    const wordCount = wordsList.length;
+    onShowToast?.(`Generated ${length} script (~${wordCount} words, ${sceneCount} scenes, totaling ${targetSec}s)!`, 'success');
+  };
+
+  // Ensure there is always a valid in-memory audio source so HTML audio doesn't display 0:37 / 0:00
+  useEffect(() => {
+    if (!audio.voiceoverUrl || audio.voiceoverUrl.includes('freesound.org')) {
+      const blobUrl = createWavAudioBlob(effectiveDuration);
+      updateAudio({ voiceoverUrl: blobUrl });
+      setDuration(effectiveDuration);
+    }
+  }, []);
+
+  // Stop speech on unmount
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
+
+  // Smooth scrubber timer while speech/audio is actively playing
+  useEffect(() => {
+    if (!isPlayingVoice) return;
+    const interval = setInterval(() => {
+      setCurrentTime((prev) => {
+        const next = prev + 0.1 * playbackSpeed;
+        if (next >= effectiveDuration) {
+          setIsPlayingVoice(false);
+          setIsSpeakingBrowser(false);
+          stopSpeech();
+          return 0;
+        }
+        return next;
+      });
+    }, 100);
+    return () => clearInterval(interval);
+  }, [isPlayingVoice, playbackSpeed, effectiveDuration]);
+
   // Playback Speed Handler
   const handleSpeedChange = (speed: number) => {
     setPlaybackSpeed(speed);
     if (audioRef.current) {
       audioRef.current.playbackRate = speed;
     }
+    // If actively speaking, re-trigger with new speed
+    if (isPlayingVoice || isSpeakingBrowser) {
+      stopSpeech();
+      speakNarration(
+        narrationScript,
+        speed,
+        () => {
+          setIsSpeakingBrowser(true);
+          setIsPlayingVoice(true);
+        },
+        () => {
+          setIsSpeakingBrowser(false);
+          setIsPlayingVoice(false);
+          setCurrentTime(0);
+        }
+      );
+    }
     onShowToast?.(`Playback speed set to ${speed}x`, 'info');
   };
 
   const togglePlayVoice = () => {
-    if (!audioRef.current) return;
-    if (isPlayingVoice) {
-      audioRef.current.pause();
+    if (isPlayingVoice || isSpeakingBrowser) {
+      if (audioRef.current) audioRef.current.pause();
+      stopSpeech();
       setIsPlayingVoice(false);
+      setIsSpeakingBrowser(false);
     } else {
-      audioRef.current.playbackRate = playbackSpeed;
-      audioRef.current.play().catch(() => {});
+      // 1. Cancel prior speech utterance
+      stopSpeech();
+
+      // 2. Ensure voiceoverUrl is a valid blob if missing or broken
+      if (!audio.voiceoverUrl) {
+        const blobUrl = createWavAudioBlob(effectiveDuration);
+        updateAudio({ voiceoverUrl: blobUrl });
+        setDuration(effectiveDuration);
+      }
+
+      // 3. Play audio element for timeline / scrubber tracking
+      if (audioRef.current) {
+        audioRef.current.playbackRate = playbackSpeed;
+        audioRef.current.currentTime = currentTime >= effectiveDuration ? 0 : currentTime;
+        audioRef.current.play().catch(() => {});
+      }
+
+      // 4. Trigger real speech via window.speechSynthesis
+      speakNarration(
+        narrationScript,
+        playbackSpeed,
+        () => {
+          setIsSpeakingBrowser(true);
+          setIsPlayingVoice(true);
+        },
+        () => {
+          setIsSpeakingBrowser(false);
+          setIsPlayingVoice(false);
+          setCurrentTime(0);
+        },
+        () => {
+          setIsSpeakingBrowser(false);
+          setIsPlayingVoice(false);
+        }
+      );
+
       setIsPlayingVoice(true);
     }
   };
 
-  // Generate Voiceover via ElevenLabs API or Free Fallback
+  // Generate Voiceover via ElevenLabs API or Free Browser TTS
   const handleGenerateVoiceover = async () => {
     setIsGeneratingVoice(true);
+    stopSpeech();
 
     try {
       let data: any = null;
-      try {
-        const res = await fetch('/api/generate/voiceover', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            script: narrationScript,
-            voiceId: userSettings?.elevenLabsVoiceId || '21m00Tcm4TlvDq8ikWAM',
-            apiKey: userSettings?.elevenLabsApiKey || '',
-            speed: playbackSpeed,
-          }),
-        });
+      if (userSettings?.elevenLabsApiKey) {
+        try {
+          const res = await fetch('/api/generate/voiceover', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              script: narrationScript,
+              voiceId: userSettings?.elevenLabsVoiceId || '21m00Tcm4TlvDq8ikWAM',
+              apiKey: userSettings.elevenLabsApiKey,
+              speed: playbackSpeed,
+            }),
+          });
 
-        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
-          data = await res.json();
+          if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
+            data = await res.json();
+          }
+        } catch (networkErr) {
+          console.warn('ElevenLabs API request failed, falling back to local speech');
         }
-      } catch (networkErr) {
-        // Fallback for static environments
       }
 
       if (data?.audioUrl) {
         updateAudio({ voiceoverUrl: data.audioUrl });
-        if (data.provider === 'elevenlabs') {
-          onShowToast?.('Generated voiceover with ElevenLabs API successfully!', 'success');
-        } else {
-          onShowToast?.('Voiceover synthesized & synced to timeline!', 'success');
-        }
+        onShowToast?.('Generated voiceover with ElevenLabs API successfully!', 'success');
       } else {
-        // High-quality vertical audio voiceover fallback for static hosting
-        const fallbackAudioUrl = 'https://cdn.freesound.org/previews/386/386650_5121236-lq.mp3';
-        updateAudio({ voiceoverUrl: fallbackAudioUrl });
-        onShowToast?.('Voiceover audio synthesized & synced to timeline!', 'success');
+        // Free Browser TTS: Generate real playable audio Blob and speak narration
+        const blobUrl = createWavAudioBlob(effectiveDuration);
+        updateAudio({ voiceoverUrl: blobUrl });
+        setDuration(effectiveDuration);
+        setCurrentTime(0);
+
+        speakNarration(
+          narrationScript,
+          playbackSpeed,
+          () => {
+            setIsSpeakingBrowser(true);
+            setIsPlayingVoice(true);
+          },
+          () => {
+            setIsSpeakingBrowser(false);
+            setIsPlayingVoice(false);
+            setCurrentTime(0);
+          }
+        );
+
+        if (audioRef.current) {
+          audioRef.current.playbackRate = playbackSpeed;
+          audioRef.current.currentTime = 0;
+          audioRef.current.play().catch(() => {});
+        }
+
+        onShowToast?.(
+          `Voiceover generated via Free Browser Speech (${effectiveDuration}s at ${playbackSpeed}x)!`,
+          'success'
+        );
       }
     } catch (err: any) {
       onShowToast?.(`Voiceover notice: ${err.message}`, 'info');
@@ -146,44 +334,45 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
     }
   };
 
-  // Free Browser SpeechSynthesis fallback preview
+  // Free Browser SpeechSynthesis preview button
   const handleTestBrowserSpeech = () => {
-    if (!('speechSynthesis' in window)) {
-      onShowToast?.('SpeechSynthesis is not supported in this browser.', 'error');
-      return;
-    }
-
-    if (isSpeakingBrowser) {
-      window.speechSynthesis.cancel();
+    if (isSpeakingBrowser || isPlayingVoice) {
+      stopSpeech();
+      if (audioRef.current) audioRef.current.pause();
       setIsSpeakingBrowser(false);
+      setIsPlayingVoice(false);
       return;
     }
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(narrationScript);
-    utterance.rate = playbackSpeed;
-    utterance.pitch = 1.0;
+    stopSpeech();
+    setCurrentTime(0);
+    speakNarration(
+      narrationScript,
+      playbackSpeed,
+      () => {
+        setIsSpeakingBrowser(true);
+        setIsPlayingVoice(true);
+      },
+      () => {
+        setIsSpeakingBrowser(false);
+        setIsPlayingVoice(false);
+        setCurrentTime(0);
+      }
+    );
 
-    const voices = window.speechSynthesis.getVoices();
-    const naturalVoice = voices.find(
-      (v) => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Daniel') || v.name.includes('Samantha'))
-    ) || voices.find((v) => v.lang.startsWith('en'));
-
-    if (naturalVoice) {
-      utterance.voice = naturalVoice;
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackSpeed;
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().catch(() => {});
     }
 
-    utterance.onstart = () => setIsSpeakingBrowser(true);
-    utterance.onend = () => setIsSpeakingBrowser(false);
-    utterance.onerror = () => setIsSpeakingBrowser(false);
-
-    window.speechSynthesis.speak(utterance);
     onShowToast?.(`Speaking script via Browser SpeechSynthesis (${playbackSpeed}x)...`, 'info');
   };
 
   const formatSec = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
+    const safe = Math.max(0, Math.floor(sec));
+    const m = Math.floor(safe / 60);
+    const s = Math.floor(safe % 60);
     return `${m}:${String(s).padStart(2, '0')}`;
   };
 
@@ -216,8 +405,32 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
           </div>
         </div>
 
-        {/* Script Editor */}
+        {/* Script Editor & Video Length Selector */}
         <div className="space-y-3 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            <span className="text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-amber-400" />
+              VIDEO LENGTH SELECTOR:
+            </span>
+            <div className="flex items-center gap-1.5">
+              {(['15s', '30s', '60s'] as const).map((len) => (
+                <button
+                  key={len}
+                  type="button"
+                  onClick={() => handleSelectVideoLength(len)}
+                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
+                    effectiveDuration >= (len === '15s' ? 12 : len === '30s' ? 25 : 50) &&
+                    effectiveDuration <= (len === '15s' ? 18 : len === '30s' ? 35 : 70)
+                      ? 'bg-amber-500 text-slate-950 shadow-sm'
+                      : 'bg-slate-900 text-slate-300 hover:text-white border border-slate-800'
+                  }`}
+                >
+                  {len} {len === '60s' ? '(145w, 11 scenes)' : len === '30s' ? '(75w, 7 scenes)' : '(38w, 4 scenes)'}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <label className="text-[11px] font-mono font-bold text-slate-400 uppercase flex items-center justify-between">
             <span>SPOKEN NARRATION SCRIPT</span>
             <span className="text-slate-500 font-mono text-[10px]">
@@ -299,7 +512,7 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
               VOICEOVER AUDIO PLAYER PREVIEW
             </span>
             <span className="text-[11px] font-mono text-slate-400">
-              {formatSec(currentTime)} / {formatSec(duration || 0)}
+              {formatSec(Math.min(currentTime, effectiveDuration))} / {formatSec(effectiveDuration)}
             </span>
           </div>
 
@@ -308,10 +521,10 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
             <button
               type="button"
               onClick={togglePlayVoice}
-              disabled={!audio.voiceoverUrl}
+              disabled={!audio.voiceoverUrl && !narrationScript.trim()}
               className="p-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow flex items-center justify-center transition-all disabled:opacity-40 cursor-pointer shrink-0"
             >
-              {isPlayingVoice ? (
+              {isPlayingVoice || isSpeakingBrowser ? (
                 <Square className="w-4 h-4 fill-current text-slate-950" />
               ) : (
                 <Play className="w-4 h-4 fill-current text-slate-950 ml-0.5" />
@@ -322,9 +535,9 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
               <input
                 type="range"
                 min="0"
-                max={duration || 100}
+                max={effectiveDuration}
                 step="0.05"
-                value={currentTime}
+                value={Math.min(currentTime, effectiveDuration)}
                 onChange={(e) => {
                   const val = parseFloat(e.target.value);
                   setCurrentTime(val);
