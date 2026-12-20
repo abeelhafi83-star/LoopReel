@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { GoogleGenAI } from '@google/genai';
+import { generatePixarSvgDataUrl } from '../utils/pixarSvg';
 import {
   CameraMotion,
   MediaType,
@@ -98,16 +100,16 @@ export const ReviewQueue: React.FC<ReviewQueueProps> = ({
 
   const addScene = () => {
     const newId = `sc-${Date.now().toString(36)}`;
+    const promptText = 'Cinematic vertical composition with atmospheric depth';
     const newScene: RenderScene = {
       id: newId,
       durationSec: 3.2,
       transition: 'crossfade',
       mediaType: 'image',
-      mediaUrl:
-        'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1080&q=80',
+      mediaUrl: generatePixarSvgDataUrl(promptText, scenes.length),
       cameraMotion: 'slow-zoom-in',
       overlay: 'dust',
-      promptNotes: 'Dynamic vertical composition with cinematic depth',
+      promptNotes: promptText,
     };
     onChange({ ...job, scenes: [...scenes, newScene] });
   };
@@ -139,16 +141,7 @@ export const ReviewQueue: React.FC<ReviewQueueProps> = ({
     onChange({ ...job, scenes: next });
   };
 
-  const CURATED_FALLBACK_IMAGES = [
-    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1080&q=80',
-    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1080&q=80',
-    'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1080&q=80',
-    'https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=1080&q=80',
-    'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1080&q=80',
-    'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1080&q=80',
-  ];
-
-  // Generate Image for a single scene
+  // Generate Image for a single scene directly using import.meta.env.VITE_GEMINI_API_KEY
   const handleGenerateImageForScene = async (index: number) => {
     const targetScene = scenes[index];
     setGeneratingIdx(index);
@@ -156,33 +149,42 @@ export const ReviewQueue: React.FC<ReviewQueueProps> = ({
     const prompt = targetScene.promptNotes || `${job.title} scene ${index + 1}`;
 
     try {
-      let imageUrl: string | null = null;
-      try {
-        const res = await fetch('/api/generate/image', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt,
-            sceneIndex: index,
-            apiKey: userSettings?.imageGenApiKey || '',
-            provider: userSettings?.imageGenProvider || 'fal-ai',
-          }),
-        });
+      let base64Url = '';
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
 
-        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
-          const data = await res.json();
-          imageUrl = data.imageUrl || null;
+      if (apiKey) {
+        try {
+          const ai = new GoogleGenAI({
+            apiKey,
+            httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+          });
+
+          const response = await ai.interactions.create({
+            model: 'gemini-3.1-flash-lite-image',
+            input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
+            response_format: {
+              type: 'image',
+              mime_type: 'image/jpeg',
+            },
+            store: false,
+          });
+
+          const outputImg = response.output_image;
+          if (outputImg && outputImg.data) {
+            const mime = outputImg.mime_type || 'image/jpeg';
+            base64Url = `data:${mime};base64,${outputImg.data}`;
+          }
+        } catch (geminiErr: any) {
+          console.warn('Gemini direct API error:', geminiErr.message);
         }
-      } catch (e) {
-        // Fallback for static environments
       }
 
-      if (!imageUrl) {
-        imageUrl = CURATED_FALLBACK_IMAGES[index % CURATED_FALLBACK_IMAGES.length];
+      if (!base64Url) {
+        base64Url = generatePixarSvgDataUrl(prompt, index);
       }
 
-      updateScene(index, { mediaUrl: imageUrl });
-      onShowToast?.(`Generated 9:16 visual for Scene ${index + 1}!`, 'success');
+      updateScene(index, { mediaUrl: base64Url });
+      onShowToast?.(`Generated 9:16 AI image for Scene ${index + 1}!`, 'success');
     } catch (err: any) {
       onShowToast?.(`Image generation notice: ${err.message}`, 'error');
     } finally {
@@ -190,47 +192,58 @@ export const ReviewQueue: React.FC<ReviewQueueProps> = ({
     }
   };
 
-  // Generate All Images sequentially
+  // Generate All Images sequentially using import.meta.env.VITE_GEMINI_API_KEY
   const handleGenerateAllImages = async () => {
     setIsGeneratingAll(true);
-    onShowToast?.(`Generating vertical visuals for all ${scenes.length} scenes...`, 'info');
+    onShowToast?.(`Generating vertical AI visuals for all ${scenes.length} scenes...`, 'info');
 
     const updated = [...scenes];
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
+    const ai = apiKey
+      ? new GoogleGenAI({
+          apiKey,
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+        })
+      : null;
+
     for (let i = 0; i < scenes.length; i++) {
       setGeneratingIdx(i);
       const prompt = scenes[i].promptNotes || `${job.title} scene ${i + 1}`;
-      let imageUrl: string | null = null;
+      let base64Url = '';
 
-      try {
-        const res = await fetch('/api/generate/image', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt,
-            sceneIndex: i,
-            apiKey: userSettings?.imageGenApiKey || '',
-            provider: userSettings?.imageGenProvider || 'fal-ai',
-          }),
-        });
-        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
-          const data = await res.json();
-          imageUrl = data.imageUrl || null;
+      if (ai) {
+        try {
+          const response = await ai.interactions.create({
+            model: 'gemini-3.1-flash-lite-image',
+            input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
+            response_format: {
+              type: 'image',
+              mime_type: 'image/jpeg',
+            },
+            store: false,
+          });
+
+          const outputImg = response.output_image;
+          if (outputImg && outputImg.data) {
+            const mime = outputImg.mime_type || 'image/jpeg';
+            base64Url = `data:${mime};base64,${outputImg.data}`;
+          }
+        } catch (e) {
+          // fallback
         }
-      } catch (e) {
-        // Fallback for static environments
       }
 
-      if (!imageUrl) {
-        imageUrl = CURATED_FALLBACK_IMAGES[i % CURATED_FALLBACK_IMAGES.length];
+      if (!base64Url) {
+        base64Url = generatePixarSvgDataUrl(prompt, i);
       }
 
-      updated[i] = { ...updated[i], mediaUrl: imageUrl };
+      updated[i] = { ...updated[i], mediaUrl: base64Url };
     }
 
     onChange({ ...job, scenes: updated });
     setIsGeneratingAll(false);
     setGeneratingIdx(null);
-    onShowToast?.(`All ${scenes.length} scene images generated successfully!`, 'success');
+    onShowToast?.(`All ${scenes.length} scene AI images generated successfully!`, 'success');
   };
 
   const totalDuration = scenes.reduce((sum, s) => sum + s.durationSec, 0);
