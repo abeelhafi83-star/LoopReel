@@ -1,0 +1,6 @@
+{
+  "name": "ViralLoop Studio - Video Rendering Pipeline",
+  "description": "Automated 9:16 vertical video rendering engine for ViralLoop Studio with Remotion composition, kinetic captions, camera motion, atmospheric overlays, and FFmpeg fallback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
