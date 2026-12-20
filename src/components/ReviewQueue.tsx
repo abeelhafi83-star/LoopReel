@@ -141,7 +141,7 @@ export const ReviewQueue: React.FC<ReviewQueueProps> = ({
     onChange({ ...job, scenes: next });
   };
 
-  // Generate Image for a single scene directly using import.meta.env.VITE_GEMINI_API_KEY
+  // Generate Image for a single scene using imagen-3.0-generate-002 and import.meta.env.VITE_GEMINI_API_KEY
   const handleGenerateImageForScene = async (index: number) => {
     const targetScene = scenes[index];
     setGeneratingIdx(index);
@@ -149,101 +149,97 @@ export const ReviewQueue: React.FC<ReviewQueueProps> = ({
     const prompt = targetScene.promptNotes || `${job.title} scene ${index + 1}`;
 
     try {
-      let base64Url = '';
       const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
-
-      if (apiKey) {
-        try {
-          const ai = new GoogleGenAI({
-            apiKey,
-            httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-          });
-
-          const response = await ai.interactions.create({
-            model: 'gemini-3.1-flash-lite-image',
-            input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
-            response_format: {
-              type: 'image',
-              mime_type: 'image/jpeg',
-            },
-            store: false,
-          });
-
-          const outputImg = response.output_image;
-          if (outputImg && outputImg.data) {
-            const mime = outputImg.mime_type || 'image/jpeg';
-            base64Url = `data:${mime};base64,${outputImg.data}`;
-          }
-        } catch (geminiErr: any) {
-          console.warn('Gemini direct API error:', geminiErr.message);
-        }
+      if (!apiKey) {
+        throw new Error('VITE_GEMINI_API_KEY is not configured in environment or Secrets.');
       }
 
-      if (!base64Url) {
-        base64Url = generatePixarSvgDataUrl(prompt, index);
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const response = await ai.interactions.create({
+        model: 'imagen-3.0-generate-002',
+        input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
+        response_format: {
+          type: 'image',
+          mime_type: 'image/jpeg',
+        },
+        store: false,
+      });
+
+      const outputImg = response.output_image;
+      if (!outputImg || !outputImg.data) {
+        throw new Error('Imagen API returned no image data in the response.');
       }
+
+      const mime = outputImg.mime_type || 'image/jpeg';
+      const base64Url = `data:${mime};base64,${outputImg.data}`;
 
       updateScene(index, { mediaUrl: base64Url });
-      onShowToast?.(`Generated 9:16 AI image for Scene ${index + 1}!`, 'success');
+      onShowToast?.(`Generated real AI image for Scene ${index + 1} via imagen-3.0-generate-002!`, 'success');
     } catch (err: any) {
-      onShowToast?.(`Image generation notice: ${err.message}`, 'error');
+      console.error('Exact Image Generation Error:', err);
+      onShowToast?.(`Image generation failed: ${err.message || err}`, 'error');
     } finally {
       setGeneratingIdx(null);
     }
   };
 
-  // Generate All Images sequentially using import.meta.env.VITE_GEMINI_API_KEY
+  // Generate All Images sequentially using imagen-3.0-generate-002
   const handleGenerateAllImages = async () => {
     setIsGeneratingAll(true);
-    onShowToast?.(`Generating vertical AI visuals for all ${scenes.length} scenes...`, 'info');
+    onShowToast?.(`Generating vertical AI visuals for all ${scenes.length} scenes using imagen-3.0-generate-002...`, 'info');
 
-    const updated = [...scenes];
     const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
-    const ai = apiKey
-      ? new GoogleGenAI({
-          apiKey,
-          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-        })
-      : null;
-
-    for (let i = 0; i < scenes.length; i++) {
-      setGeneratingIdx(i);
-      const prompt = scenes[i].promptNotes || `${job.title} scene ${i + 1}`;
-      let base64Url = '';
-
-      if (ai) {
-        try {
-          const response = await ai.interactions.create({
-            model: 'gemini-3.1-flash-lite-image',
-            input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
-            response_format: {
-              type: 'image',
-              mime_type: 'image/jpeg',
-            },
-            store: false,
-          });
-
-          const outputImg = response.output_image;
-          if (outputImg && outputImg.data) {
-            const mime = outputImg.mime_type || 'image/jpeg';
-            base64Url = `data:${mime};base64,${outputImg.data}`;
-          }
-        } catch (e) {
-          // fallback
-        }
-      }
-
-      if (!base64Url) {
-        base64Url = generatePixarSvgDataUrl(prompt, i);
-      }
-
-      updated[i] = { ...updated[i], mediaUrl: base64Url };
+    if (!apiKey) {
+      setIsGeneratingAll(false);
+      setGeneratingIdx(null);
+      onShowToast?.('Batch generation failed: VITE_GEMINI_API_KEY is not configured.', 'error');
+      return;
     }
 
-    onChange({ ...job, scenes: updated });
-    setIsGeneratingAll(false);
-    setGeneratingIdx(null);
-    onShowToast?.(`All ${scenes.length} scene AI images generated successfully!`, 'success');
+    try {
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const updated = [...scenes];
+      for (let i = 0; i < scenes.length; i++) {
+        setGeneratingIdx(i);
+        const prompt = scenes[i].promptNotes || `${job.title} scene ${i + 1}`;
+
+        const response = await ai.interactions.create({
+          model: 'imagen-3.0-generate-002',
+          input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
+          response_format: {
+            type: 'image',
+            mime_type: 'image/jpeg',
+          },
+          store: false,
+        });
+
+        const outputImg = response.output_image;
+        if (!outputImg || !outputImg.data) {
+          throw new Error(`Scene ${i + 1} failed: Imagen API returned no image data.`);
+        }
+
+        const mime = outputImg.mime_type || 'image/jpeg';
+        const base64Url = `data:${mime};base64,${outputImg.data}`;
+        updated[i] = { ...updated[i], mediaUrl: base64Url };
+      }
+
+      onChange({ ...job, scenes: updated });
+      onShowToast?.(`All ${scenes.length} scene AI images generated successfully!`, 'success');
+    } catch (err: any) {
+      console.error('Exact Batch Image Generation Error:', err);
+      onShowToast?.(`Batch image generation failed: ${err.message || err}`, 'error');
+    } finally {
+      setIsGeneratingAll(false);
+      setGeneratingIdx(null);
+    }
   };
 
   const totalDuration = scenes.reduce((sum, s) => sum + s.durationSec, 0);
