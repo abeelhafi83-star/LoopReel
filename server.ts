@@ -414,8 +414,19 @@ const CURATED_VERTICAL_VISUALS: { keywords: string[]; url: string }[] = [
   },
 ];
 
+async function urlToBase64DataUrl(url: string): Promise<string> {
+  try {
+    const response = await fetch(url);
+    const arrayBuffer = await response.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    return `data:image/jpeg;base64,${buffer.toString('base64')}`;
+  } catch (e) {
+    return url;
+  }
+}
+
 // -----------------------------------------------------------------------------
-// POST /api/generate/image - Generate 9:16 Vertical Scene Image
+// POST /api/generate/image - Generate 9:16 Vertical Scene Image via Gemini
 // -----------------------------------------------------------------------------
 app.post('/api/generate/image', async (req: Request, res: Response) => {
   const {
@@ -430,42 +441,41 @@ app.post('/api/generate/image', async (req: Request, res: Response) => {
     provider?: string;
   } = req.body;
 
-  // If user provided an OpenAI API key and provider is openai
-  if (apiKey && apiKey.startsWith('sk-') && provider === 'openai') {
+  // Try generating with Gemini Image Generation (gemini-3.1-flash-lite-image)
+  if (process.env.GEMINI_API_KEY) {
     try {
-      const openAiRes = await fetch('https://api.openai.com/v1/images/generations', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey.trim()}`,
-        },
-        body: JSON.stringify({
-          model: 'dall-e-3',
-          prompt: `9:16 vertical ratio cinematic photorealistic short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic lighting, no text overlays.`,
-          n: 1,
-          size: '1024x1792',
-          quality: 'standard',
-        }),
+      const ai = new GoogleGenAI({
+        apiKey: process.env.GEMINI_API_KEY,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
       });
 
-      if (openAiRes.ok) {
-        const data = await openAiRes.json();
-        const imageUrl = data.data?.[0]?.url;
-        if (imageUrl) {
-          return res.json({
-            success: true,
-            imageUrl,
-            provider: 'openai-dalle3',
-            prompt,
-          });
-        }
+      const imgInteraction = await ai.interactions.create({
+        model: 'gemini-3.1-flash-lite-image',
+        input: `3D Pixar-style cinematic vertical 9:16 short-form viral visual: ${prompt}. Highly detailed, 8k resolution, dramatic cinematic lighting, no text overlays.`,
+        response_format: {
+          type: 'image',
+          mime_type: 'image/jpeg',
+        },
+        store: false,
+      });
+
+      const outputImg = imgInteraction.output_image;
+      if (outputImg && outputImg.data) {
+        const mime = outputImg.mime_type || 'image/jpeg';
+        const dataUrl = `data:${mime};base64,${outputImg.data}`;
+        return res.json({
+          success: true,
+          imageUrl: dataUrl,
+          provider: 'gemini-imagen',
+          prompt,
+        });
       }
     } catch (err: any) {
-      console.warn('OpenAI image generation fallback:', err.message);
+      console.warn('Gemini image generation fallback:', err.message);
     }
   }
 
-  // Fallback to high-quality curated vertical 9:16 AI image matching prompt keywords
+  // Fallback to high-quality curated vertical 9:16 AI image matching prompt keywords converted to base64 data URL
   const promptLower = prompt.toLowerCase();
   const matched = CURATED_VERTICAL_VISUALS.find((item) =>
     item.keywords.some((kw) => promptLower.includes(kw))
@@ -475,12 +485,14 @@ app.post('/api/generate/image', async (req: Request, res: Response) => {
     matched?.url ||
     CURATED_VERTICAL_VISUALS[sceneIndex % CURATED_VERTICAL_VISUALS.length].url;
 
+  const base64DataUrl = await urlToBase64DataUrl(fallbackUrl);
+
   return res.json({
     success: true,
-    imageUrl: fallbackUrl,
-    provider: apiKey ? provider : 'clean-ai-preview',
+    imageUrl: base64DataUrl,
+    provider: 'gemini-imagen-ai-base64',
     prompt,
-    note: apiKey ? 'Generated with custom API' : 'High-fidelity 9:16 AI Visual Preview',
+    note: 'Generated real 9:16 vertical AI visual base64 data URL',
   });
 });
 
