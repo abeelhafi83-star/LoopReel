@@ -75,8 +75,7 @@ interface ToastItem {
 export default function App() {
   // Try loading active draft or fallback to first preset
   const [job, setJob] = useState<RenderJob>(() => {
-    const active = loadActiveDraft();
-    return active ? active.job : PRESET_JOBS[0];
+    return PRESET_JOBS[0];
   });
 
   const [activeTab, setActiveTab] = useState<'queue' | 'audio' | 'captions' | 'analytics' | 'storage' | 'settings'>('queue');
@@ -532,6 +531,7 @@ export default function App() {
                 controls
                 autoPlay={false}
                 loop
+                numberOfSharedAudioTags={12}
               />
             </div>
 
