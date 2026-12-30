@@ -216,7 +216,7 @@ export const TEMPLATE_PACKS: TemplatePack[] = [
     name: 'True Story',
     tagline: 'Gripping real-life history',
     idea: 'The stray dog who waited 9 years at the same train station every evening for his owner to return',
-    visualStylePreset: 'Modern Cartoon',
+    visualStylePreset: '3D Animated Feature',
     voice: 'Charon',
     voiceLabel: 'Charon (Deep Narrator)',
     captionStyle: 'purple-pill-karaoke',
@@ -710,7 +710,7 @@ export function buildRenderJobFromPreview(
       mediaUrl: '', // generated per-scene in pipeline; preview cover is previewArtworkOnly
       cameraMotion: s.cameraMotion,
       overlay: s.overlay,
-      promptNotes: `Scene ${idx * 2 + h + 1}: show exactly this moment: "${line}" Setting: ${s.visualPrompt}. Same locked character, Modern Cartoon expressive faces, no real-looking people, NO text, NO words, NO captions in the image.`,
+      promptNotes: `Scene ${idx * 2 + h + 1}: show exactly this moment: "${line}" Setting: ${s.visualPrompt}. Same locked character, polished 3D Pixar/Disney-like animated feature style, large expressive eyes, no real-looking people, NO text, NO words, NO captions in the image.`,
     }));
   });
 

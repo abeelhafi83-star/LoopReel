@@ -61,6 +61,15 @@ export interface ViralSkitTemplate {
 
 export const VIRAL_ART_STYLES: ViralArtStyle[] = [
   {
+    id: '3d-pixar',
+    label: '3D Pixar',
+    labelEs: '3D Pixar',
+    tagline: 'Polished 3D Pixar/Disney feature animation',
+    taglineEs: 'Animación 3D pulida estilo película Pixar/Disney',
+    recommendedForTrueAi: true,
+    promptSuffix: 'polished 3D Pixar/Disney-like animated feature film frame, soft rounded stylized characters with large expressive eyes, smooth subsurface skin and fur, detailed hair, warm cinematic lighting with gentle rim light, rich depth of field, premium family-animation quality, stylized animated characters only, no real-looking people, no photorealistic faces, vertical 9:16, no text, no watermarks, no logos.',
+  },
+  {
     id: 'modern-cartoon',
     label: 'Modern Cartoon',
     labelEs: 'Caricatura Moderna',
@@ -89,16 +98,6 @@ export const VIRAL_ART_STYLES: ViralArtStyle[] = [
     recommendedForTrueAi: true,
     promptSuffix:
       'hyper-realistic 8K IMAX cinema photography, dramatic golden-teal volumetric lighting, natural physics and textures, shallow depth of field, vertical 9:16, no text, no watermarks, no logos.',
-  },
-  {
-    id: '3d-pixar',
-    label: '3D Pixar',
-    labelEs: '3D Pixar',
-    tagline: 'Glossy 3D feature animation',
-    taglineEs: 'Animación 3D brillante estilo película',
-    recommendedForTrueAi: true,
-    promptSuffix:
-      'vibrant glossy 3D animated feature film aesthetic, warm golden rim lighting, rich subsurface scattering, expressive stylized characters, crisp detail, vertical 9:16, no text, no watermarks, no logos.',
   },
   {
     id: 'anime',

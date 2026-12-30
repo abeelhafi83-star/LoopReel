@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BRILLIANT_SYMPHONY_PATH } from '../lib/brilliantSymphony';
 import { Player, PlayerRef } from '@remotion/player';
 import { FacelessVideo } from '../remotion/FacelessVideo';
 import { DraftProject, RenderJob, UserSettings } from './types/renderManifest';
@@ -2668,15 +2669,15 @@ export function App() {
           setJob(
             ensureJobPreviewArtwork({
               ...rebuilt,
-              // Keep the user's current style choice; default is Modern Cartoon.
+              // Keep the user's current style choice; default is polished 3D Animated Feature.
               viralStyleId: job.viralStyleId || 'modern-cartoon',
-              visualStylePreset: job.visualStylePreset || 'Modern Cartoon',
+              visualStylePreset: job.visualStylePreset || '3D Animated Feature',
               storyFormat: 'default',
               audio: {
                 ...rebuilt.audio,
                 voiceName: job.audio.voiceName || rebuilt.audio.voiceName,
                 backgroundMusicUrl:
-                  job.audio.backgroundMusicUrl || '/assets/music/brilliant-symphony-strings.mp3',
+                  job.audio.backgroundMusicUrl || BRILLIANT_SYMPHONY_PATH,
                 musicVolume: job.audio.musicVolume ?? 0.2,
                 voiceoverUrl: '',
               },
@@ -2689,7 +2690,7 @@ export function App() {
           );
           savePendingIdea({
             ...preview,
-            visualStylePreset: job.visualStylePreset || 'Modern Cartoon',
+            visualStylePreset: job.visualStylePreset || '3D Animated Feature',
           });
         }
       }

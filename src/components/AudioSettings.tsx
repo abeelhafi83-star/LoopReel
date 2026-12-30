@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
 import { CaptionWord, RenderAudio, RenderJob, UserSettings } from '../types/renderManifest';
 import {
   createPreviewVoiceoverWavBlobUrl,
@@ -43,7 +44,7 @@ interface AudioSettingsProps {
   onPreferredStoryLengthChange?: (length: '15s' | '30s' | '60s') => void;
 }
 
-export const DEFAULT_EMOTIONAL_MUSIC_URL = '/assets/music/brilliant-symphony-strings.mp3';
+export const DEFAULT_EMOTIONAL_MUSIC_URL = BRILLIANT_SYMPHONY_PATH;
 export const DEFAULT_SYMPHONY_VOLUME = 0.2;
 const MAX_UPLOAD_AUDIO_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -67,7 +68,7 @@ export const STOCK_MUSIC: StockMusicTrack[] = [
     name: 'Brilliant Symphony Strings (Heart Touching)',
     nameEs: 'Sinfonía de Cuerdas Brillante (Conmovedora)',
     nameAr: 'سيمفونية وتريات مؤثرة (تلامس القلب)',
-    url: '/assets/music/brilliant-symphony-strings.mp3',
+    url: BRILLIANT_SYMPHONY_PATH,
     genre: 'Symphony / Strings',
     genreEs: 'Sinfonía / Cuerdas',
     genreAr: 'سيمفونية / وتريات',

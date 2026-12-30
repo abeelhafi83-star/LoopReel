@@ -197,7 +197,7 @@ const DEFAULT_LANES: Record<DailyLaneId, DailyLaneMeta> = {
     code: 'A',
     name: 'Wholesome History: Moments That Melt You',
     shortName: 'Wholesome History',
-    subtitle: '60–70s · Modern Cartoon · Zephyr Warm VO · Purple Pill · Symphony 20%',
+    subtitle: '60–70s · 3D Pixar/Disney · Zephyr Warm VO · Purple Pill · Symphony 20%',
     details:
       'Locked expressive cartoon character, "Did you know...?" 2s hook, fast emotional beats, surprise return ending & silent 2s end card. Ready Queue · Pending Owner Approval.',
     creditCost: 12,
@@ -207,7 +207,7 @@ const DEFAULT_LANES: Record<DailyLaneId, DailyLaneMeta> = {
     sfxEnabled: true,
     voiceName: 'Zephyr',
     captionStyle: 'purple-pill-karaoke',
-    visualStyle: 'Modern Cartoon',
+    visualStyle: '3D Animated Feature',
     fullAnimatedVideo: false,
   },
   'silent-skits': {

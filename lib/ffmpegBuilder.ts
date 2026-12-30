@@ -83,7 +83,7 @@ export function buildFFmpegScript(job: RenderJob): FFmpegPreviewResult {
   const fadeStart = Math.max(0, audioEndSec - 1.5).toFixed(2);
   if (useBgm) {
     filterParts.push(
-      `[${bgmIdx}:a]volume=${Math.min(0.55, bgmVol * 1.9).toFixed(2)},atrim=0:${audioEndSec.toFixed(2)},afade=t=out:st=${fadeStart}:d=1.5,apad=whole_dur=${totalDurationSec.toFixed(2)}[bgm]`,
+      `[${bgmIdx}:a]volume=${Math.min(0.4, bgmVol).toFixed(2)},atrim=0:${audioEndSec.toFixed(2)},afade=t=out:st=${fadeStart}:d=1.5,apad=whole_dur=${totalDurationSec.toFixed(2)}[bgm]`,
       `[${voIdx}:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`
     );
   } else {

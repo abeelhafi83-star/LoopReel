@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
+import { BRILLIANT_SYMPHONY_PATH } from './brilliantSymphony.ts';
 import type {
   CameraMotion,
   CaptionWord,
@@ -982,7 +983,7 @@ Every scene's "narration" should combine sequentially to form the complete spoke
         /emotional|heart|touching|sad|hope|love|rescue|loyal|faithful|saved|mother|father|grandmother|grandfather|janitor|kitten|puppy|dog|cat|lynx|orphan|tear|miracle|family|promise/i.test(
           `${params.topic} ${safeTitle}`
         )
-          ? '/assets/music/brilliant-symphony-strings.mp3'
+          ? BRILLIANT_SYMPHONY_PATH
           : '/assets/music/cinematic-ambient.mp3',
       musicVolume: 0.2,
     },

@@ -1,4 +1,5 @@
 import { getOptionalAuthHeaders, recordAiUsageEvent } from '../data/aiUsageTracker';
+import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
 import type { CameraMotion, CaptionWord, RenderJob, RenderProgress, UserSettings } from '../types/renderManifest';
 import { headCheckMp4, MISSING_VIDEO_ERROR_MESSAGE } from './downloadMedia';
 import { watchServerJob } from './watchServerJob';
@@ -656,7 +657,7 @@ export async function runFullVideoPipeline(
       backgroundMusicUrl:
         currentJob.audio?.backgroundMusicUrl?.trim() ||
         ((currentJob.audio?.musicVolume ?? 0.2) > 0
-          ? '/assets/music/brilliant-symphony-strings.mp3'
+          ? BRILLIANT_SYMPHONY_PATH
           : ''),
       musicVolume: currentJob.audio?.musicVolume ?? 0.2,
     },

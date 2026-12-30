@@ -6,6 +6,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import type { AutoPostPayload, RenderJob, RenderProgress } from './src/types/renderManifest.ts';
 import { buildFFmpegScript } from './lib/ffmpegBuilder.ts';
+import { BRILLIANT_SYMPHONY_PATH } from './lib/brilliantSymphony.ts';
+import { BRILLIANT_SYMPHONY_DATA_URI } from './lib/brilliantSymphonyData.ts';
 import {
   buildCaptionWordsFromScript,
   checkSceneCharacterConsistency,
@@ -564,6 +566,25 @@ app.get('/api/health', (_req: Request, res: Response) => {
     ffmpeg: ffmpegStatus.ok,
   });
 });
+
+// Approved Brilliant Symphony (Option 3 orchestral): serve embedded bytes at
+// the stable asset path so previews/defaults never play the stale bundled file.
+let brilliantSymphonyBuffer: Buffer | null = null;
+app.get(BRILLIANT_SYMPHONY_PATH, (_req: Request, res: Response) => {
+  if (!brilliantSymphonyBuffer) {
+    const match = BRILLIANT_SYMPHONY_DATA_URI.match(/^data:([^;]+);base64,(.+)$/);
+    brilliantSymphonyBuffer = match ? Buffer.from(match[2], 'base64') : Buffer.alloc(0);
+  }
+  if (!brilliantSymphonyBuffer.length) {
+    res.status(404).end();
+    return;
+  }
+  res.setHeader('Content-Type', 'audio/mpeg');
+  res.setHeader('Content-Length', String(brilliantSymphonyBuffer.length));
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.send(brilliantSymphonyBuffer);
+});
+
 
 // In-memory + disk-backed store for ongoing and completed render & autopilot jobs
 // Persisting job state to disk ensures SSE disconnects or polling reconnects never lose terminal Completed/Failed payloads.

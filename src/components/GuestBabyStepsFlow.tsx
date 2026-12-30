@@ -222,7 +222,7 @@ export const GuestBabyStepsFlow: React.FC<GuestBabyStepsFlowProps> = ({
   const [safetyError, setSafetyError] = useState<string | null>(null);
 
   // Step 3 Style + Voice + Caption + Music (all defaults preselected)
-  const [artStyleId, setArtStyleId] = useState<WizardArtStyleId>('modern_cartoon');
+  const [artStyleId, setArtStyleId] = useState<WizardArtStyleId>('3d_animation');
   const [voice, setVoice] = useState<AutopilotVoice>(initialPack.voice);
   const [captionStyleId, setCaptionStyleId] = useState<WizardCaptionCardId>('purple_pill');
   const [musicId, setMusicId] = useState<WizardMusicId>('brilliant_symphony');

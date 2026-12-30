@@ -3,6 +3,7 @@
  * and the Live Reel Preview strip ($0 runtime API cost — NEVER imported by server.ts).
  */
 import vaultMayorStubbsImg from '../assets/images/vault_mayor_stubbs_1798584168527.jpg';
+import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
 import vaultWojtekBearImg from '../assets/images/vault_wojtek_bear_1798584169337.jpg';
 import vaultSergeantStubbyImg from '../assets/images/vault_sergeant_stubby_1798584169312.jpg';
 import vaultCherAmiImg from '../assets/images/vault_cher_ami_1798584169847.jpg';
@@ -397,8 +398,8 @@ export function buildDefaultLynx60sJob(existing?: RenderJob): RenderJob {
     fps: 30,
     skitMode: false,
     storyFormat: 'true-animal-story',
-    viralStyleId: 'modern-cartoon',
-    visualStylePreset: 'Modern Cartoon',
+    viralStyleId: '3d-pixar',
+    visualStylePreset: '3D Animated Feature',
     scenes: scenePrompts.map((promptNotes, idx) => ({
       id: `sc-lynx-${idx + 1}`,
       durationSec: 6,
@@ -416,7 +417,7 @@ export function buildDefaultLynx60sJob(existing?: RenderJob): RenderJob {
       backgroundMusicUrl:
         existing?.audio?.backgroundMusicUrl !== undefined
           ? existing.audio.backgroundMusicUrl
-          : '/assets/music/brilliant-symphony-strings.mp3',
+          : BRILLIANT_SYMPHONY_PATH,
       musicVolume: existing?.audio?.musicVolume ?? 0.2,
     },
     captions: {

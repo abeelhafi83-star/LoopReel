@@ -1,4 +1,5 @@
 import type { AutopilotVoice } from './autopilotFirestore';
+import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
 import type { CaptionStyle, OverlayType } from '../types/renderManifest';
 import { AI_VIDEO_CREDITS_PER_SCENE } from './autopilotFirestore';
 
@@ -141,7 +142,7 @@ export const WIZARD_MUSIC_PRESETS: WizardMusicOption[] = [
     id: 'brilliant_symphony',
     label: 'Brilliant Symphony Strings (Heart Touching)',
     mood: 'Symphony · True Stories',
-    url: '/assets/music/brilliant-symphony-strings.mp3',
+    url: BRILLIANT_SYMPHONY_PATH,
     gradientClass: 'from-rose-950 to-slate-900',
   },
   {
@@ -230,6 +231,16 @@ export interface WizardArtStyleOption {
  */
 export const WIZARD_ART_STYLES: WizardArtStyleOption[] = [
   {
+    id: '3d_animation',
+    label: '3D Pixar / Disney',
+    shortDesc: 'Polished 3D feature-film look · expressive characters',
+    mappedPresetName: '3D Animated Feature',
+    promptSuffix: 'polished 3D Pixar/Disney-like animated feature film frame, soft rounded stylized characters with large expressive eyes, smooth subsurface skin and fur, detailed hair, warm cinematic lighting with gentle rim light, rich depth of field, premium family-animation quality, stylized animated characters only, no real-looking people, no photorealistic faces, vertical 9:16, no text, no watermarks, no logos.',
+    imageUrl: '/assets/promo/loopreel_promo_scene_1.jpg',
+    imageFilterClass: 'saturate-140 brightness-105',
+    scrimClass: 'from-slate-950/90 via-sky-950/35 to-transparent',
+  },
+  {
     id: 'modern_cartoon',
     label: 'Modern Cartoon',
     shortDesc: 'Expressive animated cartoon faces · no real-looking people',
@@ -237,17 +248,6 @@ export const WIZARD_ART_STYLES: WizardArtStyleOption[] = [
     promptSuffix:
       'modern animated feature cartoon illustration, highly expressive cartoon faces, warm family-friendly lighting, crisp cel shading, vivid studio palette, stylized animated characters only, no real-looking people, no photorealistic faces, no text, no watermarks, no logos.',
     scrimClass: 'from-slate-950/90 via-cyan-950/35 to-transparent',
-  },
-  {
-    id: '3d_animation',
-    label: '3D Animation',
-    shortDesc: 'Soft studio 3D cinema look',
-    mappedPresetName: '3D Animated Feature',
-    promptSuffix:
-      '3D animated cinematic film frame, expressive moody rim lighting, rich subsurface scattering, no text, no watermarks, no logos.',
-    imageUrl: '/assets/promo/loopreel_promo_scene_1.jpg',
-    imageFilterClass: 'saturate-140 brightness-105',
-    scrimClass: 'from-slate-950/90 via-sky-950/35 to-transparent',
   },
   {
     id: 'mythology',
@@ -535,7 +535,7 @@ export const DEFAULT_SERIES_DRAFT: SeriesDraftState = {
   voice: 'Zephyr',
   musicId: 'brilliant_symphony',
   customMusicUrl: '',
-  artStyleId: 'modern_cartoon',
+  artStyleId: '3d_animation',
   captionStyleId: 'purple_pill',
   glitchEffect: false,
   animatedHookEnabled: false,

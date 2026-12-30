@@ -1,4 +1,6 @@
 import { spawn, spawnSync } from 'child_process';
+import { BRILLIANT_SYMPHONY_PATH } from './brilliantSymphony.ts';
+import { BRILLIANT_SYMPHONY_DATA_URI } from './brilliantSymphonyData.ts';
 import ffmpegStatic from 'ffmpeg-static';
 import fs from 'fs';
 import os from 'os';
@@ -451,6 +453,18 @@ async function resolveAssetToLocalFile(
   if (!url || typeof url !== 'string' || !url.trim()) return null;
   const trimmed = url.trim();
 
+  // 0. Approved Brilliant Symphony (Option 3): decode embedded data URI to
+  // a temp MP3 for ffmpeg instead of the stale bundled filename asset.
+  if (trimmed === BRILLIANT_SYMPHONY_PATH || trimmed.startsWith(`${BRILLIANT_SYMPHONY_PATH}?`)) {
+    const match = BRILLIANT_SYMPHONY_DATA_URI.match(/^data:([^;]+);base64,(.+)$/);
+    if (match) {
+      const outPath = path.join(workDir, `${baseName}.mp3`);
+      fs.writeFileSync(outPath, Buffer.from(match[2], 'base64'));
+      return outPath;
+    }
+    // fall through to filename asset as fallback
+  }
+
   // 1. Local rendered file (/api/renders/:filename)
   if (trimmed.startsWith('/api/renders/')) {
     const fname = trimmed.replace('/api/renders/', '').split('?')[0];
@@ -891,9 +905,9 @@ export async function renderRealMp4Job(
     const bgmVol = Number.isFinite(rawBgmVol) ? Math.max(0, Math.min(0.4, rawBgmVol)) : 0.2;
     const bgmUrl =
       (renderJob.audio?.backgroundMusicUrl || '').trim() ||
-      (bgmVol > 0 ? '/assets/music/brilliant-symphony-strings.mp3' : '');
-    // UI 20% must be audible under voice: map 0.20 -> 0.38 gain (asset -15 LUFS).
-    const bgmGain = Math.min(0.55, bgmVol * 1.9);
+      (bgmVol > 0 ? BRILLIANT_SYMPHONY_PATH : '');
+    // Music stays LOW under voice: UI 20% = 0.20 gain (not locked).
+    const bgmGain = Math.min(0.4, bgmVol);
     const bgmLocal =
       bgmUrl && bgmVol > 0
         ? await resolveAssetToLocalFile(bgmUrl, workDir, 'bgm', 'mp3')

@@ -17,6 +17,15 @@ export const MODERN_CARTOON_SUFFIX =
 
 export const VISUAL_STYLE_PRESETS_META: VisualStylePresetMeta[] = [
   {
+    id: '3D Animated Feature',
+    label: '3D Animated Feature',
+    shortLabel: '3D Pixar/Disney',
+    promptSuffix:
+      'polished 3D Pixar/Disney-like animated feature film frame, soft rounded stylized characters with large expressive eyes, smooth subsurface skin and fur, detailed hair, warm cinematic lighting with gentle rim light, rich depth of field, premium family-animation quality, stylized animated characters only, no real-looking people, no photorealistic faces, vertical 9:16, no text, no watermarks, no logos.',
+    imageFilterClass: 'contrast-[1.02] saturate-[1.08]',
+    scrimClass: 'from-black/35 via-transparent to-transparent',
+  },
+  {
     id: 'Modern Cartoon',
     label: 'Modern Cartoon',
     shortLabel: 'Modern Cartoon',
@@ -60,15 +69,6 @@ export const VISUAL_STYLE_PRESETS_META: VisualStylePresetMeta[] = [
     scrimClass: 'from-black/45 via-transparent to-transparent',
   },
   {
-    id: '3D Animated Feature',
-    label: '3D Animated Feature',
-    shortLabel: '3D Cartoon',
-    promptSuffix:
-      'vibrant 3D animated feature film frame, warm golden rim lighting, rich subsurface scattering, crisp stylized detail, no text, no watermarks, no logos.',
-    imageFilterClass: 'contrast-[1.02] saturate-[1.08]',
-    scrimClass: 'from-black/35 via-transparent to-transparent',
-  },
-  {
     id: 'Toy Block World',
     label: 'Toy Block World',
     shortLabel: 'Block World',
@@ -106,7 +106,10 @@ export const VISUAL_STYLE_PRESETS_META: VisualStylePresetMeta[] = [
   },
 ];
 
-export const DEFAULT_VISUAL_STYLE_PRESET = 'Modern Cartoon';
+export const POLISHED_3D_SUFFIX =
+  'polished 3D Pixar/Disney-like animated feature film frame, soft rounded stylized characters with large expressive eyes, smooth subsurface skin and fur, detailed hair, warm cinematic lighting with gentle rim light, rich depth of field, premium family-animation quality, stylized animated characters only, no real-looking people, no photorealistic faces, vertical 9:16, no text, no watermarks, no logos.';
+
+export const DEFAULT_VISUAL_STYLE_PRESET = '3D Animated Feature';
 
 export function getVisualStyleSuffix(presetName?: string): string {
   const viralMatch = getViralArtStyleById(presetName);
@@ -114,7 +117,7 @@ export function getVisualStyleSuffix(presetName?: string): string {
   const match = VISUAL_STYLE_PRESETS_META.find(
     (p) => p.id === presetName || p.label === presetName
   );
-  return match ? match.promptSuffix : MODERN_CARTOON_SUFFIX;
+  return match ? match.promptSuffix : POLISHED_3D_SUFFIX;
 }
 
 /**
