@@ -295,6 +295,7 @@ export function App() {
   const [step1EmptyError, setStep1EmptyError] = useState(false);
   const [step1EmptyErrorVersion, setStep1EmptyErrorVersion] = useState(0);
   const wizardScrollRef = useRef<HTMLElement | null>(null);
+  const syncedStep1IdeaRef = useRef<string>('');
   const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
   const [previewSection, setPreviewSection] = useState<PreviewSection>('home');
   const [langSheetOpen, setLangSheetOpen] = useState(false);
@@ -2649,6 +2650,49 @@ export function App() {
         showToast(wc.emptyIdeaError, 'info');
         return false;
       }
+      // Bind the entered idea before showing Steps 2-6: rebuild title,
+      // script/captions and scenes from it and clear any stale default
+      // (e.g. Lynx) preview/summary. No paid API — instant local preview.
+      if (creatorStep === 1 && nextStep > 1 && !job.skitMode) {
+        const idea = step1DraftTopic.trim();
+        if (idea.length >= 3 && idea !== syncedStep1IdeaRef.current) {
+          syncedStep1IdeaRef.current = idea;
+          const preview = buildInstantStoryPreview(
+            idea,
+            getTemplatePackById('true_story')
+          );
+          const rebuilt = buildRenderJobFromPreview(preview, job, !authUser || freeTrialState.eligible);
+          setGuidedTopic(idea);
+          setSelectedStoryArtworkUrl(null);
+          setLastCompiled(null);
+          setJob(
+            ensureJobPreviewArtwork({
+              ...rebuilt,
+              // Keep the user's current style choice; default is Modern Cartoon.
+              viralStyleId: job.viralStyleId || 'modern-cartoon',
+              visualStylePreset: job.visualStylePreset || 'Modern Cartoon',
+              storyFormat: 'default',
+              audio: {
+                ...rebuilt.audio,
+                voiceName: job.audio.voiceName || rebuilt.audio.voiceName,
+                backgroundMusicUrl:
+                  job.audio.backgroundMusicUrl || '/assets/music/brilliant-symphony-strings.mp3',
+                musicVolume: job.audio.musicVolume ?? 0.2,
+                voiceoverUrl: '',
+              },
+              captions: {
+                ...rebuilt.captions,
+                style: job.captions.style || 'purple-pill-karaoke',
+                highlightColor: job.captions.highlightColor || '#9333EA',
+              },
+            })
+          );
+          savePendingIdea({
+            ...preview,
+            visualStylePreset: job.visualStylePreset || 'Modern Cartoon',
+          });
+        }
+      }
       setCreatorStep((prev) => {
         if (nextStep !== prev) {
           setStepDirection(nextStep > prev ? 'next' : 'prev');
@@ -2661,7 +2705,7 @@ export function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
       return true;
     },
-    [creatorStep, job.skitMode, step1DraftTopic, showToast, wc.emptyIdeaError]
+    [authUser, creatorStep, freeTrialState.eligible, job, step1DraftTopic, showToast, wc.emptyIdeaError]
   );
 
   useEffect(() => {
@@ -3858,6 +3902,10 @@ export function App() {
                         onStoryTopicChange={(nextTopic) => {
                           setStep1DraftTopic(nextTopic);
                           setGuidedTopic(nextTopic);
+                          if (nextTopic.trim() !== syncedStep1IdeaRef.current) {
+                            setSelectedStoryArtworkUrl(null);
+                            setLastCompiled(null);
+                          }
                           if (nextTopic.trim().length >= 3) {
                             setStep1EmptyError(false);
                           }
@@ -4957,7 +5005,7 @@ export function App() {
 
       {/* Studio Footer (hidden inside locked native 6-step creator viewport) */}
       {!showCreatorWizardChrome && (
-      <footer className="border-t border-[#262934] bg-[#0D0E12] mt-6 pb-24 sm:pb-6">
+      <footer className="border-t border-[#262934] bg-[#0D0E12] mt-6 pb-[calc(env(safe-area-inset-bottom)+13rem)] sm:pb-6">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#9CA3AF]">
           <span className="inline-flex items-center gap-2">
             <img

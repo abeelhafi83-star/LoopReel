@@ -397,8 +397,8 @@ export function buildDefaultLynx60sJob(existing?: RenderJob): RenderJob {
     fps: 30,
     skitMode: false,
     storyFormat: 'true-animal-story',
-    viralStyleId: '3d-pixar',
-    visualStylePreset: '3D Pixar',
+    viralStyleId: 'modern-cartoon',
+    visualStylePreset: 'Modern Cartoon',
     scenes: scenePrompts.map((promptNotes, idx) => ({
       id: `sc-lynx-${idx + 1}`,
       durationSec: 6,

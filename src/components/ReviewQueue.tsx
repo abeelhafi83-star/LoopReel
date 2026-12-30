@@ -311,7 +311,7 @@ const TRANSITION_OPTIONS: { value: TransitionType; label: string; labelEs: strin
   { value: 'whip-pan', label: 'Whip-Pan Blur', labelEs: 'Barrido rápido' },
 ];
 
-// Visual Style Presets imported from ../data/visualStylePresets (defaults to Dark Cinematic History)
+// Visual Style Presets imported from ../data/visualStylePresets (defaults to Modern Cartoon)
 
 export function calculateEstimatedVideoCost(scenes: RenderScene[]): {
   totalCost: number;

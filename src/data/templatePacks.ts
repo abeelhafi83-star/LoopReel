@@ -216,7 +216,7 @@ export const TEMPLATE_PACKS: TemplatePack[] = [
     name: 'True Story',
     tagline: 'Gripping real-life history',
     idea: 'The stray dog who waited 9 years at the same train station every evening for his owner to return',
-    visualStylePreset: 'Dark Cinematic History',
+    visualStylePreset: 'Modern Cartoon',
     voice: 'Charon',
     voiceLabel: 'Charon (Deep Narrator)',
     captionStyle: 'purple-pill-karaoke',
@@ -224,7 +224,7 @@ export const TEMPLATE_PACKS: TemplatePack[] = [
     highlightColor: '#9333EA',
     hashtags: ['#truestory', '#untoldstories', '#shorts', '#history'],
     overlay: 'film-grain',
-    hookLead: 'Most people walk right past this true story—until they hear how it ends.',
+    hookLead: 'Did you know? Most people walk right past this true story—until they hear how it ends.',
     ctaLine: 'Follow for another unbelievable true story tomorrow.',
   },
   {
@@ -701,7 +701,7 @@ export function buildRenderJobFromPreview(
     durationSec: s.durationSec,
     transition: idx === 0 ? 'cut' : 'crossfade',
     mediaType: 'image',
-    mediaUrl: existingJob.scenes[idx]?.mediaUrl || '',
+    mediaUrl: '', // clear stale default/previous-story artwork; preview fallback rebinds by new title
     cameraMotion: s.cameraMotion,
     overlay: s.overlay,
     promptNotes: s.visualPrompt,

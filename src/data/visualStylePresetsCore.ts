@@ -12,7 +12,18 @@ export interface VisualStylePresetMeta {
 export const DARK_CINEMATIC_HISTORY_SUFFIX =
   'dark cinematic realism, moody chiaroscuro lighting, 19th-century historical oil painting aesthetic, no text, no watermarks, no logos, no cartoon or 3D Pixar style.';
 
+export const MODERN_CARTOON_SUFFIX =
+  'modern animated feature cartoon illustration, highly expressive cartoon faces, warm family-friendly lighting, crisp cel shading, vivid studio palette, stylized animated characters only, no real-looking people, no photorealistic faces, no text, no watermarks, no logos.';
+
 export const VISUAL_STYLE_PRESETS_META: VisualStylePresetMeta[] = [
+  {
+    id: 'Modern Cartoon',
+    label: 'Modern Cartoon',
+    shortLabel: 'Modern Cartoon',
+    promptSuffix: MODERN_CARTOON_SUFFIX,
+    imageFilterClass: 'contrast-[1.02] saturate-[1.08]',
+    scrimClass: 'from-black/35 via-transparent to-transparent',
+  },
   {
     id: 'Preserve Uploaded Style',
     label: 'Preserve Uploaded Style',
@@ -95,7 +106,7 @@ export const VISUAL_STYLE_PRESETS_META: VisualStylePresetMeta[] = [
   },
 ];
 
-export const DEFAULT_VISUAL_STYLE_PRESET = 'Dark Cinematic History';
+export const DEFAULT_VISUAL_STYLE_PRESET = 'Modern Cartoon';
 
 export function getVisualStyleSuffix(presetName?: string): string {
   const viralMatch = getViralArtStyleById(presetName);
@@ -103,7 +114,7 @@ export function getVisualStyleSuffix(presetName?: string): string {
   const match = VISUAL_STYLE_PRESETS_META.find(
     (p) => p.id === presetName || p.label === presetName
   );
-  return match ? match.promptSuffix : DARK_CINEMATIC_HISTORY_SUFFIX;
+  return match ? match.promptSuffix : MODERN_CARTOON_SUFFIX;
 }
 
 /**

@@ -1975,7 +1975,7 @@ export const ConversionHero: React.FC<ConversionHeroProps> = ({
 
       <div
         className={`mx-auto flex w-full max-w-5xl flex-col gap-4 px-3.5 pt-1.5 sm:gap-5 sm:px-6 sm:pb-24 sm:pt-5 ${
-          !primaryCtaInView && !isBuilding ? 'pb-48' : 'pb-28'
+          !primaryCtaInView && !isBuilding ? 'pb-[calc(env(safe-area-inset-bottom)+15rem)]' : 'pb-[calc(env(safe-area-inset-bottom)+9rem)]'
         }`}
       >
         {/* 1. Single Vertical 9:16 First-Screen Hero (ONE moving vertical Story Reel preview with live captions + Headline + Subtitle + CTA directly underneath — ZERO duplicate preview or wasted black space) */}
@@ -3378,7 +3378,7 @@ export const ConversionHero: React.FC<ConversionHeroProps> = ({
         {/* 2.1 Live Search + Category Filter Tabs + Mixed 30-Template 2-Column Gallery */}
         <div data-testid="visual-gallery-section" className="space-y-3">
           {/* Live Search Input */}
-          <div className="relative flex items-center">
+          <div className="relative mr-14 flex items-center sm:mr-0">
             <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#9CA3AF]" />
             <input
               ref={searchInputRef}

@@ -42,7 +42,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   imageGenProvider: 'gemini',
   imageGenApiKey: '',
   defaultCaptionStyle: 'purple-pill-karaoke',
-  defaultVisualStylePreset: 'Dark Cinematic History',
+  defaultVisualStylePreset: 'Modern Cartoon',
   youtubeMinSpacingHours: 8,
   youtubeMaxPerDay: 2,
   stripeCheckoutUrl: DEFAULT_STRIPE_LINKS.creator_daily,
@@ -91,6 +91,13 @@ export function loadUserSettings(): UserSettings {
       ),
       stripeSingleAiVideoUrl:
         parsed.stripeSingleAiVideoUrl || DEFAULT_USER_SETTINGS.stripeSingleAiVideoUrl,
+      // Align the old shipped default with the cartoon story default; a
+      // deliberately chosen non-default style is preserved.
+      defaultVisualStylePreset:
+        !parsed.defaultVisualStylePreset ||
+        parsed.defaultVisualStylePreset === 'Dark Cinematic History'
+          ? DEFAULT_USER_SETTINGS.defaultVisualStylePreset
+          : parsed.defaultVisualStylePreset,
       stripePlanName: migratePlanName(parsed.stripePlanName),
       stripePriceLabel: parsed.stripePriceLabel || DEFAULT_USER_SETTINGS.stripePriceLabel,
       publicAppUrl: migratedPublicAppUrl,

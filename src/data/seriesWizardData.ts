@@ -233,7 +233,7 @@ export const WIZARD_ART_STYLES: WizardArtStyleOption[] = [
     id: 'modern_cartoon',
     label: 'Modern Cartoon',
     shortDesc: 'Expressive animated cartoon faces · no real-looking people',
-    mappedPresetName: '3D Animated Feature',
+    mappedPresetName: 'Modern Cartoon',
     promptSuffix:
       'modern animated feature cartoon illustration, highly expressive cartoon faces, warm family-friendly lighting, crisp cel shading, vivid studio palette, stylized animated characters only, no real-looking people, no photorealistic faces, no text, no watermarks, no logos.',
     scrimClass: 'from-slate-950/90 via-cyan-950/35 to-transparent',

@@ -19,6 +19,7 @@ export interface ViralArtStyleCard extends ViralArtStyle {
 }
 
 export const VIRAL_ART_STYLE_IMAGES: Record<ViralArtStyleId, string> = {
+  'modern-cartoon': style3dCartoonImg,
   'viral-pets': styleViralPetsImg,
   realism: style8kCinemaImg,
   '3d-pixar': style3dCartoonImg,

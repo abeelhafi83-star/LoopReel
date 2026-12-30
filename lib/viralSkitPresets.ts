@@ -6,6 +6,7 @@
 export const VIRAL_SKIT_CREDITS_PER_SCENE = 25;
 
 export type ViralArtStyleId =
+  | 'modern-cartoon'
   | 'viral-pets'
   | 'realism'
   | '3d-pixar'
@@ -59,6 +60,16 @@ export interface ViralSkitTemplate {
 }
 
 export const VIRAL_ART_STYLES: ViralArtStyle[] = [
+  {
+    id: 'modern-cartoon',
+    label: 'Modern Cartoon',
+    labelEs: 'Caricatura Moderna',
+    tagline: 'Expressive cartoon faces · no real-looking people',
+    taglineEs: 'Rostros caricaturescos expresivos · sin personas reales',
+    recommendedForTrueAi: false,
+    promptSuffix:
+      'modern animated feature cartoon illustration, highly expressive cartoon faces, warm family-friendly lighting, crisp cel shading, vivid studio palette, stylized animated characters only, no real-looking people, no photorealistic faces, vertical 9:16, no text, no watermarks, no logos.',
+  },
   {
     id: 'viral-pets',
     label: 'Viral Pets',

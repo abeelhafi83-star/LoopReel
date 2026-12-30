@@ -20,6 +20,7 @@ export interface VisualStylePreset extends VisualStylePresetMeta {
 }
 
 const PRESET_IMAGES_BY_ID: Record<string, string> = {
+  'Modern Cartoon': style3dCartoonImg,
   'Hyper-Realistic 8K Cinema': style8kCinemaImg,
   'Dark Cinematic History': styleDarkHistoryImg,
   'Dark Cyberpunk Anime': styleCyberAnimeImg,
@@ -32,7 +33,7 @@ const PRESET_IMAGES_BY_ID: Record<string, string> = {
 
 export const VISUAL_STYLE_PRESETS: VisualStylePreset[] = VISUAL_STYLE_PRESETS_META.map((meta) => ({
   ...meta,
-  imageUrl: PRESET_IMAGES_BY_ID[meta.id] || styleDarkHistoryImg,
+  imageUrl: PRESET_IMAGES_BY_ID[meta.id] || style3dCartoonImg,
 }));
 
 export {
