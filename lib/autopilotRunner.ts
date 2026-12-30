@@ -11,6 +11,9 @@ import {
   generateSceneVideo,
   generateViralStory,
 } from './geminiClient.ts';
+import { alignCaptionWordsToWav } from './audioAlignment.ts';
+import { alignScenesToNarration } from './captionTiming.ts';
+import { runAlignmentGate } from './alignmentQa.ts';
 import {
   extractVideoFrameAsDataUrl,
   renderRealMp4Job,
@@ -910,17 +913,14 @@ export async function executeAutopilotRun(
     if (req.highlightColor) job.captions.highlightColor = req.highlightColor;
     job.captions.position = 'bottom';
     job.captions.words = shouldBurnCaptions
-      ? buildCaptionWordsFromScript(script, tts.durationSec)
+      ? alignCaptionWordsToWav(script, tts.wavBuffer, tts.durationSec)
       : [];
 
-    // Align scene durations proportionally if voiceover exceeds planned scene sum
-    const currentSceneTotal = job.scenes.reduce((sum, s) => sum + s.durationSec, 0);
-    if (tts.durationSec > currentSceneTotal + 0.5 && job.scenes.length > 0) {
-      const scale = tts.durationSec / Math.max(1, currentSceneTotal);
-      job.scenes = job.scenes.map((s) => ({
-        ...s,
-        durationSec: parseFloat(Math.max(1.8, s.durationSec * scale).toFixed(1)),
-      }));
+    // Scene cuts at narration segment boundaries from timed words.
+    if (shouldBurnCaptions && job.captions.words.length) {
+      job.scenes = alignScenesToNarration(job.scenes, job.captions.words, script, {
+        tailSec: 0.3,
+      });
     }
   } else {
     emit({
@@ -938,6 +938,18 @@ export async function executeAutopilotRun(
     job.captions.enabled = false;
     job.captions.captionsEnabled = false;
     job.captions.words = [];
+  }
+
+  // Automatic alignment QA gate before compile: auto-repair, never
+  // export misaligned.
+  {
+    const gate = runAlignmentGate(job);
+    if (!gate.ok) {
+      throw new Error(
+        `Alignment QA failed after auto-repair: ${gate.issues.map((i) => i.detail).join(' ')}`
+      );
+    }
+    Object.assign(job, gate.job);
   }
 
   const endCardContext = resolveEndCardContext({

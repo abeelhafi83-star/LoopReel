@@ -1,5 +1,12 @@
 import { getOptionalAuthHeaders, recordAiUsageEvent } from '../data/aiUsageTracker';
 import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
+import {
+  alignScenesToNarration,
+  buildExactSegmentPrompt,
+  estimateCaptionWords,
+  resolveSceneSegments,
+} from '../../lib/captionTiming';
+import { runAlignmentGate, sceneMediaMatchesSegment } from '../../lib/alignmentQa';
 import type { CameraMotion, CaptionWord, RenderJob, RenderProgress, UserSettings } from '../types/renderManifest';
 import { headCheckMp4, MISSING_VIDEO_ERROR_MESSAGE } from './downloadMedia';
 import { watchServerJob } from './watchServerJob';
@@ -66,17 +73,7 @@ function isPlaceholderSceneVisual(
 }
 
 function buildFallbackCaptionWords(script: string, durationSec: number): CaptionWord[] {
-  const words = script
-    .split(/\s+/)
-    .map((w) => w.trim())
-    .filter(Boolean);
-  if (words.length === 0) return [];
-  const step = Math.max(0.18, durationSec / words.length);
-  return words.map((word, idx) => ({
-    word,
-    startSec: parseFloat((idx * step).toFixed(2)),
-    endSec: parseFloat(((idx + 1) * step).toFixed(2)),
-  }));
+  return estimateCaptionWords(script, durationSec);
 }
 
 function ensureCameraMotion(job: RenderJob): RenderJob {
@@ -165,6 +162,35 @@ export async function runFullVideoPipeline(
 
     const activeVisualStyle =
       currentJob.visualStylePreset || 'Hyper-Realistic 8K Cinema';
+
+    // Stamp each scene with its exact narration segment (in order) and
+    // quote it in the image prompt, so images match the spoken line.
+    {
+      const scriptForSegments = currentJob.captions?.words?.length
+        ? currentJob.captions.words.map((w) => w.word).join(' ')
+        : currentJob.description || '';
+      const segments = resolveSceneSegments(currentJob.scenes, scriptForSegments);
+      if (segments.length === currentJob.scenes.length && segments.some(Boolean)) {
+        currentJob = {
+          ...currentJob,
+          scenes: currentJob.scenes.map((scene, idx) => ({
+            ...scene,
+            // Media generated for a different spoken segment is cleared
+            // so it auto-regenerates for the exact segment — no manual fix.
+            ...(segments[idx] && !sceneMediaMatchesSegment(scene, segments[idx])
+              ? { mediaUrl: '', previewArtworkOnly: false }
+              : {}),
+            narration: segments[idx] || scene.narration,
+            promptNotes: buildExactSegmentPrompt(
+              segments[idx] || '',
+              scene.promptNotes || '',
+              idx
+            ),
+          })),
+        };
+        onJobUpdate(currentJob);
+      }
+    }
 
     if (scenesNeedingVisuals.length > 0) {
       onProgress({
@@ -562,28 +588,16 @@ export async function runFullVideoPipeline(
             ? data.words
             : buildFallbackCaptionWords(narrationScript, nextDuration);
 
-          let nextScenes = currentJob.scenes;
-          if (nextDuration < totalSceneDuration - 0.5 && currentJob.scenes.length > 0) {
-            // Trim dead tail: scenes end 0.3s after narration, then end card.
-            const scale = (nextDuration + 0.3) / Math.max(1, totalSceneDuration);
-            nextScenes = currentJob.scenes.map((s) => ({
-              ...s,
-              durationSec: parseFloat(Math.max(1.5, s.durationSec * scale).toFixed(2)),
-            }));
-          } else if (nextDuration > totalSceneDuration + 0.5 && currentJob.scenes.length > 0) {
-            const targetCapSec =
-              currentJob.scenes.length <= 4
-                ? 16
-                : currentJob.scenes.length <= 6
-                  ? 31
-                  : 61;
-            const cappedDuration = Math.min(nextDuration, Math.max(totalSceneDuration, targetCapSec));
-            const scale = cappedDuration / Math.max(1, totalSceneDuration);
-            nextScenes = currentJob.scenes.map((s) => ({
-              ...s,
-              durationSec: parseFloat(Math.max(1.5, s.durationSec * scale).toFixed(1)),
-            }));
-          }
+          // Scene cuts at narration segment boundaries from the timed
+          // caption words — never uniform scaling of equal slices.
+          const nextScenes = isCaptionsDisabled
+            ? currentJob.scenes
+            : alignScenesToNarration(
+                currentJob.scenes,
+                syncedWords,
+                narrationScript,
+                { tailSec: 0.3 }
+              );
 
           currentJob = {
             ...currentJob,
@@ -634,19 +648,32 @@ export async function runFullVideoPipeline(
     percent: 66,
   });
 
-  // Trim any remaining dead tail using caption end (existing voiceover case).
-  const captionEnd = Math.max(0, ...(currentJob.captions?.words || []).map((w) => w.endSec || 0));
-  const sceneTotal = currentJob.scenes.reduce((s, sc) => s + (Number(sc.durationSec) || 0), 0);
-  if (captionEnd > 5 && sceneTotal > captionEnd + 1) {
-    const scale = (captionEnd + 0.3) / sceneTotal;
+  // Align scene cuts to narration segment boundaries (existing
+  // voiceover case) and trim any dead tail after the final word.
+  if (currentJob.captions?.words?.length) {
+    const scriptForAlign = currentJob.captions.words.map((w) => w.word).join(' ');
     currentJob = {
       ...currentJob,
-      scenes: currentJob.scenes.map((sc) => ({
-        ...sc,
-        durationSec: parseFloat(Math.max(1.5, sc.durationSec * scale).toFixed(2)),
-      })),
+      scenes: alignScenesToNarration(
+        currentJob.scenes,
+        currentJob.captions.words,
+        scriptForAlign,
+        { tailSec: 0.3 }
+      ),
     };
     onJobUpdate(currentJob);
+  }
+  // Automatic alignment QA gate: check, auto-repair, re-check.
+  // Never export a misaligned video.
+  {
+    const gate = runAlignmentGate(currentJob);
+    currentJob = gate.job;
+    onJobUpdate(currentJob);
+    if (!gate.ok) {
+      throw new Error(
+        `Alignment QA failed after auto-repair: ${gate.issues.map((i) => i.detail).join(' ')}`
+      );
+    }
   }
   const endCardOn = useFreeTrial || currentJob.branding?.showEndCard !== false;
   const payloadJob: RenderJob = {

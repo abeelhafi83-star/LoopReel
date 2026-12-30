@@ -73,6 +73,11 @@ export interface RenderScene {
   cameraMotion: CameraMotion;
   overlay: OverlayType;
   promptNotes?: string;
+  /** Exact spoken narration segment this scene must depict, in story order. */
+  narration?: string;
+  /** Aligned narration window (seconds) from timed caption words. */
+  narrationStartSec?: number;
+  narrationEndSec?: number;
   isTrueAiVideo?: boolean;
   sfxPrompt?: string;
   characterSeed?: number;

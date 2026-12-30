@@ -376,7 +376,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   const cleanTitle = captionsAllowed ? escapeAssText((job.title || '').trim().toUpperCase()) : '';
   if (cleanTitle) {
     lines.push(
-      `Dialogue: 1,0:00:00.00,0:00:01.00,HookTitle,,0,0,0,,{\\fad(0,160)}${cleanTitle}`
+      `Dialogue: 1,0:00:00.00,0:00:00.80,HookTitle,,0,0,0,,{\\fad(0,160)}${cleanTitle}`
     );
   }
 
@@ -399,8 +399,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             : Number(current.endSec)
         );
 
-        if (rawEnd <= 1.0) continue;
-        const start = Math.max(1.0, rawStart);
+        // Captions start at their actual timed start — never clamped
+        // behind the hook title (that delayed the first words ~1s).
+        const start = rawStart;
         const end = Math.min(sceneDurationSec, Math.max(start + 0.1, rawEnd));
         if (end <= start) continue;
 

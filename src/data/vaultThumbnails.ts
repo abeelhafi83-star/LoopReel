@@ -4,6 +4,11 @@
  */
 import vaultMayorStubbsImg from '../assets/images/vault_mayor_stubbs_1798584168527.jpg';
 import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
+import {
+  alignScenesToNarration,
+  estimateCaptionWords,
+  splitScriptIntoSegments,
+} from '../../lib/captionTiming';
 import vaultWojtekBearImg from '../assets/images/vault_wojtek_bear_1798584169337.jpg';
 import vaultSergeantStubbyImg from '../assets/images/vault_sergeant_stubby_1798584169312.jpg';
 import vaultCherAmiImg from '../assets/images/vault_cher_ami_1798584169847.jpg';
@@ -219,19 +224,7 @@ const DEFAULT_LYNX_SCRIPT =
   'One freezing morning at the Leningrad Zoo, a tiny shivering stray kitten slipped through the iron bars right into the lynx enclosure. Zookeepers froze in terror as Linda, a full-grown wild lynx, stepped out of her den and locked eyes with the helpless kitten. One swipe would have ended it. Instead, the kitten trotted forward purring softly — and gently nudged the giant predator’s cheek. From that winter morning on, Linda refused to let anyone separate them. The zoo officially adopted the stray — and they stayed best friends for life.';
 
 function makeLynxCaptionWords(script: string, totalDurationSec: number): CaptionWord[] {
-  const tokens = script.trim().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
-  const available = Math.max(1, totalDurationSec - 0.5);
-  const weights = tokens.map((w) => Math.max(2, w.replace(/[^a-zA-Z0-9]/g, '').length) + (/[.!?…—]$/.test(w) ? 3 : /[,;:]$/.test(w) ? 1.5 : 0));
-  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-  let cursor = 0.2;
-  return tokens.map((w, idx) => {
-    const slice = (weights[idx] / totalWeight) * available;
-    const startSec = parseFloat(cursor.toFixed(2));
-    const endSec = parseFloat(Math.max(startSec + 0.08, cursor + slice * 0.92).toFixed(2));
-    cursor += slice;
-    return { word: w.toUpperCase(), startSec, endSec };
-  });
+  return estimateCaptionWords(script, totalDurationSec);
 }
 
 /** Exact duration-to-scene count contract shared across Step 1, Step 2, and Live Reel Preview */
@@ -307,26 +300,28 @@ export function syncJobDurationAndScenes(
         slice = slice.slice(0, punctIdx + 1);
       }
     }
-    const available = Math.max(1, durationSec - 0.5);
-    const weights = slice.map(
-      (w) =>
-        Math.max(2, w.word.replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, '').length) +
-        (/[.!?…—]$/.test(w.word) ? 3 : /[,;:]$/.test(w.word) ? 1.5 : 0)
-    );
-    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-    let cursor = 0.2;
-    nextWords = slice.map((w, idx) => {
-      const seg = (weights[idx] / totalWeight) * available;
-      const startSec = parseFloat(cursor.toFixed(2));
-      const endSec = parseFloat(Math.max(startSec + 0.08, cursor + seg * 0.92).toFixed(2));
-      cursor += seg;
-      return { ...w, startSec, endSec };
-    });
+    nextWords = estimateCaptionWords(slice.map((w) => w.word).join(' '), durationSec);
   }
+
+  // Scene cuts at narration segment boundaries, each scene stamped with
+  // its exact segment — not equal per-scene slices.
+  const alignedScenes = nextWords.length
+    ? alignScenesToNarration(
+        nextScenes.map((scene, idx) => ({
+          ...scene,
+          narration:
+            splitScriptIntoSegments(nextWords.map((w) => w.word).join(' '), sceneCount)[idx] ||
+            scene.narration,
+        })),
+        nextWords,
+        nextWords.map((w) => w.word).join(' '),
+        { tailSec: 0.3 }
+      )
+    : nextScenes;
 
   return {
     ...job,
-    scenes: nextScenes,
+    scenes: alignedScenes,
     audio: wordsTrimmed
       ? {
           ...job.audio,

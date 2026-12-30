@@ -6,6 +6,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import type { AutoPostPayload, RenderJob, RenderProgress } from './src/types/renderManifest.ts';
 import { buildFFmpegScript } from './lib/ffmpegBuilder.ts';
+import { alignCaptionWordsToWav, parseMp3DurationSec } from './lib/audioAlignment.ts';
+import { runAlignmentGate } from './lib/alignmentQa.ts';
+import { normalizeProviderWordTimings, tokenizeScript } from './lib/captionTiming.ts';
 import { BRILLIANT_SYMPHONY_PATH } from './lib/brilliantSymphony.ts';
 import { BRILLIANT_SYMPHONY_DATA_URI } from './lib/brilliantSymphonyData.ts';
 import {
@@ -1664,6 +1667,19 @@ app.post('/api/render', async (req: Request, res: Response) => {
     ),
   };
 
+  // Automatic alignment QA gate (every export, no manual steps):
+  // check -> auto-repair -> re-check. Never export misaligned.
+  {
+    const gate = runAlignmentGate(renderJob);
+    if (!gate.ok) {
+      return res.status(422).json({
+        error: `Alignment QA failed after auto-repair: ${gate.issues.map((i) => i.detail).join(' ')}`,
+        alignmentIssues: gate.issues,
+      });
+    }
+    renderJob = { ...gate.job, branding: renderJob.branding };
+  }
+
   if (useFreeTrial && !isOwnerVerified && !freeMissingMediaRerender) {
     await refreshFreeTrialStore();
     const hasTrueAnimationScene = job.scenes.some((s) => s.mediaType === 'video');
@@ -1686,7 +1702,7 @@ app.post('/api/render', async (req: Request, res: Response) => {
     // Force the clean-scene + end-card treatment server-side so free-trial
     // exports cannot strip attribution or re-add a permanent top banner.
     renderJob = {
-      ...job,
+      ...renderJob,
       branding: cleanBrandingForEndCardContext(
         resolveEndCardContext({ freeTrialReserved: true })
       ),
@@ -2817,7 +2833,7 @@ app.post('/api/generate/voiceover', async (req: Request, res: Response) => {
     const safeVoiceId = String(voiceId || '21m00Tcm4TlvDq8ikWAM').replace(/[^a-zA-Z0-9_-]/g, '');
     try {
       const elevenRes = await fetch(
-        `https://api.elevenlabs.io/v1/text-to-speech/${safeVoiceId}`,
+        `https://api.elevenlabs.io/v1/text-to-speech/${safeVoiceId}/with-timestamps`,
         {
           method: 'POST',
           headers: {
@@ -2837,13 +2853,37 @@ app.post('/api/generate/voiceover', async (req: Request, res: Response) => {
       );
 
       if (elevenRes.ok) {
-        const arrayBuf = await elevenRes.arrayBuffer();
-        const mp3Buf = Buffer.from(arrayBuf);
+        const payload: any = await elevenRes.json().catch(() => null);
+        const mp3Buf = Buffer.from(String(payload?.audio_base64 || ''), 'base64');
+        if (!mp3Buf.length) throw new Error('ElevenLabs returned no audio.');
         const saved = saveMediaBufferToRenders(mp3Buf, 'vo_eleven', 'mp3');
-        // Estimate duration from word count if MP3 header isn't parsed
-        const wordCount = script.trim().split(/\s+/).filter(Boolean).length;
-        const estDuration = parseFloat(Math.max(2, (wordCount / 2.5) / (Number(speed) || 1.0)).toFixed(2));
-        const words = buildCaptionWordsFromScript(script, estDuration);
+        // Actual duration from MP3 frames; real word timings from the
+        // provider character alignment when present.
+        const alignment = payload?.alignment || payload?.normalized_alignment;
+        const charStarts: number[] = alignment?.character_start_times_seconds || [];
+        const charEnds: number[] = alignment?.character_end_times_seconds || [];
+        const actualDuration =
+          parseMp3DurationSec(mp3Buf) ||
+          (charEnds.length ? parseFloat(Math.max(...charEnds).toFixed(2)) : null) ||
+          parseFloat(Math.max(2, tokenizeScript(script).length / 2.5).toFixed(2));
+        let providerWords: Array<{ word: string; startSec: number; endSec: number }> | null = null;
+        if (charStarts.length && charEnds.length) {
+          providerWords = [];
+          let charIdx = 0;
+          for (const token of tokenizeScript(script)) {
+            // Skip whitespace characters in the alignment stream.
+            while (charIdx < charStarts.length && /\s/.test(String(alignment.characters?.[charIdx] ?? ' '))) charIdx++;
+            const start = charStarts[charIdx];
+            const end = charEnds[Math.min(charStarts.length - 1, charIdx + token.length - 1)];
+            if (start === undefined || end === undefined) { providerWords = null; break; }
+            providerWords.push({ word: token, startSec: start, endSec: end });
+            charIdx += token.length;
+          }
+        }
+        const estDuration = actualDuration;
+        const words =
+          normalizeProviderWordTimings(providerWords, script, actualDuration) ||
+          buildCaptionWordsFromScript(script, actualDuration);
         return res.json({
           success: true,
           audioUrl: `data:audio/mpeg;base64,${mp3Buf.toString('base64')}`,
@@ -2885,7 +2925,7 @@ app.post('/api/generate/voiceover', async (req: Request, res: Response) => {
       projectId: typeof req.body?.projectId === 'string' ? req.body.projectId : undefined,
     });
     const saved = saveMediaBufferToRenders(result.wavBuffer, 'vo_gemini', 'wav');
-    const words = buildCaptionWordsFromScript(script.trim(), result.durationSec);
+    const words = alignCaptionWordsToWav(script.trim(), result.wavBuffer, result.durationSec);
 
     return res.json({
       success: true,

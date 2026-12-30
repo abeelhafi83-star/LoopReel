@@ -7,6 +7,11 @@ import type {
 } from '../types/renderManifest';
 import type { AutopilotVoice } from './autopilotFirestore';
 import { cleanBrandingForEndCardContext } from '../../lib/videoLayout';
+import {
+  alignScenesToNarration,
+  estimateCaptionWords,
+  splitScriptIntoSegments,
+} from '../../lib/captionTiming';
 import { resolveOrCreateCharacterLock } from '../utils/characterLock';
 
 export const LEGACY_PENDING_IDEA_STORAGE_KEYS = [
@@ -696,39 +701,28 @@ export function buildRenderJobFromPreview(
   existingJob: RenderJob,
   applyFreeEndCard = true
 ): RenderJob {
-  // 8 scenes (each beat split in two) so the image changes every ~7s and
-  // matches the exact spoken line — never one stuck cover image.
-  const scenes: RenderScene[] = preview.scenes.flatMap((s, idx) => {
-    const tokens = s.narration.split(/\s+/).filter(Boolean);
-    const mid = Math.max(1, Math.ceil(tokens.length / 2));
-    const halves = [tokens.slice(0, mid).join(' '), tokens.slice(mid).join(' ')].filter(Boolean);
-    return halves.map((line, h) => ({
-      id: `preview_sc_${idx * 2 + h + 1}_${Date.now().toString(36)}`,
-      durationSec: parseFloat((s.durationSec / halves.length).toFixed(2)),
-      transition: idx === 0 && h === 0 ? ('cut' as const) : ('crossfade' as const),
+  // 8 scenes from the full narration script, split at sentence/clause
+  // boundaries; each scene quotes its exact spoken segment and its
+  // duration ends where the next segment starts (no equal slices).
+  const fullScript = preview.scenes.map((s) => s.narration.trim()).filter(Boolean).join(' ');
+  const totalSec = preview.totalDurationSec || 60;
+  const segments = splitScriptIntoSegments(fullScript, 8);
+  const words = estimateCaptionWords(fullScript, totalSec);
+  const baseScenes: RenderScene[] = segments.map((line, idx) => {
+    const beat = preview.scenes[Math.min(preview.scenes.length - 1, Math.floor(idx / 2))];
+    return {
+      id: `preview_sc_${idx + 1}_${Date.now().toString(36)}`,
+      durationSec: totalSec / segments.length,
+      transition: idx === 0 ? ('cut' as const) : ('crossfade' as const),
       mediaType: 'image' as const,
       mediaUrl: '', // generated per-scene in pipeline; preview cover is previewArtworkOnly
-      cameraMotion: s.cameraMotion,
-      overlay: s.overlay,
-      promptNotes: `Scene ${idx * 2 + h + 1}: show exactly this moment: "${line}" Setting: ${s.visualPrompt}. Same locked character, polished 3D Pixar/Disney-like animated feature style, large expressive eyes, no real-looking people, NO text, NO words, NO captions in the image.`,
-    }));
+      cameraMotion: beat?.cameraMotion || 'slow-zoom-in',
+      overlay: beat?.overlay || 'dust',
+      narration: line,
+      promptNotes: `Scene ${idx + 1}: show exactly this moment: "${line}" Setting: ${beat?.visualPrompt || preview.idea}. Same locked character, polished 3D Pixar/Disney-like animated feature style, large expressive eyes, no real-looking people, NO text, NO words, NO captions in the image.`,
+    };
   });
-
-  // Build timed caption words directly from the preview narration
-  const words: RenderJob['captions']['words'] = [];
-  let cursor = 0;
-  for (const sc of preview.scenes) {
-    const tokens = sc.narration.split(/\s+/).filter(Boolean);
-    const step = tokens.length > 0 ? sc.durationSec / tokens.length : sc.durationSec;
-    for (const token of tokens) {
-      words.push({
-        word: token.replace(/["']/g, ''),
-        startSec: parseFloat(cursor.toFixed(2)),
-        endSec: parseFloat((cursor + step).toFixed(2)),
-      });
-      cursor += step;
-    }
-  }
+  const scenes = alignScenesToNarration(baseScenes, words, fullScript, { tailSec: 0.3 });
 
   const jobId = `idea_${Date.now().toString(36)}`;
   const isAnimalStory =

@@ -1,5 +1,11 @@
 import { GoogleGenAI } from '@google/genai';
 import { BRILLIANT_SYMPHONY_PATH } from './brilliantSymphony.ts';
+import {
+  alignScenesToNarration,
+  buildExactSegmentPrompt,
+  estimateCaptionWords,
+  splitScriptIntoSegments,
+} from './captionTiming.ts';
 import type {
   CameraMotion,
   CaptionWord,
@@ -92,31 +98,10 @@ export function buildCaptionWordsFromScript(
   script: string,
   totalDurationSec: number
 ): CaptionWord[] {
-  const tokens = script.trim().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
-
-  const startOffset = 0.12;
-  const available = Math.max(1.0, totalDurationSec - 0.28);
-
-  const weights = tokens.map((w) => {
-    const cleanLen = Math.max(2, w.replace(/[^a-zA-Z0-9]/g, '').length);
-    const pause = /[.!?…—]$/.test(w) ? 3.2 : /[,;:]$/.test(w) ? 1.6 : 0;
-    return cleanLen + pause;
-  });
-  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-
-  let cursor = startOffset;
-  return tokens.map((word, idx) => {
-    const slice = (weights[idx] / totalWeight) * available;
-    const startSec = parseFloat(cursor.toFixed(2));
-    const endSec = parseFloat(Math.max(startSec + 0.08, cursor + slice * 0.92).toFixed(2));
-    cursor += slice;
-    return {
-      word: word.toUpperCase(),
-      startSec,
-      endSec,
-    };
-  });
+  // Syllable/pause-weighted estimate scaled to actual audio duration.
+  // (Server voiceover path further warps this onto detected speech
+  // anchors; see lib/audioAlignment.ts.)
+  return estimateCaptionWords(script, totalDurationSec);
 }
 
 export interface CharacterLockGenerationOptions {
@@ -876,56 +861,13 @@ Every scene's "narration" should combine sequentially to form the complete spoke
 
   const jobId = `lr_${Date.now().toString(36)}`;
   const targetPerScene = parseFloat((targetConfig.sec / targetConfig.sceneCount).toFixed(2));
-  let scenes: RenderScene[] = rawScenes.map((s: any, idx: number) => {
-    const dur = parseFloat(Math.max(2.0, Math.min(12.0, Number(s.durationSec) || targetPerScene)).toFixed(2));
-    const motion: CameraMotion = VALID_MOTIONS.includes(s.cameraMotion)
-      ? s.cameraMotion
-      : idx % 2 === 0
-      ? 'slow-zoom-in'
-      : 'slow-zoom-out';
-    const overlay: OverlayType = VALID_OVERLAYS.includes(s.overlay) ? s.overlay : 'dust';
-    const transition: TransitionType = VALID_TRANSITIONS.includes(s.transition)
-      ? s.transition
-      : idx === 0
-      ? 'cut'
-      : 'crossfade';
 
-    return {
-      id: `sc-${jobId}-${idx + 1}`,
-      durationSec: dur,
-      transition,
-      mediaType: 'image',
-      mediaUrl: '',
-      cameraMotion: motion,
-      overlay,
-      promptNotes: String(s.promptNotes || `${styleHint}, vertical 9:16 scene ${idx + 1}`),
-    };
-  });
-
-  if (scenes.length > targetConfig.sceneCount) {
-    scenes = scenes.slice(0, targetConfig.sceneCount);
-  }
-  while (scenes.length < targetConfig.sceneCount && scenes.length > 0) {
-    const seed = scenes[scenes.length - 1];
-    scenes.push({
-      ...seed,
-      id: `sc-${jobId}-${scenes.length + 1}`,
-      durationSec: targetPerScene,
-    });
-  }
-  const lastIdx = scenes.length - 1;
-  scenes = scenes.map((sc, idx) => ({
-    ...sc,
-    durationSec:
-      idx === lastIdx
-        ? parseFloat(Math.max(1, targetConfig.sec - targetPerScene * lastIdx).toFixed(2))
-        : targetPerScene,
-  }));
-
-  // Build narration strictly from the clamped scene slice and enforce word-count budget
-  // so a 30s story never gets a 10-12 scene (~47s) TTS script.
-  const clampedRawScenes = rawScenes.slice(0, targetConfig.sceneCount);
-  let fullScript = clampedRawScenes
+  // Narration first: script is the concatenation of scene narration lines,
+  // clamped to the word budget. Segments are then re-split from the FINAL
+  // script so scene count, script, captions and prompts can never drift
+  // apart (previously: equal scene slices + truncated script + duplicated
+  // padding scenes whose images matched nothing spoken).
+  let fullScript = rawScenes
     .map((s: any) => String(s.narration || '').trim())
     .filter(Boolean)
     .join(' ');
@@ -938,9 +880,42 @@ Every scene's "narration" should combine sequentially to form the complete spoke
         ? sliced.slice(0, lastPunct + 1).trim()
         : `${sliced.replace(/[,;:—-]+$/, '').trim()}.`;
   }
+  const segments = splitScriptIntoSegments(fullScript, targetConfig.sceneCount);
 
-  const totalDurationSec = scenes.reduce((sum, sc) => sum + sc.durationSec, 0);
-  const captionWords = buildCaptionWordsFromScript(fullScript, totalDurationSec);
+  let scenes: RenderScene[] = segments.map((segment, idx) => {
+    const raw = rawScenes[Math.min(idx, rawScenes.length - 1)] || {};
+    const motion: CameraMotion = VALID_MOTIONS.includes(raw.cameraMotion)
+      ? raw.cameraMotion
+      : idx % 2 === 0
+      ? 'slow-zoom-in'
+      : 'slow-zoom-out';
+    const overlay: OverlayType = VALID_OVERLAYS.includes(raw.overlay) ? raw.overlay : 'dust';
+    const transition: TransitionType = VALID_TRANSITIONS.includes(raw.transition)
+      ? raw.transition
+      : idx === 0
+      ? 'cut'
+      : 'crossfade';
+    return {
+      id: `sc-${jobId}-${idx + 1}`,
+      durationSec: targetPerScene,
+      transition,
+      mediaType: 'image' as const,
+      mediaUrl: '',
+      cameraMotion: motion,
+      overlay,
+      narration: segment,
+      // Image prompt quotes the exact spoken segment for this scene.
+      promptNotes: buildExactSegmentPrompt(
+        segment,
+        String(raw.promptNotes || `${styleHint}, vertical 9:16`),
+        idx
+      ),
+    };
+  });
+
+  const captionWords = buildCaptionWordsFromScript(fullScript, targetConfig.sec);
+  // Scene cuts at narration segment boundaries, not equal slices.
+  scenes = alignScenesToNarration(scenes, captionWords, fullScript, { tailSec: 0.3 });
 
   const safeTitle = trimYouTubeShortTitle(String(parsed.title || params.topic));
   const rawTags = Array.isArray(parsed.hashtags)

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BRILLIANT_SYMPHONY_PATH } from '../../lib/brilliantSymphony';
+import { alignScenesToNarration, estimateCaptionWords } from '../../lib/captionTiming';
 import { CaptionWord, RenderAudio, RenderJob, UserSettings } from '../types/renderManifest';
 import {
   createPreviewVoiceoverWavBlobUrl,
@@ -231,28 +232,7 @@ const VOICE_STYLES = [
 ];
 
 function buildLocalCaptionWords(script: string, totalDurationSec: number): CaptionWord[] {
-  const tokens = script.trim().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
-  const startOffset = 0.15;
-  const available = Math.max(1, totalDurationSec - 0.3);
-  const weights = tokens.map((w) => {
-    const base = Math.max(2, w.replace(/[^a-zA-Z0-9]/g, '').length);
-    const pause = /[.!?…—]$/.test(w) ? 3.5 : /[,;:]$/.test(w) ? 1.8 : 0;
-    return base + pause;
-  });
-  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-  let cursor = startOffset;
-  return tokens.map((w, idx) => {
-    const slice = (weights[idx] / totalWeight) * available;
-    const startSec = parseFloat(cursor.toFixed(2));
-    const endSec = parseFloat((cursor + slice * 0.92).toFixed(2));
-    cursor += slice;
-    return {
-      word: w.toUpperCase(),
-      startSec,
-      endSec: Math.max(startSec + 0.08, endSec),
-    };
-  });
+  return estimateCaptionWords(script, totalDurationSec);
 }
 
 export const AudioSettings: React.FC<AudioSettingsProps> = ({
@@ -945,18 +925,10 @@ export const AudioSettings: React.FC<AudioSettingsProps> = ({
           ? data.words
           : buildLocalCaptionWords(cleanScript, nextDuration);
 
-      // Keep total scene durations cleanly aligned without inflating 15s/30s/60s plans far past target (e.g. 30s -> 47s)
-      let nextScenes = scenes;
-      if (nextDuration > totalSceneDuration + 0.5 && scenes.length > 0) {
-        const targetCapSec =
-          scenes.length <= 4 ? 16 : scenes.length <= 6 ? 31 : 61;
-        const cappedDuration = Math.min(nextDuration, Math.max(totalSceneDuration, targetCapSec));
-        const scale = cappedDuration / Math.max(1, totalSceneDuration);
-        nextScenes = scenes.map((s) => ({
-          ...s,
-          durationSec: parseFloat(Math.max(1.5, s.durationSec * scale).toFixed(1)),
-        }));
-      }
+      // Scene cuts at narration segment boundaries from timed words.
+      const nextScenes = alignScenesToNarration(scenes, syncedWords, cleanScript, {
+        tailSec: 0.3,
+      });
 
       onChange({
         ...job,
