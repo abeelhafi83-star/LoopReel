@@ -53,8 +53,14 @@ export function hasRealAudioTrackUrl(url?: string | null): boolean {
   return url.startsWith('/api/renders/') || url.startsWith('data:audio/');
 }
 
-function isPlaceholderSceneVisual(url?: string | null): boolean {
-  if (!url || !url.trim()) return true;
+function isPlaceholderSceneVisual(
+  scene: { mediaUrl?: string | null; previewArtworkOnly?: boolean },
+  duplicateUrls: Set<string>
+): boolean {
+  const url = (scene.mediaUrl || '').trim();
+  if (!url) return true;
+  if (scene.previewArtworkOnly) return true; // preview cover, not a scene image
+  if (duplicateUrls.has(url)) return true; // same stuck image reused across scenes
   return false;
 }
 
@@ -140,11 +146,19 @@ export async function runFullVideoPipeline(
   // STAGE 1/3: Creating scenes (0% -> 35%) — Scene 1 ALWAYS generated first
   // =========================================================================
   if (!skipScenesAndVoiceover) {
+    const urlCounts = new Map<string, number>();
+    for (const s of currentJob.scenes) {
+      const u = (s.mediaUrl || '').trim();
+      if (u) urlCounts.set(u, (urlCounts.get(u) || 0) + 1);
+    }
+    const duplicateUrls = new Set(
+      [...urlCounts.entries()].filter(([, n]) => n > 1).map(([u]) => u)
+    );
     const scenesNeedingVisuals = currentJob.scenes
       .map((s, idx) => ({ scene: s, idx }))
       .filter(({ scene }) => {
         if (forceRegenerateScenes) return scene.mediaType !== 'video';
-        return scene.mediaType !== 'video' && isPlaceholderSceneVisual(scene.mediaUrl);
+        return scene.mediaType !== 'video' && isPlaceholderSceneVisual(scene, duplicateUrls);
       })
       .sort((a, b) => a.idx - b.idx);
 
@@ -220,6 +234,7 @@ export async function runFullVideoPipeline(
           ...updatedScenes[idx],
           mediaType: 'image',
           mediaUrl: data.imageUrl,
+          previewArtworkOnly: false,
           characterSeed: characterLock.seed,
           cameraMotion:
             updatedScenes[idx].cameraMotion && updatedScenes[idx].cameraMotion !== 'none'
@@ -421,6 +436,7 @@ export async function runFullVideoPipeline(
                 ...updatedScenes[idx],
                 mediaType: 'image',
                 mediaUrl: regenData.imageUrl,
+                previewArtworkOnly: false,
                 characterSeed: characterLock.seed,
                 characterConsistency: {
                   checked: true,
@@ -546,7 +562,14 @@ export async function runFullVideoPipeline(
             : buildFallbackCaptionWords(narrationScript, nextDuration);
 
           let nextScenes = currentJob.scenes;
-          if (nextDuration > totalSceneDuration + 0.5 && currentJob.scenes.length > 0) {
+          if (nextDuration < totalSceneDuration - 0.5 && currentJob.scenes.length > 0) {
+            // Trim dead tail: scenes end 0.3s after narration, then end card.
+            const scale = (nextDuration + 0.3) / Math.max(1, totalSceneDuration);
+            nextScenes = currentJob.scenes.map((s) => ({
+              ...s,
+              durationSec: parseFloat(Math.max(1.5, s.durationSec * scale).toFixed(2)),
+            }));
+          } else if (nextDuration > totalSceneDuration + 0.5 && currentJob.scenes.length > 0) {
             const targetCapSec =
               currentJob.scenes.length <= 4
                 ? 16
@@ -610,18 +633,41 @@ export async function runFullVideoPipeline(
     percent: 66,
   });
 
-  const payloadJob: RenderJob = useFreeTrial
-    ? {
-        ...currentJob,
-        branding: {
-          showWatermark: false,
-          watermarkText: '',
-          showEndCard: true,
-          endCardContext: 'free-trial',
-          endCardVersion: 1,
-        },
-      }
-    : currentJob;
+  // Trim any remaining dead tail using caption end (existing voiceover case).
+  const captionEnd = Math.max(0, ...(currentJob.captions?.words || []).map((w) => w.endSec || 0));
+  const sceneTotal = currentJob.scenes.reduce((s, sc) => s + (Number(sc.durationSec) || 0), 0);
+  if (captionEnd > 5 && sceneTotal > captionEnd + 1) {
+    const scale = (captionEnd + 0.3) / sceneTotal;
+    currentJob = {
+      ...currentJob,
+      scenes: currentJob.scenes.map((sc) => ({
+        ...sc,
+        durationSec: parseFloat(Math.max(1.5, sc.durationSec * scale).toFixed(2)),
+      })),
+    };
+    onJobUpdate(currentJob);
+  }
+  const endCardOn = useFreeTrial || currentJob.branding?.showEndCard !== false;
+  const payloadJob: RenderJob = {
+    ...currentJob,
+    audio: {
+      ...currentJob.audio,
+      // Symphony default actually mixed in unless user chose None (volume 0).
+      backgroundMusicUrl:
+        currentJob.audio?.backgroundMusicUrl?.trim() ||
+        ((currentJob.audio?.musicVolume ?? 0.2) > 0
+          ? '/assets/music/brilliant-symphony-strings.mp3'
+          : ''),
+      musicVolume: currentJob.audio?.musicVolume ?? 0.2,
+    },
+    branding: {
+      showWatermark: false,
+      watermarkText: '',
+      showEndCard: endCardOn,
+      endCardContext: useFreeTrial ? 'free-trial' : endCardOn ? 'story-default' : 'paid-clean',
+      endCardVersion: 1,
+    },
+  };
 
   const headers = await getOptionalAuthHeaders();
   const renderRes = await fetch('/api/render', {

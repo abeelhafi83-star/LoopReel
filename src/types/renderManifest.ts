@@ -77,6 +77,8 @@ export interface RenderScene {
   sfxPrompt?: string;
   characterSeed?: number;
   characterConsistency?: RenderSceneConsistency;
+  /** Preview cover only — must be replaced by a generated per-scene image before export. */
+  previewArtworkOnly?: boolean;
 }
 
 export interface RenderAudio {
@@ -102,6 +104,7 @@ export interface RenderCaptions {
 export type EndCardContext =
   | 'free-trial'
   | 'autopilot-promo'
+  | 'story-default'
   | 'paid-clean'
   | 'none';
 

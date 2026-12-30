@@ -1638,6 +1638,7 @@ app.post('/api/render', async (req: Request, res: Response) => {
     branding: cleanBrandingForEndCardContext(
       resolveEndCardContext({
         paidSubscriber: getUserPurchaseSummary(verified.uid).paidAccounts > 0,
+        showEndCard: job.branding?.showEndCard,
       })
     ),
   };

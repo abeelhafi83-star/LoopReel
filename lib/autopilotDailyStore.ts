@@ -185,7 +185,7 @@ export interface AutopilotRunLogEntry {
   storage_provider?: PermanentStorageProvider;
   credits_used: number;
   duration_sec?: number;
-  end_card_context?: 'free-trial' | 'autopilot-promo' | 'paid-clean' | 'none';
+  end_card_context?: 'free-trial' | 'autopilot-promo' | 'story-default' | 'paid-clean' | 'none';
   end_card_applied?: boolean;
   created_at: string;
   completed_at?: string;

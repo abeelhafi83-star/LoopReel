@@ -494,18 +494,35 @@ export const CaptionsEditor: React.FC<CaptionsEditorProps> = ({
                 ? 'Escenas limpias — sin banner superior'
                 : 'Clean scenes — no top banner'}
             </div>
+            <label className="flex items-center gap-2 mt-2 text-[11px] font-bold text-white cursor-pointer">
+              <input
+                type="checkbox"
+                checked={job.branding?.showEndCard !== false}
+                onChange={(e) =>
+                  onChange({
+                    ...job,
+                    branding: {
+                      ...job.branding,
+                      showEndCard: e.target.checked,
+                      endCardContext: e.target.checked ? 'story-default' : 'paid-clean',
+                    },
+                  })
+                }
+              />
+              Ending message (silent 2s end card) — on by default
+            </label>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              {endCardContext === 'free-trial' || endCardContext === 'autopilot-promo'
+              {job.branding?.showEndCard !== false
                 ? isAr
                   ? 'تتم إضافة بطاقة نهاية أنيقة لـ LoopReel لمدة 1.5 ثانية بعد القصة.'
                   : isEs
                   ? 'Se añade una tarjeta final elegante de LoopReel de 1.5 segundos al terminar la historia.'
-                  : 'A sleek 1.5-second LoopReel end card is appended after the story.'
+                  : 'Silent 2s end card right after narration: Made with LoopReel · Try 1 free at tryloopreel.com.'
                 : isAr
                 ? 'تبقى التصديرات المدفوعة نظيفة 100% بدون علامة مائية أو بطاقة نهاية.'
                 : isEs
                 ? 'Las exportaciones de pago se mantienen 100% limpias sin marca de agua ni tarjeta final.'
-                : 'Paid exports stay fully clean with no watermark or end card.'}
+                : 'Ending message off — clean export with no end card (paid clean option).'}
             </p>
           </div>
         </div>

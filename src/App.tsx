@@ -537,7 +537,7 @@ export function App() {
 
       const preview = buildInstantStoryPreview(ideaText, pack);
 
-      const applyFreeEndCard = !authUser || freeTrialState.eligible;
+      const applyFreeEndCard = job.branding?.showEndCard !== false;
       const baseJob = buildRenderJobFromPreview(preview, job, applyFreeEndCard);
 
       const targetSec = parseInt(draft.duration, 10) || 30;
@@ -764,7 +764,7 @@ export function App() {
         const artStyle = getWizardArtStyleById(payload.artStyleId);
         const captionCard = getWizardCaptionCardById(payload.captionStyleId);
         const musicPreset = getWizardMusicById(payload.musicId);
-        const applyFreeEndCard = !authUser || freeTrialState.eligible;
+        const applyFreeEndCard = job.branding?.showEndCard !== false;
         const baseJob = buildRenderJobFromPreview(
           payload.preview,
           job,
@@ -2661,7 +2661,7 @@ export function App() {
             idea,
             getTemplatePackById('true_story')
           );
-          const rebuilt = buildRenderJobFromPreview(preview, job, !authUser || freeTrialState.eligible);
+          const rebuilt = buildRenderJobFromPreview(preview, job, job.branding?.showEndCard !== false);
           setGuidedTopic(idea);
           setSelectedStoryArtworkUrl(null);
           setLastCompiled(null);

@@ -36,6 +36,7 @@ export const CAPTION_SAFE_ZONE = {
 export type EndCardContext =
   | 'free-trial'
   | 'autopilot-promo'
+  | 'story-default'
   | 'paid-clean'
   | 'none';
 
@@ -62,17 +63,19 @@ export function resolveEndCardContext(input: {
   freeTrialReserved?: boolean;
   autopilotPromo?: boolean;
   paidSubscriber?: boolean;
+  /** Toggle: undefined = ON (Ibrahim story/daily default, incl. owner). */
+  showEndCard?: boolean;
 }): EndCardContext {
   if (input.freeTrialReserved) return 'free-trial';
   if (input.autopilotPromo) return 'autopilot-promo';
-  if (input.paidSubscriber) return 'paid-clean';
-  return 'none';
+  if (input.showEndCard === false) return input.paidSubscriber ? 'paid-clean' : 'none';
+  return 'story-default';
 }
 
 export function isEndCardEligibleContext(
   context?: EndCardContext | null
-): context is 'free-trial' | 'autopilot-promo' {
-  return context === 'free-trial' || context === 'autopilot-promo';
+): context is 'free-trial' | 'autopilot-promo' | 'story-default' {
+  return context === 'free-trial' || context === 'autopilot-promo' || context === 'story-default';
 }
 
 export function shouldAppendEndCard(

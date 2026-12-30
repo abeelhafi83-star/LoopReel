@@ -889,7 +889,11 @@ export async function renderRealMp4Job(
       : null;
     const rawBgmVol = Number(renderJob.audio?.musicVolume ?? 0.2);
     const bgmVol = Number.isFinite(rawBgmVol) ? Math.max(0, Math.min(0.4, rawBgmVol)) : 0.2;
-    const bgmUrl = (renderJob.audio?.backgroundMusicUrl || '').trim();
+    const bgmUrl =
+      (renderJob.audio?.backgroundMusicUrl || '').trim() ||
+      (bgmVol > 0 ? '/assets/music/brilliant-symphony-strings.mp3' : '');
+    // UI 20% must be audible under voice: map 0.20 -> 0.38 gain (asset -15 LUFS).
+    const bgmGain = Math.min(0.55, bgmVol * 1.9);
     const bgmLocal =
       bgmUrl && bgmVol > 0
         ? await resolveAssetToLocalFile(bgmUrl, workDir, 'bgm', 'mp3')
@@ -963,7 +967,7 @@ export async function renderRealMp4Job(
       filterChains.push(
         `[cata]aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[sfx]`,
         `[${voIdx}:a]aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[vo]`,
-        `[${bgmIdx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${bgmVol.toFixed(2)},atrim=0:${audioEndStr},afade=t=out:st=${fadeStart}:d=1.5,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[bgm]`,
+        `[${bgmIdx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${bgmGain.toFixed(2)},atrim=0:${audioEndStr},afade=t=out:st=${fadeStart}:d=1.5,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[bgm]`,
         `[sfx][vo][bgm]amix=inputs=3:duration=first:dropout_transition=2:normalize=0[aout]`
       );
     } else if (voIdx !== -1) {
@@ -975,7 +979,7 @@ export async function renderRealMp4Job(
     } else if (bgmIdx !== -1) {
       filterChains.push(
         `[cata]aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[sfx]`,
-        `[${bgmIdx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${Math.max(0.22, bgmVol).toFixed(2)},atrim=0:${audioEndStr},afade=t=out:st=${fadeStart}:d=1.5,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[bgm]`,
+        `[${bgmIdx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${Math.max(0.38, bgmGain).toFixed(2)},atrim=0:${audioEndStr},afade=t=out:st=${fadeStart}:d=1.5,apad=whole_dur=${totalDurStr},atrim=0:${totalDurStr}[bgm]`,
         `[sfx][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]`
       );
     } else {

@@ -696,16 +696,23 @@ export function buildRenderJobFromPreview(
   existingJob: RenderJob,
   applyFreeEndCard = true
 ): RenderJob {
-  const scenes: RenderScene[] = preview.scenes.map((s, idx) => ({
-    id: `preview_sc_${idx + 1}_${Date.now().toString(36)}`,
-    durationSec: s.durationSec,
-    transition: idx === 0 ? 'cut' : 'crossfade',
-    mediaType: 'image',
-    mediaUrl: '', // clear stale default/previous-story artwork; preview fallback rebinds by new title
-    cameraMotion: s.cameraMotion,
-    overlay: s.overlay,
-    promptNotes: s.visualPrompt,
-  }));
+  // 8 scenes (each beat split in two) so the image changes every ~7s and
+  // matches the exact spoken line — never one stuck cover image.
+  const scenes: RenderScene[] = preview.scenes.flatMap((s, idx) => {
+    const tokens = s.narration.split(/\s+/).filter(Boolean);
+    const mid = Math.max(1, Math.ceil(tokens.length / 2));
+    const halves = [tokens.slice(0, mid).join(' '), tokens.slice(mid).join(' ')].filter(Boolean);
+    return halves.map((line, h) => ({
+      id: `preview_sc_${idx * 2 + h + 1}_${Date.now().toString(36)}`,
+      durationSec: parseFloat((s.durationSec / halves.length).toFixed(2)),
+      transition: idx === 0 && h === 0 ? ('cut' as const) : ('crossfade' as const),
+      mediaType: 'image' as const,
+      mediaUrl: '', // generated per-scene in pipeline; preview cover is previewArtworkOnly
+      cameraMotion: s.cameraMotion,
+      overlay: s.overlay,
+      promptNotes: `Scene ${idx * 2 + h + 1}: show exactly this moment: "${line}" Setting: ${s.visualPrompt}. Same locked character, Modern Cartoon expressive faces, no real-looking people, NO text, NO words, NO captions in the image.`,
+    }));
+  });
 
   // Build timed caption words directly from the preview narration
   const words: RenderJob['captions']['words'] = [];
@@ -761,7 +768,7 @@ export function buildRenderJobFromPreview(
       words,
     },
     branding: cleanBrandingForEndCardContext(
-      applyFreeEndCard ? 'free-trial' : 'none'
+      applyFreeEndCard ? 'story-default' : 'none'
     ),
   };
 }

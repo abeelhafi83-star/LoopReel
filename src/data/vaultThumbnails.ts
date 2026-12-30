@@ -454,6 +454,7 @@ export function ensureJobPreviewArtwork(job: RenderJob): RenderJob {
       if (scene.mediaUrl && scene.mediaUrl.trim().length > 0) return scene;
       return {
         ...scene,
+        previewArtworkOnly: true,
         mediaType: 'image',
         mediaUrl: isLynx
           ? LYNX_SCENE_STATIC_IMAGES[idx % LYNX_SCENE_STATIC_IMAGES.length]
