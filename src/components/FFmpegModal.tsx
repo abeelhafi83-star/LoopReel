@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { copyTextToClipboard } from '../utils/clipboard';
 import { buildFFmpegScript } from '../../lib/ffmpegBuilder';
 import { RenderJob } from '../types/renderManifest';
 import {
@@ -34,10 +35,12 @@ export const FFmpegModal: React.FC<FFmpegModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleCopy = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
+  const handleCopy = async (text: string, id: string) => {
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      setCopied(id);
+      setTimeout(() => setCopied(null), 2000);
+    }
   };
 
   const handleDownloadBash = () => {

@@ -1,0 +1,1157 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private subscriber account profile storing plan tier, monthly credit balance, and default webhook configuration.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "planTier": {
+          "type": "string",
+          "enum": [
+            "starter",
+            "creator_daily",
+            "agency_pro"
+          ]
+        },
+        "monthlyCredits": {
+          "type": "integer"
+        },
+        "creditsUsed": {
+          "type": "integer"
+        },
+        "defaultWebhookUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "planSource": {
+          "type": "string",
+          "enum": [
+            "free",
+            "paid",
+            "founding",
+            "promo",
+            "owner"
+          ]
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "planTier",
+        "monthlyCredits",
+        "creditsUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutopilotChannel": {
+      "title": "AutopilotChannel",
+      "description": "An automated short-form video channel configuration with niche, posting cadence, voice/style settings, and non-repeating topic memory.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "niche": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "visualStyle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "videoLength": {
+          "type": "string",
+          "enum": [
+            "15s",
+            "30s",
+            "60s"
+          ]
+        },
+        "voice": {
+          "type": "string",
+          "enum": [
+            "Kore",
+            "Charon",
+            "Puck",
+            "Fenrir",
+            "Zephyr"
+          ]
+        },
+        "cadence": {
+          "type": "string",
+          "enum": [
+            "daily",
+            "every_other_day",
+            "three_per_week",
+            "weekly"
+          ]
+        },
+        "postTimeUtc": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "platforms": {
+          "type": "array",
+          "description": "Up to 4 target short-form platforms."
+        },
+        "webhookUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "autoPublish": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "nextRunAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastRunAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "recentTopics": {
+          "type": "array",
+          "description": "Up to 25 previously generated topics to prevent repetition."
+        },
+        "totalGenerated": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "channelName",
+        "niche",
+        "visualStyle",
+        "videoLength",
+        "voice",
+        "cadence",
+        "postTimeUtc",
+        "platforms",
+        "autoPublish",
+        "isActive",
+        "nextRunAt",
+        "recentTopics",
+        "totalGenerated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutopilotRun": {
+      "title": "AutopilotRun",
+      "description": "Record of an automatically generated and compiled short-form video episode for a channel.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "script": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "sceneCount": {
+          "type": "integer"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "awaiting_approval",
+            "published",
+            "failed"
+          ]
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "voiceoverUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "platforms": {
+          "type": "array",
+          "description": "Up to 4 platforms targeted by this episode."
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "mediaId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "serverRunId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sizeBytes": {
+          "type": "number",
+          "minimum": 1
+        },
+        "mediaStatus": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "missing"
+          ]
+        },
+        "reconciledAtIso": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "channelId",
+        "topic",
+        "title",
+        "script",
+        "sceneCount",
+        "durationSec",
+        "status",
+        "videoUrl",
+        "coverUrl",
+        "platforms",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Append-only live visitor and creator activity event for the private Owner Activity Dashboard.",
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "page_visit",
+            "try_free_clicked",
+            "preview_created",
+            "transform_upload",
+            "transform_generate",
+            "user_signup",
+            "free_video_started",
+            "video_exported",
+            "purchase_completed",
+            "install_click_android",
+            "install_click_ios",
+            "app_installed"
+          ]
+        },
+        "device": {
+          "type": "string",
+          "enum": [
+            "android",
+            "ios",
+            "desktop"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isStandalone": {
+          "type": "boolean"
+        },
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "utmSource": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "utmMedium": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "utmCampaign": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "deviceId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isOwnerDevice": {
+          "type": "boolean"
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "planName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventType",
+        "device",
+        "source",
+        "path",
+        "isStandalone",
+        "createdAt"
+      ]
+    },
+    "AiUsageEvent": {
+      "title": "AiUsageEvent",
+      "description": "Owner-only append-only Gemini API usage and cost record for per-video cost tracking.",
+      "type": "object",
+      "properties": {
+        "featureType": {
+          "type": "string",
+          "enum": [
+            "script",
+            "image",
+            "true_animation",
+            "voiceover",
+            "music",
+            "captions",
+            "other"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inputTokens": {
+          "type": "number"
+        },
+        "outputTokens": {
+          "type": "number"
+        },
+        "imageCount": {
+          "type": "number"
+        },
+        "videoSeconds": {
+          "type": "number"
+        },
+        "audioSeconds": {
+          "type": "number"
+        },
+        "estimated": {
+          "type": "boolean"
+        },
+        "estimatedCostUsd": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "featureType",
+        "model",
+        "userId",
+        "estimated",
+        "estimatedCostUsd",
+        "createdAt"
+      ]
+    },
+    "ExportedVideoCost": {
+      "title": "ExportedVideoCost",
+      "description": "Owner-only summary of summed Gemini API costs attached when an MP4 video export completes.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "videoType": {
+          "type": "string",
+          "enum": [
+            "true_animation",
+            "image_scenes"
+          ]
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "studio_export",
+            "autopilot"
+          ]
+        },
+        "totalCostUsd": {
+          "type": "number"
+        },
+        "scriptCostUsd": {
+          "type": "number"
+        },
+        "imageCostUsd": {
+          "type": "number"
+        },
+        "videoCostUsd": {
+          "type": "number"
+        },
+        "voiceoverCostUsd": {
+          "type": "number"
+        },
+        "musicCostUsd": {
+          "type": "number"
+        },
+        "captionsCostUsd": {
+          "type": "number"
+        },
+        "otherCostUsd": {
+          "type": "number"
+        },
+        "eventCount": {
+          "type": "integer"
+        },
+        "hasEstimated": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "title",
+        "videoType",
+        "durationSec",
+        "userId",
+        "totalCostUsd",
+        "scriptCostUsd",
+        "imageCostUsd",
+        "videoCostUsd",
+        "voiceoverCostUsd",
+        "musicCostUsd",
+        "captionsCostUsd",
+        "otherCostUsd",
+        "eventCount",
+        "hasEstimated",
+        "createdAt"
+      ]
+    },
+    "VideoPass": {
+      "title": "VideoPass",
+      "description": "Mirrored entitlement record for a $9.99 Single True AI Video Pass granted via verified Stripe Checkout/webhook (server ledger remains authoritative for redemption).",
+      "type": "object",
+      "properties": {
+        "passId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productType": {
+          "type": "string",
+          "enum": [
+            "single_ai_video_pass"
+          ]
+        },
+        "stripeSessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 180,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amountTotalCents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "usd"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "reserved",
+            "consumed"
+          ]
+        },
+        "maxDurationSec": {
+          "type": "integer",
+          "description": "Maximum allowed True AI Video duration in seconds (40 for Single Pass)."
+        },
+        "succeededSceneCount": {
+          "type": "integer"
+        },
+        "grantedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "reservedProjectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "consumedProjectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "consumedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "passId",
+        "ownerId",
+        "productType",
+        "stripeSessionId",
+        "amountTotalCents",
+        "currency",
+        "status",
+        "maxDurationSec",
+        "succeededSceneCount",
+        "grantedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FreeTrialUsage": {
+      "title": "FreeTrialUsage",
+      "description": "Immutable one-time record tracking that a signed-in account has consumed its 1 free watermarked image-scene video trial (up to 45s).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "used": {
+          "type": "boolean"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "watermarked": {
+          "type": "boolean"
+        },
+        "usedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "used",
+        "projectId",
+        "durationSec",
+        "watermarked",
+        "usedAtIso",
+        "createdAt"
+      ]
+    },
+    "PostingLog": {
+      "title": "PostingLog",
+      "description": "Per-platform Autopilot/webhook posting log keyed deterministically by storyId + platform + UTC date to prevent duplicate posts and allow retrying only failed platforms.",
+      "type": "object",
+      "properties": {
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storyId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storyTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "TikTok",
+            "YouTube Shorts",
+            "Instagram Reels",
+            "Facebook Reels"
+          ]
+        },
+        "postDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "posting",
+            "posted",
+            "failed",
+            "skipped_duplicate",
+            "skipped"
+          ]
+        },
+        "runId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "attempts": {
+          "type": "integer"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "postedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "idempotencyKey",
+        "ownerId",
+        "channelId",
+        "storyId",
+        "storyTitle",
+        "platform",
+        "postDate",
+        "status",
+        "runId",
+        "attempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExitFeedback": {
+      "title": "ExitFeedback",
+      "description": "Guest-only feedback response submitted from the non-blocking free-preview card or immediate exit popup after engagement (mouse-leave top, Back, visibility/pagehide return, preview/export abandonment; legacy idle retained), readable strictly by the verified app owner.",
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": [
+            "Too expensive",
+            "Confusing",
+            "Quality bad",
+            "Just looking",
+            "Other",
+            ""
+          ]
+        },
+        "otherText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Optional 1-5 star rating from free_preview feedback."
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "free_preview",
+            "inline_home",
+            "mouse_leave_top",
+            "back",
+            "visibility_hidden",
+            "pagehide_return",
+            "preview_close",
+            "export_abandon",
+            "flow_abandon",
+            "idle_20s",
+            "idle_45s"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isGuest": {
+          "type": "boolean"
+        },
+        "visitorStatus": {
+          "type": "string",
+          "enum": [
+            "guest",
+            "signed_in"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reason",
+        "otherText",
+        "trigger",
+        "path",
+        "sessionId",
+        "isGuest",
+        "visitorStatus",
+        "createdAt"
+      ]
+    },
+    "VideoRating": {
+      "title": "VideoRating",
+      "description": "Post-export 1-5 star video rating and optional comment submitted by a signed-in user after a successful MP4 export, readable strictly by the verified app owner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "exportKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "videoTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "isFreeTrial": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "exportKey",
+        "rating",
+        "comment",
+        "videoTitle",
+        "isFreeTrial",
+        "createdAt"
+      ]
+    },
+    "SeriesConfig": {
+      "title": "SeriesConfig",
+      "description": "Guided 8-step Create Series configuration saved per creator (niche, voice, music, art style, caption style, effects, planned publish schedule).",
+      "type": "object",
+      "properties": {
+        "seriesId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seriesName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "nicheId": {
+          "type": "string",
+          "enum": [
+            "true_story",
+            "reddit_story",
+            "horror",
+            "motivation",
+            "real_estate",
+            "restaurant_promo"
+          ]
+        },
+        "customIdea": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en-US",
+            "es-ES",
+            "fr-FR",
+            "de-DE",
+            "pt-BR",
+            "ar-SA"
+          ]
+        },
+        "voice": {
+          "type": "string",
+          "enum": [
+            "Kore",
+            "Charon",
+            "Puck",
+            "Fenrir",
+            "Zephyr"
+          ]
+        },
+        "musicId": {
+          "type": "string",
+          "enum": [
+            "none",
+            "cinematic_ambient",
+            "deep_tech",
+            "lofi_beat",
+            "custom_url"
+          ]
+        },
+        "customMusicUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "artStyleId": {
+          "type": "string",
+          "enum": [
+            "modern_cartoon",
+            "3d_animation",
+            "mythology",
+            "storybook",
+            "anime",
+            "painting",
+            "dark_fantasy",
+            "toy_blocks",
+            "realism",
+            "fantastic"
+          ]
+        },
+        "captionStyleId": {
+          "type": "string",
+          "enum": [
+            "bold_stroke",
+            "red_highlight",
+            "sleek",
+            "karaoke",
+            "majestic",
+            "beast"
+          ]
+        },
+        "glitchEffect": {
+          "type": "boolean"
+        },
+        "animatedHookEnabled": {
+          "type": "boolean"
+        },
+        "animatedHookModel": {
+          "type": "string",
+          "enum": [
+            "gemini-omni-flash"
+          ]
+        },
+        "platforms": {
+          "type": "array",
+          "description": "Up to 3 target short-form platforms."
+        },
+        "duration": {
+          "type": "string",
+          "enum": [
+            "15s",
+            "30s",
+            "40s",
+            "60s"
+          ]
+        },
+        "cadence": {
+          "type": "string",
+          "enum": [
+            "daily",
+            "three_per_week",
+            "weekly"
+          ]
+        },
+        "publishTime": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "generateSixHoursBefore": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "planned"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "seriesId",
+        "ownerId",
+        "seriesName",
+        "nicheId",
+        "customIdea",
+        "language",
+        "voice",
+        "musicId",
+        "customMusicUrl",
+        "artStyleId",
+        "captionStyleId",
+        "glitchEffect",
+        "animatedHookEnabled",
+        "animatedHookModel",
+        "platforms",
+        "duration",
+        "cadence",
+        "publishTime",
+        "generateSixHoursBefore",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user account profile containing email PII, subscription plan tier, and credit counters. Owner-only read/write, plus verified app admin read/list."
+    },
+    "/users/{userId}/channels/{channelId}": {
+      "schema": {
+        "$ref": "#/entities/AutopilotChannel"
+      },
+      "description": "Subscriber's automated video channel schedules and topic memory."
+    },
+    "/users/{userId}/channels/{channelId}/runs/{runId}": {
+      "schema": {
+        "$ref": "#/entities/AutopilotRun"
+      },
+      "description": "Generated Autopilot episode records, compiled MP4 links, and publish status."
+    },
+    "/activityEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/ActivityEvent"
+      },
+      "description": "Append-only live visitor, install click, and export telemetry readable strictly by the verified app owner/admin."
+    },
+    "/aiUsageEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/AiUsageEvent"
+      },
+      "description": "Owner-only append-only Gemini API usage events used to calculate per-feature and per-video costs."
+    },
+    "/exportedVideoCosts/{exportId}": {
+      "schema": {
+        "$ref": "#/entities/ExportedVideoCost"
+      },
+      "description": "Owner-only summed Gemini API cost records attached upon completed video export."
+    },
+    "/users/{userId}/videoPasses/{passId}": {
+      "schema": {
+        "$ref": "#/entities/VideoPass"
+      },
+      "description": "Per-user Single True AI Video Pass entitlements synced from the verified server-side Stripe ledger."
+    },
+    "/freeTrialUsage/{userId}": {
+      "schema": {
+        "$ref": "#/entities/FreeTrialUsage"
+      },
+      "description": "Immutable one-time record preventing reuse of the 1 free image-scene video trial per account."
+    },
+    "/users/{userId}/postingLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/PostingLog"
+      },
+      "description": "Idempotent per-story, per-platform, per-day posting log locking active dispatches and preventing duplicate social posts."
+    },
+    "/exitFeedback/{feedbackId}": {
+      "schema": {
+        "$ref": "#/entities/ExitFeedback"
+      },
+      "description": "Guest-only exit feedback responses (create-only for unauthenticated guests with strict schema validation; read/list/delete restricted to verified owner)."
+    },
+    "/videoRatings/{ratingId}": {
+      "schema": {
+        "$ref": "#/entities/VideoRating"
+      },
+      "description": "Post-export 1-5 star ratings submitted by signed-in creators after successful MP4 export; strictly owner-only read/list/delete."
+    },
+    "/users/{userId}/series/{seriesId}": {
+      "schema": {
+        "$ref": "#/entities/SeriesConfig"
+      },
+      "description": "Owner-only guided 8-step Create Series configurations and planned schedule preferences."
+    }
+  }
+}

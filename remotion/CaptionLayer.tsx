@@ -1,322 +1,160 @@
-import React, { useMemo } from 'react';
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { CaptionStyle, CaptionWord } from './types';
+import React from 'react';
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { RenderCaptions } from '../src/types/renderManifest';
+import { groupWordsIntoPhrases } from '../lib/captionPhrases';
+import { CAPTION_SAFE_ZONE } from '../lib/videoLayout';
 
 interface CaptionLayerProps {
-  words: CaptionWord[];
-  style: CaptionStyle;
-  showSafeZoneGuides?: boolean;
+  captions: RenderCaptions;
 }
 
-interface WordChunk {
-  words: CaptionWord[];
-  startSec: number;
-  endSec: number;
-}
-
-export const CaptionLayer: React.FC<CaptionLayerProps> = ({
-  words,
-  style = 'bold-pop',
-  showSafeZoneGuides = false,
-}) => {
+export const CaptionLayer: React.FC<CaptionLayerProps> = ({ captions }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const currentSec = frame / fps;
 
-  // Group words into natural short phrases (3 to 4 words per chunk)
-  const chunks = useMemo<WordChunk[]>(() => {
-    if (!words || words.length === 0) return [];
-    const result: WordChunk[] = [];
-    const chunkSize = 3;
-    for (let i = 0; i < words.length; i += chunkSize) {
-      const slice = words.slice(i, i + chunkSize);
-      result.push({
-        words: slice,
-        startSec: slice[0].startSec,
-        endSec: slice[slice.length - 1].endSec + 0.25, // slight persistence
-      });
-    }
-    return result;
-  }, [words]);
-
-  // Find the currently active chunk
-  const currentChunk = useMemo(() => {
-    return chunks.find(
-      (c) => currentSec >= c.startSec - 0.05 && currentSec <= c.endSec
-    );
-  }, [chunks, currentSec]);
-
-  if (!currentChunk && !showSafeZoneGuides) {
+  if (
+    captions?.enabled === false ||
+    captions?.captionsEnabled === false ||
+    captions?.style === 'none' ||
+    !captions?.words ||
+    captions.words.length === 0
+  ) {
     return null;
   }
 
-  // Safe zone guidelines:
-  // In vertical 9:16 (1080x1920), top 200px is occupied by search/tabs;
-  // bottom 480px-540px is occupied by caption text, music title, like/share icons on right.
-  // The golden vertical position for kinetic captions is ~ 65% to 70% from top (bottom ~ 30%).
+  const currentSec = frame / fps;
+
+  // Frame-0 Hook Title Card owns the first 1.0 second cleanly before switching to kinetic captions
+  if (currentSec < 1.0) {
+    return null;
+  }
+
+  const phrases = groupWordsIntoPhrases(captions.words);
+  if (phrases.length === 0) return null;
+
+  let activePhraseIdx = -1;
+  let activeWordIdxInPhrase = 0;
+
+  for (let pIdx = 0; pIdx < phrases.length; pIdx++) {
+    const phrase = phrases[pIdx];
+    const nextPhraseStart = phrases[pIdx + 1]?.startSec ?? phrase.endSec + 0.45;
+    if (currentSec >= phrase.startSec && currentSec < Math.max(phrase.endSec + 0.15, nextPhraseStart)) {
+      activePhraseIdx = pIdx;
+      // Locate the currently spoken word inside this 3-5 word phrase
+      for (let wIdx = 0; wIdx < phrase.words.length; wIdx++) {
+        const w = phrase.words[wIdx];
+        const nextWordStart = phrase.words[wIdx + 1]?.startSec ?? phrase.endSec + 0.25;
+        if (currentSec >= w.startSec && currentSec <= Math.max(w.endSec + 0.08, nextWordStart)) {
+          activeWordIdxInPhrase = wIdx;
+          break;
+        }
+        if (currentSec >= w.startSec) {
+          activeWordIdxInPhrase = wIdx;
+        }
+      }
+      break;
+    }
+  }
+
+  // If the first phrase starts before 1.0s and we just exited the 1.0s Hook Title Card, show it cleanly
+  if (activePhraseIdx === -1 && currentSec >= 1.0 && currentSec <= phrases[0].endSec + 0.3) {
+    activePhraseIdx = 0;
+    activeWordIdxInPhrase = phrases[0].words.length - 1;
+  }
+
+  if (activePhraseIdx === -1) {
+    return null;
+  }
+
+  const chunk = phrases[activePhraseIdx].words;
+  const activeWord = chunk[activeWordIdxInPhrase] || chunk[0];
+
+  const wordStartFrame = Math.round((activeWord?.startSec || 1.0) * fps);
+  const popProgress = spring({
+    frame: Math.max(0, frame - wordStartFrame),
+    fps,
+    config: { damping: 14, stiffness: 260, mass: 0.6 },
+  });
+  const activeScale = interpolate(popProgress, [0, 1], [0.94, 1.08]);
+
+  // Legacy top/center/bottom values all normalize to the FFmpeg center-lower
+  // safe zone: below faces, above Reels/TikTok bottom UI.
+  const positionClass = 'justify-end';
+
+  const highlightColor = captions.highlightColor || '#9333EA';
+  const fontSize = Math.max(40, Math.min(86, captions.fontSize || 62));
+  const style = captions.style || 'purple-pill-karaoke';
+
   return (
-    <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      {/* Optional Safe Zone Visualization Overlay for creators */}
-      {showSafeZoneGuides && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            border: '2px dashed rgba(239, 68, 68, 0.4)',
-            pointerEvents: 'none',
-          }}
-        >
-          {/* Top header margin */}
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '180px',
-              backgroundColor: 'rgba(239, 68, 68, 0.12)',
-              borderBottom: '1px dashed rgba(239, 68, 68, 0.5)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#f87171',
-              fontSize: '24px',
-              fontWeight: 700,
-              letterSpacing: '1px',
-            }}
-          >
-            TOP SAFE MARGIN (SEARCH / TABS)
-          </div>
+    <AbsoluteFill
+      className={`pointer-events-none flex flex-col items-center ${positionClass}`}
+      style={{
+        paddingLeft: CAPTION_SAFE_ZONE.marginLeft,
+        paddingRight: CAPTION_SAFE_ZONE.marginRight,
+        paddingBottom: CAPTION_SAFE_ZONE.marginVertical,
+      }}
+    >
+      <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-center max-w-[820px]">
+        {chunk.map((w, idx) => {
+          const isActive = idx === activeWordIdxInPhrase;
 
-          {/* Right rail margin (Like, Comment, Share icons) */}
-          <div
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: '180px',
-              bottom: '480px',
-              width: '160px',
-              backgroundColor: 'rgba(239, 68, 68, 0.08)',
-              borderLeft: '1px dashed rgba(239, 68, 68, 0.4)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              writingMode: 'vertical-rl',
-              color: '#f87171',
-              fontSize: '20px',
-              fontWeight: 600,
-            }}
-          >
-            RIGHT RAIL UI (ICONS)
-          </div>
+          const baseTextShadow =
+            style === 'neon-glow'
+              ? isActive
+                ? `0 0 24px ${highlightColor}, 0 0 48px ${highlightColor}, 0 6px 14px rgba(0,0,0,0.95)`
+                : '0 4px 12px rgba(0,0,0,0.95)'
+              : style === 'clean-minimal'
+              ? '0 4px 16px rgba(0,0,0,0.85)'
+              : '0 8px 0 #000, -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 4px 4px 0 #000, 0 12px 24px rgba(0,0,0,0.9)';
 
-          {/* Bottom margin (Sound bar, TikTok text, profile) */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: '480px',
-              backgroundColor: 'rgba(239, 68, 68, 0.12)',
-              borderTop: '1px dashed rgba(239, 68, 68, 0.5)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#f87171',
-              fontSize: '24px',
-              fontWeight: 700,
-            }}
-          >
-            BOTTOM SAFE MARGIN (CAPTIONS & SOUND BAR)
-          </div>
+          const isPurplePill = style === 'purple-pill-karaoke';
+          const pillColor =
+            highlightColor && highlightColor.toUpperCase() !== '#FACC15'
+              ? highlightColor
+              : '#9333EA';
 
-          {/* Recommended Safe Center Box */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '500px',
-              left: '100px',
-              right: '180px',
-              height: '240px',
-              border: '2px solid rgba(16, 185, 129, 0.6)',
-              backgroundColor: 'rgba(16, 185, 129, 0.08)',
-              borderRadius: '16px',
-              display: 'flex',
-              alignItems: 'flex-start',
-              padding: '12px',
-              color: '#34d399',
-              fontSize: '20px',
-              fontWeight: 700,
-            }}
-          >
-            OPTIMAL 9:16 CAPTION SAFE ZONE
-          </div>
-        </div>
-      )}
+          const bgBadge =
+            style === 'comic-pop' && isActive
+              ? {
+                  backgroundColor: highlightColor,
+                  color: '#020617',
+                  padding: '2px 16px',
+                  borderRadius: '16px',
+                  textShadow: 'none',
+                  boxShadow: '0 8px 0 rgba(0,0,0,0.9)',
+                }
+              : isPurplePill && isActive
+              ? {
+                  backgroundColor: pillColor,
+                  color: '#FFFFFF',
+                  padding: '4px 20px',
+                  borderRadius: '9999px',
+                  textShadow: '0 2px 6px rgba(0,0,0,0.45)',
+                  boxShadow: `0 6px 22px ${pillColor}AA, 0 4px 0 rgba(0,0,0,0.55)`,
+                }
+              : {};
 
-      {/* Main Kinetic Captions Container */}
-      {currentChunk && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '510px', // safely above bottom UI safe zone
-            left: '60px',
-            right: '80px',
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: style === 'minimal' ? '18px' : '24px',
-            textAlign: 'center',
-            zIndex: 50,
-          }}
-        >
-          {style === 'minimal' ? (
-            <div
+          return (
+            <span
+              key={`${activePhraseIdx}-${idx}-${w.word}`}
+              className="font-caption-impact uppercase tracking-wide leading-tight inline-block"
               style={{
-                display: 'inline-flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '16px',
-                padding: '18px 36px',
-                backgroundColor: 'rgba(0, 0, 0, 0.65)',
-                backdropFilter: 'blur(16px)',
-                borderRadius: '9999px',
-                border: '1px solid rgba(255, 255, 255, 0.18)',
-                boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+                fontSize: `${fontSize}px`,
+                color:
+                  isActive && style !== 'comic-pop' && !isPurplePill
+                    ? highlightColor
+                    : '#FFFFFF',
+                transform: isActive && !isPurplePill ? `scale(${activeScale})` : 'scale(1)',
+                textShadow: baseTextShadow,
+                transition: 'color 80ms linear',
+                ...bgBadge,
               }}
             >
-              {currentChunk.words.map((w, idx) => {
-                const isActive = currentSec >= w.startSec && currentSec < w.endSec;
-                return (
-                  <span
-                    key={idx}
-                    style={{
-                      fontFamily: 'system-ui, -apple-system, sans-serif',
-                      fontSize: '44px',
-                      fontWeight: isActive ? 800 : 500,
-                      color: isActive ? '#fef08a' : '#e2e8f0',
-                      textShadow: isActive ? '0 0 20px rgba(250, 204, 21, 0.8)' : 'none',
-                      transition: 'all 0.1s ease',
-                      transform: isActive ? 'scale(1.08)' : 'scale(1.0)',
-                      display: 'inline-block',
-                      margin: '4px 12px',
-                    }}
-                  >
-                    {w.word}
-                  </span>
-                );
-              })}
-            </div>
-          ) : style === 'karaoke' ? (
-            <div
-              style={{
-                display: 'inline-flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '20px',
-                padding: '16px 28px',
-                backgroundColor: 'rgba(15, 23, 42, 0.75)',
-                borderRadius: '24px',
-                border: '2px solid rgba(245, 158, 11, 0.4)',
-                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
-              }}
-            >
-              {currentChunk.words.map((w, idx) => {
-                const isPassed = currentSec >= w.endSec;
-                const isActive = currentSec >= w.startSec && currentSec < w.endSec;
-                const wordStartFrame = Math.round(w.startSec * fps);
-                const progressSinceStart = Math.max(0, frame - wordStartFrame);
-
-                const popScale = isActive
-                  ? spring({
-                      frame: progressSinceStart,
-                      fps,
-                      config: { damping: 10, mass: 0.4, stiffness: 240 },
-                    }) * 0.15 + 1.05
-                  : 1.0;
-
-                return (
-                  <span
-                    key={idx}
-                    style={{
-                      fontFamily: '"Impact", "Arial Black", sans-serif',
-                      fontSize: '52px',
-                      textTransform: 'uppercase',
-                      letterSpacing: '1px',
-                      color: isActive ? '#fbbf24' : isPassed ? '#fde68a' : '#94a3b8',
-                      WebkitTextStroke: '2.5px #000000',
-                      textShadow: isActive ? '0 0 25px #f59e0b, 0 6px 12px #000' : '0 4px 8px #000',
-                      transform: `scale(${popScale})`,
-                      display: 'inline-block',
-                      margin: '4px 14px',
-                    }}
-                  >
-                    {w.word}
-                  </span>
-                );
-              })}
-            </div>
-          ) : (
-            /* bold-pop: Hormozi/MrBeast viral kinetic caption style with proper word spacing */
-            <div
-              style={{
-                display: 'inline-flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '24px',
-                columnGap: '24px',
-                rowGap: '12px',
-              }}
-            >
-              {currentChunk.words.map((w, idx) => {
-                const isActive = currentSec >= w.startSec && currentSec < w.endSec;
-                const wordStartFrame = Math.round(w.startSec * fps);
-                const framesSinceActive = Math.max(0, frame - wordStartFrame);
-
-                // Spring scale pop when word triggers
-                const springScale = isActive
-                  ? spring({
-                      frame: framesSinceActive,
-                      fps,
-                      config: { damping: 12, mass: 0.4, stiffness: 260 },
-                    }) * 0.22 + 1.05
-                  : 1.0;
-
-                return (
-                  <span
-                    key={idx}
-                    style={{
-                      fontFamily: '"Impact", "Montserrat", "Arial Black", sans-serif',
-                      fontSize: '56px',
-                      fontWeight: 900,
-                      textTransform: 'uppercase',
-                      letterSpacing: '2px',
-                      lineHeight: 1.1,
-                      color: isActive ? '#fbbf24' : '#ffffff', // bright amber/yellow for active word
-                      WebkitTextStroke: '4px #000000',
-                      paintOrder: 'stroke fill',
-                      textShadow: isActive
-                        ? '0 0 30px #f59e0b, 0 0 15px #d97706, 0 8px 16px rgba(0,0,0,0.9)'
-                        : '0 8px 16px rgba(0,0,0,0.95)',
-                      transform: `scale(${springScale}) ${isActive ? 'rotate(-1.5deg)' : 'rotate(0deg)'}`,
-                      display: 'inline-block',
-                      margin: '6px 16px',
-                      transformOrigin: 'center center',
-                    }}
-                  >
-                    {w.word}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
+              {w.word}
+            </span>
+          );
+        })}
+      </div>
     </AbsoluteFill>
   );
 };

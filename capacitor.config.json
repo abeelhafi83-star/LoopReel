@@ -1,0 +1,6 @@
+{
+  "appId": "com.loopreel.ai",
+  "appName": "LoopReel AI",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

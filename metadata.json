@@ -1,6 +1,8 @@
 {
-  "name": "ViralLoop Studio - Video Rendering Pipeline",
-  "description": "Automated 9:16 vertical video rendering engine for ViralLoop Studio with Remotion composition, kinetic captions, camera motion, atmospheric overlays, and FFmpeg fallback.",
+  "name": "LoopReel Studio",
+  "description": "AI-powered 9:16 vertical short-form video studio with Gemini story scriptwriting, 9:16 image & 5s video clip generation, Gemini TTS voiceovers, live Remotion preview, kinetic captions, and real server-side FFmpeg H.264 MP4 rendering.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

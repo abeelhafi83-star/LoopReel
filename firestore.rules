@@ -1,0 +1,1308 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Default-Deny Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser()
+        && (
+          request.auth.token.email == 'abeelhafi83@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidPlanCreditCap(planTier, monthlyCredits) {
+      return (planTier == 'starter' && (monthlyCredits == 0 || monthlyCredits == 30))
+        || (planTier == 'creator_daily' && monthlyCredits == 150)
+        || (planTier == 'agency_pro' && monthlyCredits == 600);
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints (Synced to firebase-blueprint.json)
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'planTier',
+          'monthlyCredits',
+          'creditsUsed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'planTier',
+          'planSource',
+          'monthlyCredits',
+          'creditsUsed',
+          'defaultWebhookUrl',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && (
+          (data.email.size() == 0 && !('email' in request.auth.token))
+          || (data.email.size() >= 3 && data.email == request.auth.token.email)
+        )
+        && data.planTier in ['starter', 'creator_daily', 'agency_pro']
+        && (!('planSource' in data) || data.planSource in ['free', 'paid', 'founding', 'promo', 'owner'])
+        && data.monthlyCredits is int
+        && isValidPlanCreditCap(data.planTier, data.monthlyCredits)
+        && data.creditsUsed is int
+        && data.creditsUsed >= 0
+        && data.creditsUsed <= 10000
+        && isValidOptionalString(data, 'defaultWebhookUrl', 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlatformsList(listVal) {
+      return listVal is list
+        && listVal.size() >= 1
+        && listVal.size() <= 4
+        && listVal[0] is string
+        && listVal.hasOnly(['TikTok', 'YouTube Shorts', 'Instagram Reels', 'Facebook Reels']);
+    }
+
+    function isValidRecentTopicsList(listVal) {
+      return listVal is list
+        && listVal.size() <= 25
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 240));
+    }
+
+    function isValidAutopilotChannel(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'channelName',
+          'niche',
+          'visualStyle',
+          'videoLength',
+          'voice',
+          'cadence',
+          'postTimeUtc',
+          'platforms',
+          'autoPublish',
+          'isActive',
+          'nextRunAt',
+          'recentTopics',
+          'totalGenerated',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'channelName',
+          'niche',
+          'visualStyle',
+          'videoLength',
+          'voice',
+          'cadence',
+          'postTimeUtc',
+          'platforms',
+          'webhookUrl',
+          'autoPublish',
+          'isActive',
+          'nextRunAt',
+          'lastRunAt',
+          'recentTopics',
+          'totalGenerated',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.channelName is string
+        && data.channelName.size() >= 2
+        && data.channelName.size() <= 100
+        && data.niche is string
+        && data.niche.size() >= 4
+        && data.niche.size() <= 400
+        && data.visualStyle is string
+        && data.visualStyle.size() >= 2
+        && data.visualStyle.size() <= 200
+        && data.videoLength in ['15s', '30s', '60s']
+        && data.voice in ['Kore', 'Charon', 'Puck', 'Fenrir', 'Zephyr']
+        && data.cadence in ['daily', 'every_other_day', 'three_per_week', 'weekly']
+        && data.postTimeUtc is string
+        && data.postTimeUtc.size() <= 10
+        && data.postTimeUtc.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && isValidPlatformsList(data.platforms)
+        && isValidOptionalString(data, 'webhookUrl', 500)
+        && data.autoPublish is bool
+        && data.isActive is bool
+        && data.nextRunAt is string
+        && data.nextRunAt.size() >= 10
+        && data.nextRunAt.size() <= 40
+        && isValidOptionalString(data, 'lastRunAt', 40)
+        && isValidRecentTopicsList(data.recentTopics)
+        && data.totalGenerated is int
+        && data.totalGenerated >= 0
+        && data.totalGenerated <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAutopilotRun(data, userId, channelId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'channelId',
+          'topic',
+          'title',
+          'script',
+          'sceneCount',
+          'durationSec',
+          'status',
+          'videoUrl',
+          'coverUrl',
+          'platforms',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'channelId',
+          'topic',
+          'title',
+          'script',
+          'sceneCount',
+          'durationSec',
+          'status',
+          'videoUrl',
+          'mediaUrl',
+          'size',
+          'triggerSource',
+          'coverUrl',
+          'voiceoverUrl',
+          'platforms',
+          'errorMessage',
+          'mediaId',
+          'serverRunId',
+          'sizeBytes',
+          'mediaStatus',
+          'reconciledAtIso',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isValidId(data.channelId)
+        && data.channelId == channelId
+        && data.topic is string
+        && data.topic.size() >= 1
+        && data.topic.size() <= 240
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.script is string
+        && data.script.size() <= 3000
+        && data.sceneCount is int
+        && data.sceneCount >= 1
+        && data.sceneCount <= 20
+        && data.durationSec is number
+        && data.durationSec >= 1
+        && data.durationSec <= 180
+        && data.status in ['awaiting_approval', 'published', 'failed', 'ready']
+        && isValidOptionalString(data, 'mediaUrl', 500)
+        && isValidOptionalNumberRange(data, 'size', 1, 2147483648)
+        && (!('triggerSource' in data) || data.triggerSource in ['scheduled', 'manual', 'cron'])
+        && data.videoUrl is string
+        && data.videoUrl.size() <= 500
+        && data.coverUrl is string
+        && data.coverUrl.size() <= 500
+        && isValidOptionalString(data, 'voiceoverUrl', 500)
+        && isValidPlatformsList(data.platforms)
+        && isValidOptionalString(data, 'errorMessage', 500)
+        && isValidOptionalString(data, 'mediaId', 128)
+        && isValidOptionalString(data, 'serverRunId', 128)
+        && isValidOptionalNumberRange(data, 'sizeBytes', 1, 2147483648)
+        && (!('mediaStatus' in data) || data.mediaStatus in ['ready', 'missing'])
+        && isValidOptionalString(data, 'reconciledAtIso', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivityEvent(data) {
+      return data.keys().hasAll([
+          'eventType',
+          'device',
+          'source',
+          'path',
+          'isStandalone',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'eventType',
+          'device',
+          'source',
+          'path',
+          'isStandalone',
+          'actorUid',
+          'actorName',
+          'utmSource',
+          'utmMedium',
+          'utmCampaign',
+          'deviceId',
+          'isOwnerDevice',
+          'isQaSession',
+          'amountUsd',
+          'planName',
+          'createdAt'
+        ])
+        && data.eventType in [
+          'page_visit',
+          'try_free_clicked',
+          'preview_created',
+          'transform_upload',
+          'transform_generate',
+          'user_signup',
+          'free_video_started',
+          'video_exported',
+          'purchase_completed',
+          'install_click_android',
+          'install_click_ios',
+          'app_installed'
+        ]
+        && data.device in ['android', 'ios', 'desktop']
+        && data.source is string
+        && data.source.size() >= 1
+        && data.source.size() <= 60
+        && data.path is string
+        && data.path.size() >= 1
+        && data.path.size() <= 120
+        && data.isStandalone is bool
+        && (
+          !('actorUid' in data)
+          || (isSignedIn() && isValidId(data.actorUid) && data.actorUid == request.auth.uid)
+        )
+        && isValidOptionalString(data, 'actorName', 80)
+        && isValidOptionalString(data, 'utmSource', 60)
+        && isValidOptionalString(data, 'utmMedium', 60)
+        && isValidOptionalString(data, 'utmCampaign', 100)
+        && (!('deviceId' in data) || isValidId(data.deviceId))
+        && (!('isOwnerDevice' in data) || data.isOwnerDevice is bool)
+        && (!('isQaSession' in data) || data.isQaSession is bool)
+        && isValidOptionalNumberRange(data, 'amountUsd', 0, 10000)
+        && isValidOptionalString(data, 'planName', 80)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCostUserId(userId) {
+      return isValidId(userId)
+        && (
+          userId == 'guest'
+          || (userId == 'owner' && isAdmin())
+          || (isSignedIn() && userId == request.auth.uid)
+        );
+    }
+
+    function isValidOptionalNumberRange(data, field, minVal, maxVal) {
+      return !(field in data)
+        || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidCostUsd(val) {
+      return val is number && val >= 0 && val <= 1000;
+    }
+
+    function isValidAiUsageEvent(data) {
+      return data.keys().hasAll([
+          'featureType',
+          'model',
+          'userId',
+          'estimated',
+          'estimatedCostUsd',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'featureType',
+          'model',
+          'userId',
+          'userLabel',
+          'projectId',
+          'inputTokens',
+          'outputTokens',
+          'imageCount',
+          'videoSeconds',
+          'audioSeconds',
+          'estimated',
+          'estimatedCostUsd',
+          'createdAt'
+        ])
+        && data.featureType in [
+          'script',
+          'image',
+          'true_animation',
+          'voiceover',
+          'music',
+          'captions',
+          'other'
+        ]
+        && data.model is string
+        && data.model.size() >= 1
+        && data.model.size() <= 80
+        && isValidCostUserId(data.userId)
+        && isValidOptionalString(data, 'userLabel', 80)
+        && (!('projectId' in data) || isValidId(data.projectId))
+        && isValidOptionalNumberRange(data, 'inputTokens', 0, 50000000)
+        && isValidOptionalNumberRange(data, 'outputTokens', 0, 50000000)
+        && isValidOptionalNumberRange(data, 'imageCount', 0, 200)
+        && isValidOptionalNumberRange(data, 'videoSeconds', 0, 3600)
+        && isValidOptionalNumberRange(data, 'audioSeconds', 0, 7200)
+        && data.estimated is bool
+        && isValidCostUsd(data.estimatedCostUsd)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidExportedVideoCost(data) {
+      return data.keys().hasAll([
+          'projectId',
+          'title',
+          'videoType',
+          'durationSec',
+          'userId',
+          'totalCostUsd',
+          'scriptCostUsd',
+          'imageCostUsd',
+          'videoCostUsd',
+          'voiceoverCostUsd',
+          'musicCostUsd',
+          'captionsCostUsd',
+          'otherCostUsd',
+          'eventCount',
+          'hasEstimated',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'projectId',
+          'title',
+          'videoType',
+          'durationSec',
+          'userId',
+          'userLabel',
+          'source',
+          'totalCostUsd',
+          'scriptCostUsd',
+          'imageCostUsd',
+          'videoCostUsd',
+          'voiceoverCostUsd',
+          'musicCostUsd',
+          'captionsCostUsd',
+          'otherCostUsd',
+          'eventCount',
+          'hasEstimated',
+          'createdAt'
+        ])
+        && isValidId(data.projectId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.videoType in ['true_animation', 'image_scenes']
+        && data.durationSec is number
+        && data.durationSec >= 0
+        && data.durationSec <= 3600
+        && isValidCostUserId(data.userId)
+        && isValidOptionalString(data, 'userLabel', 80)
+        && (!('source' in data) || data.source in ['studio_export', 'autopilot'])
+        && isValidCostUsd(data.totalCostUsd)
+        && isValidCostUsd(data.scriptCostUsd)
+        && isValidCostUsd(data.imageCostUsd)
+        && isValidCostUsd(data.videoCostUsd)
+        && isValidCostUsd(data.voiceoverCostUsd)
+        && isValidCostUsd(data.musicCostUsd)
+        && isValidCostUsd(data.captionsCostUsd)
+        && isValidCostUsd(data.otherCostUsd)
+        && data.eventCount is int
+        && data.eventCount >= 0
+        && data.eventCount <= 500
+        && data.hasEstimated is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVideoPass(data, userId, passId) {
+      return data.keys().hasAll([
+          'passId',
+          'ownerId',
+          'productType',
+          'stripeSessionId',
+          'amountTotalCents',
+          'currency',
+          'status',
+          'maxDurationSec',
+          'succeededSceneCount',
+          'grantedAtIso',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'passId',
+          'ownerId',
+          'productType',
+          'stripeSessionId',
+          'amountTotalCents',
+          'currency',
+          'status',
+          'maxDurationSec',
+          'succeededSceneCount',
+          'grantedAtIso',
+          'reservedProjectId',
+          'consumedProjectId',
+          'consumedAtIso',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.passId)
+        && data.passId == passId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.productType == 'single_ai_video_pass'
+        && data.stripeSessionId is string
+        && data.stripeSessionId.size() >= 8
+        && data.stripeSessionId.size() <= 180
+        && data.stripeSessionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.amountTotalCents is int
+        && data.amountTotalCents == 999
+        && data.currency == 'usd'
+        && data.status in ['available', 'reserved', 'consumed']
+        && data.maxDurationSec is int
+        && data.maxDurationSec == 40
+        && data.succeededSceneCount is int
+        && data.succeededSceneCount >= 0
+        && data.succeededSceneCount <= 50
+        && data.grantedAtIso is string
+        && data.grantedAtIso.size() >= 10
+        && data.grantedAtIso.size() <= 40
+        && isValidOptionalString(data, 'reservedProjectId', 128)
+        && isValidOptionalString(data, 'consumedProjectId', 128)
+        && isValidOptionalString(data, 'consumedAtIso', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFreeTrialUsage(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'used',
+          'projectId',
+          'durationSec',
+          'watermarked',
+          'usedAtIso',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'used',
+          'projectId',
+          'durationSec',
+          'watermarked',
+          'endCardApplied',
+          'endCardContext',
+          'usedAtIso',
+          'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.used == true
+        && isValidId(data.projectId)
+        && data.durationSec is number
+        && data.durationSec > 0
+        && data.durationSec <= 60.5
+        && data.watermarked is bool
+        && (!('endCardApplied' in data) || data.endCardApplied is bool)
+        && (!('endCardContext' in data) || (data.endCardContext is string && data.endCardContext.size() <= 40))
+        && data.usedAtIso is string
+        && data.usedAtIso.size() >= 10
+        && data.usedAtIso.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPostingLog(data, userId, logId) {
+      return data.keys().hasAll([
+          'idempotencyKey',
+          'ownerId',
+          'channelId',
+          'storyId',
+          'storyTitle',
+          'platform',
+          'postDate',
+          'status',
+          'runId',
+          'attempts',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'idempotencyKey',
+          'ownerId',
+          'channelId',
+          'storyId',
+          'storyTitle',
+          'platform',
+          'postDate',
+          'status',
+          'runId',
+          'attempts',
+          'postId',
+          'errorMessage',
+          'postedAtIso',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.idempotencyKey)
+        && data.idempotencyKey == logId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isValidId(data.channelId)
+        && isValidId(data.storyId)
+        && data.storyTitle is string
+        && data.storyTitle.size() >= 1
+        && data.storyTitle.size() <= 160
+        && data.platform in ['TikTok', 'YouTube Shorts', 'Instagram Reels', 'Facebook Reels']
+        && data.postDate is string
+        && data.postDate.size() == 10
+        && data.postDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.status in ['posting', 'posted', 'failed', 'skipped_duplicate', 'skipped']
+        && data.runId is string
+        && data.runId.size() <= 128
+        && data.attempts is int
+        && data.attempts >= 1
+        && data.attempts <= 50
+        && isValidOptionalString(data, 'postId', 128)
+        && isValidOptionalString(data, 'errorMessage', 500)
+        && isValidOptionalString(data, 'postedAtIso', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExitFeedback(data) {
+      return data.keys().hasAll([
+          'reason',
+          'otherText',
+          'trigger',
+          'path',
+          'sessionId',
+          'isGuest',
+          'visitorStatus',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'reason',
+          'otherText',
+          'rating',
+          'trigger',
+          'path',
+          'sessionId',
+          'isGuest',
+          'visitorStatus',
+          'createdAt'
+        ])
+        && data.trigger in [
+          'free_preview',
+          'inline_home',
+          'mouse_leave_top',
+          'back',
+          'visibility_hidden',
+          'pagehide_return',
+          'preview_close',
+          'export_abandon',
+          'flow_abandon',
+          'idle_20s',
+          'idle_45s'
+        ]
+        && (
+          !('rating' in data)
+          || (data.rating is int && data.rating >= 1 && data.rating <= 5)
+        )
+        && (
+          data.reason in [
+            'Too expensive',
+            'Confusing',
+            'Quality bad',
+            'Just looking',
+            'Other'
+          ]
+          || (
+            data.trigger == 'free_preview'
+            && data.reason == ''
+            && ('rating' in data)
+            && data.rating is int
+            && data.rating >= 1
+            && data.rating <= 5
+          )
+        )
+        && data.otherText is string
+        && data.otherText.size() <= 500
+        && data.path is string
+        && data.path.size() >= 1
+        && data.path.size() <= 120
+        && isValidId(data.sessionId)
+        && data.sessionId.size() >= 4
+        && (
+          (request.auth == null && data.isGuest == true && data.visitorStatus == 'guest')
+          || (isSignedIn() && data.isGuest == false && data.visitorStatus == 'signed_in')
+        )
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVideoRating(data) {
+      return data.keys().hasAll([
+          'userId',
+          'exportKey',
+          'rating',
+          'comment',
+          'videoTitle',
+          'isFreeTrial',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'exportKey',
+          'rating',
+          'comment',
+          'videoTitle',
+          'isFreeTrial',
+          'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isValidId(data.exportKey)
+        && data.exportKey.size() >= 2
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.comment is string
+        && data.comment.size() <= 500
+        && data.videoTitle is string
+        && data.videoTitle.size() >= 1
+        && data.videoTitle.size() <= 160
+        && data.isFreeTrial is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSeriesPlatformsList(listVal) {
+      return listVal is list
+        && listVal.size() <= 3
+        && (listVal.size() == 0 || listVal[0] is string)
+        && listVal.hasOnly(['YouTube Shorts', 'Instagram Reels', 'TikTok']);
+    }
+
+    function isValidSeriesConfig(data, userId, seriesId) {
+      return data.keys().hasAll([
+          'seriesId',
+          'ownerId',
+          'seriesName',
+          'nicheId',
+          'customIdea',
+          'language',
+          'voice',
+          'musicId',
+          'customMusicUrl',
+          'artStyleId',
+          'captionStyleId',
+          'glitchEffect',
+          'animatedHookEnabled',
+          'animatedHookModel',
+          'platforms',
+          'duration',
+          'cadence',
+          'publishTime',
+          'generateSixHoursBefore',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'seriesId',
+          'ownerId',
+          'seriesName',
+          'nicheId',
+          'customIdea',
+          'language',
+          'voice',
+          'musicId',
+          'customMusicUrl',
+          'artStyleId',
+          'captionStyleId',
+          'glitchEffect',
+          'animatedHookEnabled',
+          'animatedHookModel',
+          'platforms',
+          'duration',
+          'cadence',
+          'publishTime',
+          'generateSixHoursBefore',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.seriesId)
+        && data.seriesId == seriesId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.seriesName is string
+        && data.seriesName.size() >= 1
+        && data.seriesName.size() <= 100
+        && data.nicheId in [
+          'true_story',
+          'reddit_story',
+          'horror',
+          'motivation',
+          'real_estate',
+          'restaurant_promo'
+        ]
+        && data.customIdea is string
+        && data.customIdea.size() <= 400
+        && data.language in ['en-US', 'es-ES', 'fr-FR', 'de-DE', 'pt-BR', 'ar-SA']
+        && data.voice in ['Kore', 'Charon', 'Puck', 'Fenrir', 'Zephyr']
+        && data.musicId in ['none', 'cinematic_ambient', 'deep_tech', 'lofi_beat', 'custom_url']
+        && data.customMusicUrl is string
+        && data.customMusicUrl.size() <= 500
+        && data.artStyleId in [
+          'modern_cartoon',
+          '3d_animation',
+          'mythology',
+          'storybook',
+          'anime',
+          'painting',
+          'dark_fantasy',
+          'toy_blocks',
+          'realism',
+          'fantastic'
+        ]
+        && data.captionStyleId in [
+          'bold_stroke',
+          'red_highlight',
+          'sleek',
+          'karaoke',
+          'majestic',
+          'beast'
+        ]
+        && data.glitchEffect is bool
+        && data.animatedHookEnabled is bool
+        && data.animatedHookModel in ['gemini-omni-flash']
+        && isValidSeriesPlatformsList(data.platforms)
+        && data.duration in ['15s', '30s', '40s', '60s']
+        && data.cadence in ['daily', 'three_per_week', 'weekly']
+        && data.publishTime is string
+        && data.publishTime.size() <= 10
+        && data.publishTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')
+        && data.generateSixHoursBefore is bool
+        && data.status == 'planned'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /users/{userId} (PII Strictly Isolated to Owner & Verified Admin)
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId);
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Update profile / plan / webhook preferences
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'planTier',
+            'planSource',
+            'monthlyCredits',
+            'defaultWebhookUrl',
+            'updatedAt'
+          ])
+          ||
+          // Action 2: Record credit usage after video generation
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'creditsUsed',
+              'updatedAt'
+            ])
+            && incoming().creditsUsed >= existing().creditsUsed
+          )
+        );
+
+      allow delete: if false;
+
+      // -----------------------------------------------------------------------
+      // Subcollection: /users/{userId}/channels/{channelId}
+      // -----------------------------------------------------------------------
+      match /channels/{channelId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(channelId)
+          && existing().ownerId == request.auth.uid;
+
+        allow list: if isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(channelId)
+          && isValidAutopilotChannel(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(channelId)
+          && isValidAutopilotChannel(incoming(), userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action 1: Edit channel schedule, niche, voice, style, or webhook
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'channelName',
+              'niche',
+              'visualStyle',
+              'videoLength',
+              'voice',
+              'cadence',
+              'postTimeUtc',
+              'platforms',
+              'webhookUrl',
+              'autoPublish',
+              'isActive',
+              'nextRunAt',
+              'updatedAt'
+            ])
+            ||
+            // Action 2: Toggle pause/resume
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'isActive',
+              'updatedAt'
+            ])
+            ||
+            // Action 3: Advance schedule & record generated topic after Autopilot run
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'nextRunAt',
+                'lastRunAt',
+                'recentTopics',
+                'totalGenerated',
+                'updatedAt'
+              ])
+              && incoming().totalGenerated >= existing().totalGenerated
+            )
+          );
+
+        allow delete: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(channelId)
+          && existing().ownerId == request.auth.uid;
+
+        // ---------------------------------------------------------------------
+        // Subcollection: /users/{userId}/channels/{channelId}/runs/{runId}
+        // ---------------------------------------------------------------------
+        match /runs/{runId} {
+          allow get: if isOwner(userId)
+            && isValidId(userId)
+            && isValidId(channelId)
+            && isValidId(runId)
+            && existing().ownerId == request.auth.uid
+            && get(/databases/$(database)/documents/users/$(userId)/channels/$(channelId)).data.ownerId == request.auth.uid;
+
+          allow list: if isOwner(userId)
+            && resource.data.ownerId == request.auth.uid
+            && resource.data.channelId == channelId
+            && get(/databases/$(database)/documents/users/$(userId)/channels/$(channelId)).data.ownerId == request.auth.uid;
+
+          allow create: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(channelId)
+            && isValidId(runId)
+            && isValidAutopilotRun(incoming(), userId, channelId)
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && get(/databases/$(database)/documents/users/$(userId)/channels/$(channelId)).data.ownerId == request.auth.uid;
+
+          // Terminal State Lock, plus one narrow repair action: an owner may
+          // backfill a stale missing/failed Episode Queue record from the
+          // authoritative server Ready/History MP4. Identity/title/topic/
+          // script/platforms remain immutable via affectedKeys.
+          allow update: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(channelId)
+            && isValidId(runId)
+            && isValidAutopilotRun(incoming(), userId, channelId)
+            && existing().ownerId == request.auth.uid
+            && incoming().ownerId == existing().ownerId
+            && incoming().channelId == existing().channelId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && get(/databases/$(database)/documents/users/$(userId)/channels/$(channelId)).data.ownerId == request.auth.uid
+            && (
+              (
+                existing().status == 'awaiting_approval'
+                && incoming().status in ['published', 'failed']
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'errorMessage',
+                  'updatedAt'
+                ])
+              )
+              ||
+              (
+                incoming().status in ['awaiting_approval', 'published']
+                && incoming().mediaStatus == 'ready'
+                && incoming().errorMessage == ''
+                && incoming().videoUrl.matches('^(https://|/api/download-mp4).*')
+                && incoming().serverRunId is string
+                && incoming().serverRunId.size() >= 1
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status',
+                  'videoUrl',
+                  'coverUrl',
+                  'errorMessage',
+                  'mediaId',
+                  'serverRunId',
+                  'sizeBytes',
+                  'mediaStatus',
+                  'reconciledAtIso',
+                  'updatedAt'
+                ])
+              )
+            );
+
+          allow delete: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(channelId)
+            && isValidId(runId)
+            && existing().ownerId == request.auth.uid
+            && get(/databases/$(database)/documents/users/$(userId)/channels/$(channelId)).data.ownerId == request.auth.uid;
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Subcollection: /users/{userId}/videoPasses/{passId}
+      // Mirror of verified server-side Stripe 40s True AI Video ($9.99) pass records.
+      // -----------------------------------------------------------------------
+      match /videoPasses/{passId} {
+        allow get: if (isOwner(userId) || isAdmin())
+          && isValidId(userId)
+          && isValidId(passId)
+          && existing().ownerId == userId;
+
+        allow list: if (isOwner(userId) || isAdmin())
+          && resource.data.ownerId == userId;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(passId)
+          && isValidVideoPass(incoming(), userId, passId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        // Terminal State Lock: consumed passes can never change status or revert
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(passId)
+          && isValidVideoPass(incoming(), userId, passId)
+          && existing().ownerId == request.auth.uid
+          && existing().status != 'consumed'
+          && incoming().passId == existing().passId
+          && incoming().ownerId == existing().ownerId
+          && incoming().stripeSessionId == existing().stripeSessionId
+          && incoming().amountTotalCents == existing().amountTotalCents
+          && incoming().currency == existing().currency
+          && incoming().grantedAtIso == existing().grantedAtIso
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().succeededSceneCount >= existing().succeededSceneCount
+          && (existing().succeededSceneCount == 0 || incoming().status != 'available')
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'reservedProjectId',
+            'consumedProjectId',
+            'consumedAtIso',
+            'succeededSceneCount',
+            'updatedAt'
+          ]);
+
+        allow delete: if false;
+      }
+
+      // -----------------------------------------------------------------------
+      // Subcollection: /users/{userId}/postingLogs/{logId}
+      // Deterministic idempotency key: storyId + platform + UTC date.
+      // -----------------------------------------------------------------------
+      match /postingLogs/{logId} {
+        allow get: if (isOwner(userId) || isAdmin())
+          && isValidId(userId)
+          && isValidId(logId)
+          && existing().ownerId == userId;
+
+        allow list: if (isOwner(userId) || isAdmin())
+          && resource.data.ownerId == userId;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(logId)
+          && isValidPostingLog(incoming(), userId, logId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        // Terminal State Lock: once status is 'posted', it can never revert or be re-dispatched
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(logId)
+          && isValidPostingLog(incoming(), userId, logId)
+          && existing().ownerId == request.auth.uid
+          && existing().status != 'posted'
+          && incoming().idempotencyKey == existing().idempotencyKey
+          && incoming().ownerId == existing().ownerId
+          && incoming().channelId == existing().channelId
+          && incoming().storyId == existing().storyId
+          && incoming().platform == existing().platform
+          && incoming().postDate == existing().postDate
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().attempts >= existing().attempts
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'runId',
+            'attempts',
+            'postId',
+            'errorMessage',
+            'postedAtIso',
+            'updatedAt'
+          ]);
+
+        allow delete: if false;
+      }
+
+      // -----------------------------------------------------------------------
+      // Subcollection: /users/{userId}/series/{seriesId}
+      // Owner-only guided 8-step Create Series configurations & planned schedule.
+      // -----------------------------------------------------------------------
+      match /series/{seriesId} {
+        allow get: if (isOwner(userId) || isAdmin())
+          && isValidId(userId)
+          && isValidId(seriesId)
+          && existing().ownerId == userId;
+
+        allow list: if (isOwner(userId) || isAdmin())
+          && resource.data.ownerId == userId;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(seriesId)
+          && isValidSeriesConfig(incoming(), userId, seriesId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(seriesId)
+          && isValidSeriesConfig(incoming(), userId, seriesId)
+          && existing().ownerId == request.auth.uid
+          && incoming().seriesId == existing().seriesId
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'seriesName',
+            'nicheId',
+            'customIdea',
+            'language',
+            'voice',
+            'musicId',
+            'customMusicUrl',
+            'artStyleId',
+            'captionStyleId',
+            'glitchEffect',
+            'animatedHookEnabled',
+            'animatedHookModel',
+            'platforms',
+            'duration',
+            'cadence',
+            'publishTime',
+            'generateSixHoursBefore',
+            'updatedAt'
+          ]);
+
+        allow delete: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(seriesId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /activityEvents/{eventId} (Append-Only Live Visitor Telemetry)
+    // -------------------------------------------------------------------------
+    match /activityEvents/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(eventId)
+        && isValidActivityEvent(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /aiUsageEvents/{eventId} (Owner-Only Gemini API Usage Ledger)
+    // -------------------------------------------------------------------------
+    match /aiUsageEvents/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(eventId)
+        && isValidAiUsageEvent(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /exportedVideoCosts/{exportId} (Owner-Only Per-Video Totals)
+    // -------------------------------------------------------------------------
+    match /exportedVideoCosts/{exportId} {
+      allow get: if isAdmin() && isValidId(exportId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(exportId)
+        && isValidExportedVideoCost(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(exportId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /freeTrialUsage/{userId} (Immutable One-Time Trial Record)
+    // -------------------------------------------------------------------------
+    match /freeTrialUsage/{userId} {
+      allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId);
+      allow list: if isAdmin();
+
+      // Can be created exactly once per account with used == true and never reset
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidFreeTrialUsage(incoming(), userId)
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /exitFeedback/{feedbackId} (Guest & Signed-In Create Only, Owner Read Only)
+    // -------------------------------------------------------------------------
+    match /exitFeedback/{feedbackId} {
+      allow get: if isAdmin() && isValidId(feedbackId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(feedbackId)
+        && isValidExitFeedback(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(feedbackId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /videoRatings/{ratingId} (Post-Export Create Only, Owner Read Only)
+    // -------------------------------------------------------------------------
+    match /videoRatings/{ratingId} {
+      allow get: if isAdmin() && isValidId(ratingId);
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && isValidId(ratingId)
+        && isValidVideoRating(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(ratingId);
+    }
+  }
+}

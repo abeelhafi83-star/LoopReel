@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "referrers": {
+    "tUr8OwlCXoaWzsSpQPxdNz5pv4E3": {
+      "uid": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+      "emailHash": "2baa900e4a5cd048fc4d7608c02e6630daaa0e14ab8520b83fcaff7dd05313d2",
+      "registeredAtIso": "2026-12-26T00:06:06.167Z",
+      "updatedAtIso": "2026-12-29T04:20:52.465Z"
+    },
+    "DbrDfF4TrxdMJ3ZTrQfrVKGowjY2": {
+      "uid": "DbrDfF4TrxdMJ3ZTrQfrVKGowjY2",
+      "emailHash": "9eb9fe13800421adedd44dca8a0dab6102fe70ab66e7bf63b0347811fed2fe71",
+      "registeredAtIso": "2026-12-26T02:38:07.442Z",
+      "updatedAtIso": "2026-12-26T02:38:07.442Z"
+    },
+    "ecXk8MizUENteTvpJWWJBMsGXtO2": {
+      "uid": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+      "emailHash": "09731637adb8c891be523d21d8e3d5c170d81c0c2f56a5d0b3c9b712a144267d",
+      "registeredAtIso": "2026-12-28T00:29:45.420Z",
+      "updatedAtIso": "2026-12-28T00:57:33.739Z"
+    },
+    "1GEgV5KfkAgvpejyI4z3FMcLeWi2": {
+      "uid": "1GEgV5KfkAgvpejyI4z3FMcLeWi2",
+      "emailHash": "aef4753a626fba5e1d5572493b34f7126d03a2f2d5658da47beea43cd6c84ef1",
+      "registeredAtIso": "2026-12-28T01:24:56.121Z",
+      "updatedAtIso": "2026-12-28T01:24:56.121Z"
+    }
+  },
+  "attributions": {},
+  "grants": {
+    "promo_5ce6b06d92292b5ddce3814881131112": {
+      "grantId": "promo_5ce6b06d92292b5ddce3814881131112",
+      "userId": "DbrDfF4TrxdMJ3ZTrQfrVKGowjY2",
+      "credits": 100,
+      "source": "owner_promo",
+      "idempotencyKey": "promo-DbrDfF4TrxdMJ3ZTrQfrVKGowjY2-my3sk1nx-6jmuef7m",
+      "actorUid": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+      "createdAtIso": "2026-12-26T02:19:34.698Z"
+    }
+  }
+}

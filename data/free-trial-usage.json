@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "records": {
+    "ecXk8MizUENteTvpJWWJBMsGXtO2": {
+      "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+      "status": "used",
+      "usedAtIso": "2026-12-28T00:57:33.054Z",
+      "usedProjectId": "idea_my6ji8lt",
+      "durationSec": 35.6,
+      "updatedAtIso": "2026-12-28T00:57:33.054Z"
+    },
+    "1GEgV5KfkAgvpejyI4z3FMcLeWi2": {
+      "userId": "1GEgV5KfkAgvpejyI4z3FMcLeWi2",
+      "status": "used",
+      "usedAtIso": "2026-12-28T01:24:55.494Z",
+      "usedProjectId": "idea_my6ld9pl",
+      "durationSec": 34,
+      "updatedAtIso": "2026-12-28T01:24:55.494Z"
+    }
+  },
+  "releases": {
+    "ecXk8MizUENteTvpJWWJBMsGXtO2": {
+      "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+      "releasedAtIso": "2026-12-28T00:31:56.578Z",
+      "reservedAtIso": "2026-12-28T00:31:56.225Z"
+    }
+  }
+}

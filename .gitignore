@@ -5,9 +5,13 @@ node_modules/
 
 # Production Build Outputs
 dist/
+dev-dist/
 dist-ssr/
 build/
 *.local
+
+# AI Studio internal workspace artifacts
+.aistudio/
 
 # Environment variables & local secrets
 .env

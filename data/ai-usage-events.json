@@ -1,0 +1,6597 @@
+[
+  {
+    "id": "aiu_my05izo9_14087fe642",
+    "timestampMs": 1798031493657,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05izo7",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 74
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003053
+  },
+  {
+    "id": "aiu_my05izoa_10870dc8a1",
+    "timestampMs": 1798031493658,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05izo7",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 791,
+      "outputTokens": 1165
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031498
+  },
+  {
+    "id": "aiu_my05jrdq_59205b9da9",
+    "timestampMs": 1798031529566,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05izo7",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 1628,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05k75i_3c66d91902",
+    "timestampMs": 1798031550006,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05izo7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 175,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my05kyyu_742bc2e427",
+    "timestampMs": 1798031586054,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05izo7",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 128,
+      "outputTokens": 1545,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05kzjx_10d6c35fa0",
+    "timestampMs": 1798031586813,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05izo7",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 140,
+      "outputTokens": 1546,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05mfx2_8ac56a9161",
+    "timestampMs": 1798031654678,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 72
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003003
+  },
+  {
+    "id": "aiu_my05mfx4_248adf279a",
+    "timestampMs": 1798031654680,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 789,
+      "outputTokens": 1091
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0029642
+  },
+  {
+    "id": "aiu_my05n7az_d4dc9a143d",
+    "timestampMs": 1798031690171,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 1550,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05n7cn_ab68fdbfca",
+    "timestampMs": 1798031690231,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 1596,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05nz1d_a097bfcbb7",
+    "timestampMs": 1798031726113,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 128,
+      "outputTokens": 1537,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05nzee_6678b110ad",
+    "timestampMs": 1798031726582,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 135,
+      "outputTokens": 1576,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05os1e_fa506aae5f",
+    "timestampMs": 1798031763698,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 1583,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my05ow4p_220b552f9b",
+    "timestampMs": 1798031769001,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my05mfx0",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 138,
+      "outputTokens": 965,
+      "audioSeconds": 38.57
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.009719
+  },
+  {
+    "id": "aiu_my060hv3_0ae8afab1d",
+    "timestampMs": 1798032310382,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 72
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003003
+  },
+  {
+    "id": "aiu_my060hv7_2952066b49",
+    "timestampMs": 1798032310387,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 789,
+      "outputTokens": 1016
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0027767
+  },
+  {
+    "id": "aiu_my061a7q_0927d26848",
+    "timestampMs": 1798032347126,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 115,
+      "outputTokens": 1647,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my061a9t_8f79c67c36",
+    "timestampMs": 1798032347201,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 115,
+      "outputTokens": 1570,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06233s_d65a99b49a",
+    "timestampMs": 1798032384568,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 124,
+      "outputTokens": 1591,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my0623fa_8f190bfd6c",
+    "timestampMs": 1798032384982,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 121,
+      "outputTokens": 1584,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my062vus_201d1571c1",
+    "timestampMs": 1798032421828,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 117,
+      "outputTokens": 1534,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my062zub_2c2df15f91",
+    "timestampMs": 1798032426995,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my060hv0",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 125,
+      "outputTokens": 957,
+      "audioSeconds": 38.25
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0096325
+  },
+  {
+    "id": "aiu_my063pnt_40bd9f89aa",
+    "timestampMs": 1798032460457,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my063pnr",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 77
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003128
+  },
+  {
+    "id": "aiu_my063pnu_5ea6ee7d5d",
+    "timestampMs": 1798032460458,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my063pnr",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 803,
+      "outputTokens": 1039
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028384
+  },
+  {
+    "id": "aiu_my064hsq_693187568e",
+    "timestampMs": 1798032496922,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my063pnr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 108,
+      "outputTokens": 1596,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my064iok_39b3df5e84",
+    "timestampMs": 1798032498068,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my063pnr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 108,
+      "outputTokens": 1547,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my0659n3_529e00ba67",
+    "timestampMs": 1798032533007,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my0659n1",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 79
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003178
+  },
+  {
+    "id": "aiu_my0659n3_52f65e7b76",
+    "timestampMs": 1798032533007,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my0659n1",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 791,
+      "outputTokens": 1044
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028473
+  },
+  {
+    "id": "aiu_my0661ot_973554584f",
+    "timestampMs": 1798032569357,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my0659n1",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 1499,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06629y_d45f203029",
+    "timestampMs": 1798032570118,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my0659n1",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 127,
+      "outputTokens": 1574,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my067apn_f60fbefde5",
+    "timestampMs": 1798032627707,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my067apl",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 69
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002928
+  },
+  {
+    "id": "aiu_my067app_2873de7ff9",
+    "timestampMs": 1798032627709,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my067apl",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 787,
+      "outputTokens": 1088
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0029561
+  },
+  {
+    "id": "aiu_my0682y6_c720c56f8b",
+    "timestampMs": 1798032664302,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my067apl",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 102,
+      "outputTokens": 1598,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my0683sd_9aa2616d42",
+    "timestampMs": 1798032665389,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my067apl",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 104,
+      "outputTokens": 1577,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06944c_7fbdc97526",
+    "timestampMs": 1798032712476,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 71
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002978
+  },
+  {
+    "id": "aiu_my06944d_b66c544d5f",
+    "timestampMs": 1798032712477,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 791,
+      "outputTokens": 1011
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0027648
+  },
+  {
+    "id": "aiu_my069w5j_6d99d5138b",
+    "timestampMs": 1798032748807,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 114,
+      "outputTokens": 1596,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my069yry_b810ef0940",
+    "timestampMs": 1798032752206,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 1575,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my069z9q_d5508b7e5f",
+    "timestampMs": 1798032752846,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 128,
+      "outputTokens": 1573,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06a27i_af9ccdadd0",
+    "timestampMs": 1798032756654,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 127,
+      "outputTokens": 1503,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06a28o_1e4e624cdf",
+    "timestampMs": 1798032756696,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 125,
+      "outputTokens": 1576,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06a6el_5e5bc573e7",
+    "timestampMs": 1798032762093,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06944a",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 139,
+      "outputTokens": 1075,
+      "audioSeconds": 42.98
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0108195
+  },
+  {
+    "id": "aiu_my06c2as_4224770dbd",
+    "timestampMs": 1798032850084,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 67
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002878
+  },
+  {
+    "id": "aiu_my06c2at_11e07225e9",
+    "timestampMs": 1798032850085,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 787,
+      "outputTokens": 1102
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0029911
+  },
+  {
+    "id": "aiu_my06cukq_d00292bc64",
+    "timestampMs": 1798032886730,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 125,
+      "outputTokens": 1574,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06cypg_78c6fcde20",
+    "timestampMs": 1798032892084,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 1570,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06cyu9_ed3cd7bf53",
+    "timestampMs": 1798032892257,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 128,
+      "outputTokens": 1561,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06d1ed_7b27e2eefc",
+    "timestampMs": 1798032895573,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 133,
+      "outputTokens": 1564,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06d1oc_d21016e11a",
+    "timestampMs": 1798032895932,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 130,
+      "outputTokens": 1567,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06d695_43084498c6",
+    "timestampMs": 1798032901865,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06c2aq",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 150,
+      "outputTokens": 1127,
+      "audioSeconds": 45.05
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.011345
+  },
+  {
+    "id": "aiu_my06ef3q_96218ba835",
+    "timestampMs": 1798032959990,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 90
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003453
+  },
+  {
+    "id": "aiu_my06ef3r_34dff1b4bd",
+    "timestampMs": 1798032959991,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 807,
+      "outputTokens": 1065
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0029046
+  },
+  {
+    "id": "aiu_my06f6mk_cb06591156",
+    "timestampMs": 1798032995660,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 125,
+      "outputTokens": 1534,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06f9g6_1102dae748",
+    "timestampMs": 1798032999318,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 1574,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06f9nx_d668b68502",
+    "timestampMs": 1798032999597,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 137,
+      "outputTokens": 1604,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06fced_4c1bd96324",
+    "timestampMs": 1798033003141,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 1504,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06fciw_0f6b39f89d",
+    "timestampMs": 1798033003304,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 134,
+      "outputTokens": 1549,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06fgiv_0f9f8fb972",
+    "timestampMs": 1798033008487,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06ef3o",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 932,
+      "audioSeconds": 37.25
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0093765
+  },
+  {
+    "id": "aiu_my06hgso_9b1e97fcca",
+    "timestampMs": 1798033102152,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 70
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002953
+  },
+  {
+    "id": "aiu_my06hgsq_59897eda23",
+    "timestampMs": 1798033102154,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 791,
+      "outputTokens": 1110
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0030123
+  },
+  {
+    "id": "aiu_my06i8b5_8085143c3c",
+    "timestampMs": 1798033137809,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 1581,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06iayi_a22ea76417",
+    "timestampMs": 1798033141242,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 121,
+      "outputTokens": 1579,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06ib5i_70784670de",
+    "timestampMs": 1798033141494,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 128,
+      "outputTokens": 1551,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06idi1_0eaf115e6d",
+    "timestampMs": 1798033144537,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 136,
+      "outputTokens": 1558,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06iekj_ad09d402f2",
+    "timestampMs": 1798033145923,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 123,
+      "outputTokens": 1553,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my06iipj_7a2b1cf11c",
+    "timestampMs": 1798033151287,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my06hgsk",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 143,
+      "outputTokens": 991,
+      "audioSeconds": 39.63
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0099815
+  },
+  {
+    "id": "aiu_my08nji5_50dcfb7f8d",
+    "timestampMs": 1798036744829,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 69
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002928
+  },
+  {
+    "id": "aiu_my08nji6_1c447b48bb",
+    "timestampMs": 1798036744830,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 789,
+      "outputTokens": 1209
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0032592
+  },
+  {
+    "id": "aiu_my08obt7_195177365c",
+    "timestampMs": 1798036781515,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 141,
+      "outputTokens": 1646,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my08oe5c_3d39aed1e2",
+    "timestampMs": 1798036784544,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 156,
+      "outputTokens": 1582,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my08oekl_3d19f49461",
+    "timestampMs": 1798036785093,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 152,
+      "outputTokens": 1536,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my08oh1h_25c8d52aaa",
+    "timestampMs": 1798036788293,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 145,
+      "outputTokens": 1608,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my08ohhw_b42c5dd79a",
+    "timestampMs": 1798036788884,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 149,
+      "outputTokens": 1546,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my08oljw_4b837a4015",
+    "timestampMs": 1798036794140,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08nji3",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 110,
+      "outputTokens": 912,
+      "audioSeconds": 36.46
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.009175
+  },
+  {
+    "id": "aiu_my08r3x7_93f5d93e0e",
+    "timestampMs": 1798036911258,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08r3x5",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 76
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003103
+  },
+  {
+    "id": "aiu_my08r3x9_c6563e821c",
+    "timestampMs": 1798036911261,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my08r3x5",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 791,
+      "outputTokens": 880
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0024373
+  },
+  {
+    "id": "aiu_my2ot3k9_b37f40f5a8",
+    "timestampMs": 1798184810313,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 69
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002928
+  },
+  {
+    "id": "aiu_my2ot3ka_4d136375b2",
+    "timestampMs": 1798184810314,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 796,
+      "outputTokens": 1157
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031313
+  },
+  {
+    "id": "aiu_my2otouv_c2476079f5",
+    "timestampMs": 1798184837911,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 162,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my2ou86w_c0ab55014f",
+    "timestampMs": 1798184862968,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 166,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my2ou9me_ca1230d451",
+    "timestampMs": 1798184864822,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 167,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my2ousgc_6bb91943f7",
+    "timestampMs": 1798184889228,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 172,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my2outa2_33145835a9",
+    "timestampMs": 1798184890298,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 171,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my2ouyga_7f27cfeda3",
+    "timestampMs": 1798184897002,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my2ot3k7",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 174,
+      "outputTokens": 1348,
+      "audioSeconds": 53.91
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.013567
+  },
+  {
+    "id": "aiu_my2p1m74_f753decda4",
+    "timestampMs": 1798185207712,
+    "userId": "guest",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 794,
+      "outputTokens": 982
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0026932
+  },
+  {
+    "id": "aiu_my2p1r84_0f026174ab",
+    "timestampMs": 1798185214228,
+    "userId": "guest",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 790,
+      "outputTokens": 1220
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.003287
+  },
+  {
+    "id": "aiu_my3nlp6e_bcffd509ad",
+    "timestampMs": 1798243251638,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3nloy2",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 73
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003028
+  },
+  {
+    "id": "aiu_my3nlpn3_9facaa37b2",
+    "timestampMs": 1798243252239,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3nloy2",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 794,
+      "outputTokens": 1039
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028357
+  },
+  {
+    "id": "aiu_my3nnkec_2f8de3b96a",
+    "timestampMs": 1798243338756,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3nloy2",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 137,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3nox0j_14b4d004f8",
+    "timestampMs": 1798243401763,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3nloy2",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3noz9c_91a8b96194",
+    "timestampMs": 1798243404672,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3nloy2",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 139,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3obn9z_e30d68e20b",
+    "timestampMs": 1798244462231,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 82
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003253
+  },
+  {
+    "id": "aiu_my3obna2_b5759f216e",
+    "timestampMs": 1798244462234,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 810,
+      "outputTokens": 1104
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.003003
+  },
+  {
+    "id": "aiu_my3obnrr_fc8338309d",
+    "timestampMs": 1798244462871,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 401,
+      "outputTokens": 71
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0002978
+  },
+  {
+    "id": "aiu_my3obo5n_d646fa11f7",
+    "timestampMs": 1798244463371,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 796,
+      "outputTokens": 1001
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0027413
+  },
+  {
+    "id": "aiu_my3oc878_bd7fad276e",
+    "timestampMs": 1798244489348,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 144,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3ocpor_f33c1fdd0a",
+    "timestampMs": 1798244512011,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 146,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3ocwg5_a416b95e12",
+    "timestampMs": 1798244520773,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 139,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3odmar_32a04d7186",
+    "timestampMs": 1798244554275,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 136,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3odn3j_7a4c738117",
+    "timestampMs": 1798244555311,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3odr6g_fb82d5ed19",
+    "timestampMs": 1798244560600,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obn9x",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 128,
+      "outputTokens": 936,
+      "audioSeconds": 37.42
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.009424
+  },
+  {
+    "id": "aiu_my3of0va_22a2c650cb",
+    "timestampMs": 1798244619814,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 135,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3oii56_db0f8ae186",
+    "timestampMs": 1798244782170,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 136,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3ojstp_78ad325fbf",
+    "timestampMs": 1798244842669,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 130,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3om3cl_de24ce9b55",
+    "timestampMs": 1798244949621,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 134,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3om3nw_5c924d98ba",
+    "timestampMs": 1798244950028,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my3ompx2_db1bfdd62d",
+    "timestampMs": 1798244978870,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my3obndv",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 133,
+      "outputTokens": 999,
+      "audioSeconds": 39.96
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0100565
+  },
+  {
+    "id": "aiu_my3q9jvb_d6a50eb38d",
+    "timestampMs": 1798247723735,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my3q924s",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 136,
+      "outputTokens": 1553,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3q9mvr_80ccd61407",
+    "timestampMs": 1798247727639,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my3q924s",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 64,
+      "outputTokens": 495,
+      "audioSeconds": 19.77
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.004982
+  },
+  {
+    "id": "aiu_my3t7da0_e49691ab6c",
+    "timestampMs": 1798252660728,
+    "userId": "DbrDfF4TrxdMJ3ZTrQfrVKGowjY2",
+    "userLabel": "gearsoul9@gmail.com",
+    "projectId": "transform_anime_my3t6sqo",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 1352,
+      "outputTokens": 28960,
+      "videoSeconds": 5
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.75
+  },
+  {
+    "id": "aiu_my3tdspu_f1b1b08dc3",
+    "timestampMs": 1798252960674,
+    "userId": "DbrDfF4TrxdMJ3ZTrQfrVKGowjY2",
+    "userLabel": "gearsoul9@gmail.com",
+    "projectId": "transform_anime_my3tdd20",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 1353,
+      "outputTokens": 28960,
+      "videoSeconds": 5
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.75
+  },
+  {
+    "id": "aiu_my3u1je8_bc32471d9e",
+    "timestampMs": 1798254068336,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 374,
+      "outputTokens": 79
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003097
+  },
+  {
+    "id": "aiu_my3u1jjt_10f6ed9ff1",
+    "timestampMs": 1798254068537,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 838,
+      "outputTokens": 1482
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0039564
+  },
+  {
+    "id": "aiu_my3u1wjk_2d1a0d6e1a",
+    "timestampMs": 1798254085376,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 81,
+      "outputTokens": 1514,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u2866_188348e45a",
+    "timestampMs": 1798254100446,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 88,
+      "outputTokens": 1541,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u2knw_8833691734",
+    "timestampMs": 1798254116636,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 98,
+      "outputTokens": 1592,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u2v90_49fa81dbf7",
+    "timestampMs": 1798254130356,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 90,
+      "outputTokens": 1564,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u36r0_812f3cba9d",
+    "timestampMs": 1798254145260,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 95,
+      "outputTokens": 1626,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u3ibk_2d6b3774c0",
+    "timestampMs": 1798254160256,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 94,
+      "outputTokens": 1604,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u3tx7_c833dfdadd",
+    "timestampMs": 1798254175291,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 87,
+      "outputTokens": 1599,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u45he_2d58e6495c",
+    "timestampMs": 1798254190274,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 88,
+      "outputTokens": 1527,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my3u4h58_5d97281b3d",
+    "timestampMs": 1798254205388,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my3u1iuu",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 156,
+      "outputTokens": 1545,
+      "audioSeconds": 61.77
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.015528
+  },
+  {
+    "id": "aiu_my4hlaho_4a9b9814f1",
+    "timestampMs": 1798293621084,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 81
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003216
+  },
+  {
+    "id": "aiu_my4hlavk_10f2c2950e",
+    "timestampMs": 1798293621584,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 815,
+      "outputTokens": 1173
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.003177
+  },
+  {
+    "id": "aiu_my4hlbdq_eb1ec525ae",
+    "timestampMs": 1798293622237,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 84
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003291
+  },
+  {
+    "id": "aiu_my4hlbdr_0d7ab8ea5a",
+    "timestampMs": 1798293622239,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 813,
+      "outputTokens": 1165
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031564
+  },
+  {
+    "id": "aiu_my4hldp8_dcbc1d2a04",
+    "timestampMs": 1798293625244,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 115,
+      "outputTokens": 1543,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hlhdq_959a457a53",
+    "timestampMs": 1798293630014,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 118,
+      "outputTokens": 1581,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hljyg_9f61ec373b",
+    "timestampMs": 1798293633352,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 114,
+      "outputTokens": 1433,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hlmcy_afee14865b",
+    "timestampMs": 1798293636466,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 1602,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hlp8s_7ee522b6d2",
+    "timestampMs": 1798293640204,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 114,
+      "outputTokens": 1499,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hlu7s_d74533ba0f",
+    "timestampMs": 1798293646648,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlbdn",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 133,
+      "outputTokens": 1220,
+      "audioSeconds": 48.78
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0122665
+  },
+  {
+    "id": "aiu_my4hmgjw_ee9f7956cb",
+    "timestampMs": 1798293675596,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 109,
+      "outputTokens": 1493,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hmjfn_5bf3e0d762",
+    "timestampMs": 1798293679331,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 123,
+      "outputTokens": 1597,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hmlwf_a83d131f4f",
+    "timestampMs": 1798293682527,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 121,
+      "outputTokens": 1501,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hnzpo_8b9bbb5e4d",
+    "timestampMs": 1798293747084,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 123,
+      "outputTokens": 1558,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4hooyp_af2e0338a8",
+    "timestampMs": 1798293779809,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 1556,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4houoo_caf2598d66",
+    "timestampMs": 1798293787224,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my4hlac3",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 117,
+      "outputTokens": 1106,
+      "audioSeconds": 44.22
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0111185
+  },
+  {
+    "id": "aiu_my4k3iw1_312575363e",
+    "timestampMs": 1798297831009,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1207,
+      "outputTokens": 1067
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0030296
+  },
+  {
+    "id": "aiu_my4k4cip_6d55ed4ead",
+    "timestampMs": 1798297869409,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 190,
+      "outputTokens": 1220,
+      "audioSeconds": 48.79
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.012295
+  },
+  {
+    "id": "aiu_my4k9vbk_2b4b0d9ca8",
+    "timestampMs": 1798298127056,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 130,
+      "outputTokens": 1653,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4k9ycv_0cdde7b9eb",
+    "timestampMs": 1798298130991,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 123,
+      "outputTokens": 1597,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4ka2pe_8ff8be2c83",
+    "timestampMs": 1798298136626,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 130,
+      "outputTokens": 1626,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4ka65l_8c856edf8e",
+    "timestampMs": 1798298141097,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 134,
+      "outputTokens": 1624,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4ka9mi_100e16e54a",
+    "timestampMs": 1798298145594,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 129,
+      "outputTokens": 1622,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my4kacho_03baf2fcb8",
+    "timestampMs": 1798298149308,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my4k3ivz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 134,
+      "outputTokens": 1597,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my531254_da0218d51c",
+    "timestampMs": 1798329628696,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 423,
+      "outputTokens": 78
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003219
+  },
+  {
+    "id": "aiu_my5312j0_136192c0fa",
+    "timestampMs": 1798329629196,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 806,
+      "outputTokens": 1238
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0033368
+  },
+  {
+    "id": "aiu_my535qw5_106de8751c",
+    "timestampMs": 1798329847397,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 149,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my537rqn_e309a43418",
+    "timestampMs": 1798329941807,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 158,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my537rts_acaf096dbe",
+    "timestampMs": 1798329941920,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 151,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my53b9np_61d8a25f51",
+    "timestampMs": 1798330104997,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 155,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my53bsn0_528ea0270f",
+    "timestampMs": 1798330129596,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 164,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my53cyjd_15f2cf9af4",
+    "timestampMs": 1798330183897,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my5311u3",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 147,
+      "outputTokens": 1060,
+      "audioSeconds": 42.4
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0106735
+  },
+  {
+    "id": "aiu_my57uh14_a0fa64f9de",
+    "timestampMs": 1798337719480,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 423,
+      "outputTokens": 78
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003219
+  },
+  {
+    "id": "aiu_my57uhkl_3c65b7c12e",
+    "timestampMs": 1798337720181,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 802,
+      "outputTokens": 1167
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031581
+  },
+  {
+    "id": "aiu_my57y97w_963c3e88da",
+    "timestampMs": 1798337895980,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 146,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my582v1c_109926ef95",
+    "timestampMs": 1798338110880,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 138,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my583e68_6886a464bf",
+    "timestampMs": 1798338135680,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 142,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my5871vw_d7fd8cc297",
+    "timestampMs": 1798338306380,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my587mn5_c870b7a92c",
+    "timestampMs": 1798338333281,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 141,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my588jih_979afefc6f",
+    "timestampMs": 1798338375881,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my57ugvk",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 952,
+      "audioSeconds": 38.06
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.009583
+  },
+  {
+    "id": "aiu_my59yo82_d50129808d",
+    "timestampMs": 1798341274658,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 423,
+      "outputTokens": 80
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003269
+  },
+  {
+    "id": "aiu_my59yo84_ff23495039",
+    "timestampMs": 1798341274660,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 802,
+      "outputTokens": 838
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0023356
+  },
+  {
+    "id": "aiu_my59z6yd_4d07442f9b",
+    "timestampMs": 1798341298933,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 133,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my59zpz7_c73902678a",
+    "timestampMs": 1798341323587,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 139,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my59zqoj_cae1f3842c",
+    "timestampMs": 1798341324499,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 135,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my5a09fy_17416e2ff2",
+    "timestampMs": 1798341348814,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my5a0ant_a2135396a3",
+    "timestampMs": 1798341350393,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 135,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my5a0eoj_5dd8576871",
+    "timestampMs": 1798341355603,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my59yo80",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 952,
+      "audioSeconds": 38.07
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.009583
+  },
+  {
+    "id": "aiu_my5a3jyn_7ae8aa5afe",
+    "timestampMs": 1798341502415,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 82
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003241
+  },
+  {
+    "id": "aiu_my5a3jyp_a16eb1ffea",
+    "timestampMs": 1798341502417,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 838,
+      "outputTokens": 1733
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0045839
+  },
+  {
+    "id": "aiu_my5a3mi9_cea07ebeca",
+    "timestampMs": 1798341505713,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 109,
+      "outputTokens": 1592,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a3owt_41b90462ed",
+    "timestampMs": 1798341508829,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 112,
+      "outputTokens": 1614,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a3r4p_ff3f5cd9d7",
+    "timestampMs": 1798341511705,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 114,
+      "outputTokens": 1607,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a3tdq_08b106b5c9",
+    "timestampMs": 1798341514622,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 106,
+      "outputTokens": 1584,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a3vnb_7f4a5a249c",
+    "timestampMs": 1798341517559,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 112,
+      "outputTokens": 1528,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a3y29_f0ea1b1a02",
+    "timestampMs": 1798341520689,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 104,
+      "outputTokens": 1592,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a4073_666da6dff8",
+    "timestampMs": 1798341523454,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 101,
+      "outputTokens": 1521,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a42aw_113e22ce73",
+    "timestampMs": 1798341526184,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 101,
+      "outputTokens": 1543,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5a4902_14228bbbcc",
+    "timestampMs": 1798341534866,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my5a3jym",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 201,
+      "outputTokens": 1700,
+      "audioSeconds": 67.99
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0171005
+  },
+  {
+    "id": "aiu_my5barqx_8f0fc62999",
+    "timestampMs": 1798343518713,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5barqw",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 818,
+      "outputTokens": 1050
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028704
+  },
+  {
+    "id": "aiu_my5x1glz_2eb3ba7ecc",
+    "timestampMs": 1798380035927,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 415,
+      "outputTokens": 82
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003295
+  },
+  {
+    "id": "aiu_my5x1hb0_c717ccb52d",
+    "timestampMs": 1798380036828,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 827,
+      "outputTokens": 1176
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031881
+  },
+  {
+    "id": "aiu_my5x2rr8_01a2d9eac2",
+    "timestampMs": 1798380097028,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 120,
+      "outputTokens": 1626,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5x49az_c6b729d409",
+    "timestampMs": 1798380166427,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 118,
+      "outputTokens": 1547,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5x5dw3_01e076ddfd",
+    "timestampMs": 1798380219027,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 121,
+      "outputTokens": 1590,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5x69lq_c3ba34d9ae",
+    "timestampMs": 1798380260126,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 125,
+      "outputTokens": 1553,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5x75jr_c83648cdf2",
+    "timestampMs": 1798380301527,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 117,
+      "outputTokens": 1538,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5x7p5a_b8f8d6d20a",
+    "timestampMs": 1798380326926,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my5x1g84",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 107,
+      "outputTokens": 1051,
+      "audioSeconds": 42.01
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0105635
+  },
+  {
+    "id": "aiu_my5zh4jv_32160c350c",
+    "timestampMs": 1798384126027,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1527,
+      "outputTokens": 1586
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0044231
+  },
+  {
+    "id": "aiu_my5zixzf_632299bc00",
+    "timestampMs": 1798384210827,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 178,
+      "outputTokens": 1180,
+      "audioSeconds": 47.18
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.011889
+  },
+  {
+    "id": "aiu_my5zobi5_026f6ece3c",
+    "timestampMs": 1798384461629,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 123,
+      "outputTokens": 1574,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5zoeil_a44f17ebce",
+    "timestampMs": 1798384465533,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 121,
+      "outputTokens": 1625,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5zohrc_c74252e172",
+    "timestampMs": 1798384469736,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 117,
+      "outputTokens": 1579,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5zolv1_dd41190a8c",
+    "timestampMs": 1798384475053,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 117,
+      "outputTokens": 1607,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5zoout_50d2334c59",
+    "timestampMs": 1798384478933,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 109,
+      "outputTokens": 1555,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my5zot68_ea15c81d85",
+    "timestampMs": 1798384484528,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 110,
+      "outputTokens": 1604,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my600zdy_008b8630ce",
+    "timestampMs": 1798385052454,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my5zh4hg",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 146,
+      "outputTokens": 1639,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6igjy8_6fb3dae859",
+    "timestampMs": 1798416012032,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 441,
+      "outputTokens": 81
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003348
+  },
+  {
+    "id": "aiu_my6igjyb_69f00afa43",
+    "timestampMs": 1798416012035,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 800,
+      "outputTokens": 1136
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.00308
+  },
+  {
+    "id": "aiu_my6ijfln_ef7838d4c1",
+    "timestampMs": 1798416146363,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 141,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6ik9mv_1e77139036",
+    "timestampMs": 1798416185287,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 146,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6ikdmn_aabf353571",
+    "timestampMs": 1798416190463,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 147,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6in8aj_730b14bd65",
+    "timestampMs": 1798416323515,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 149,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6in8i1_bc8e9c9f00",
+    "timestampMs": 1798416323785,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 155,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6inqcl_1180a6d3a8",
+    "timestampMs": 1798416346917,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6igjy7",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 125,
+      "outputTokens": 875,
+      "audioSeconds": 34.98
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0088125
+  },
+  {
+    "id": "aiu_my6jifv7_11d7c4a74b",
+    "timestampMs": 1798417779667,
+    "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+    "userLabel": "morris.apt.llc@gmail.com",
+    "projectId": "idea_my6ji8lt",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1555,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6jijzc_c60dfe3f2f",
+    "timestampMs": 1798417785000,
+    "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+    "userLabel": "morris.apt.llc@gmail.com",
+    "projectId": "idea_my6ji8lt",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 916,
+      "audioSeconds": 36.61
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0092165
+  },
+  {
+    "id": "aiu_my6jjx4t_a94db922d8",
+    "timestampMs": 1798417848701,
+    "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+    "userLabel": "morris.apt.llc@gmail.com",
+    "projectId": "idea_my6ji8lt",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1542,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6jk0zt_9760c469dd",
+    "timestampMs": 1798417853705,
+    "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+    "userLabel": "morris.apt.llc@gmail.com",
+    "projectId": "idea_my6ji8lt",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 860,
+      "audioSeconds": 34.4
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0086565
+  },
+  {
+    "id": "aiu_my6jqx18_1cc01022bf",
+    "timestampMs": 1798418175164,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 441,
+      "outputTokens": 71
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003098
+  },
+  {
+    "id": "aiu_my6jqx9k_0f44e8618e",
+    "timestampMs": 1798418175464,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 798,
+      "outputTokens": 1017
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0027819
+  },
+  {
+    "id": "aiu_my6jsqbu_3cb1715033",
+    "timestampMs": 1798418259786,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 141,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6jufaa_87e123383f",
+    "timestampMs": 1798418338786,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 144,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6jufl5_d34c2610d6",
+    "timestampMs": 1798418339177,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 142,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6jvcbp_150ce636e9",
+    "timestampMs": 1798418381605,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 134,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6jvcgm_9008ff5780",
+    "timestampMs": 1798418381782,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 132,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6jwamo_9e13e27e6a",
+    "timestampMs": 1798418426064,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6jqwsw",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 103,
+      "outputTokens": 781,
+      "audioSeconds": 31.24
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0078615
+  },
+  {
+    "id": "aiu_my6kdgsa_dd05adb766",
+    "timestampMs": 1798419227194,
+    "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+    "userLabel": "morris.apt.llc@gmail.com",
+    "projectId": "idea_my6ji8lt",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1600,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6kdkwt_9db50ac446",
+    "timestampMs": 1798419232541,
+    "userId": "ecXk8MizUENteTvpJWWJBMsGXtO2",
+    "userLabel": "morris.apt.llc@gmail.com",
+    "projectId": "idea_my6ji8lt",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 889,
+      "audioSeconds": 35.53
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0089465
+  },
+  {
+    "id": "aiu_my6l0i6l_b3b87ada47",
+    "timestampMs": 1798420302093,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 441,
+      "outputTokens": 80
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003323
+  },
+  {
+    "id": "aiu_my6l0iey_c34f34af5c",
+    "timestampMs": 1798420302394,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 796,
+      "outputTokens": 1183
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031963
+  },
+  {
+    "id": "aiu_my6l28hs_2bf51a3ff5",
+    "timestampMs": 1798420382848,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 160,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6l5c6h_8699d059cc",
+    "timestampMs": 1798420527593,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 148,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6l6578_bcfd4458a6",
+    "timestampMs": 1798420565204,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 148,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6l8whw_a5501cc80b",
+    "timestampMs": 1798420693892,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 148,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6l8ypl_81313097ea",
+    "timestampMs": 1798420696761,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "true_animation",
+    "model": "gemini-omni-1.2-flash",
+    "usage": {
+      "inputTokens": 149,
+      "outputTokens": 46336,
+      "videoSeconds": 8
+    },
+    "estimated": true,
+    "estimatedCostUsd": 1.2
+  },
+  {
+    "id": "aiu_my6l9jkn_00c9aab906",
+    "timestampMs": 1798420723799,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my6l0i3t",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 171,
+      "outputTokens": 1135,
+      "audioSeconds": 45.38
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0114355
+  },
+  {
+    "id": "aiu_my6ldzjb_8661485209",
+    "timestampMs": 1798420931111,
+    "userId": "1GEgV5KfkAgvpejyI4z3FMcLeWi2",
+    "userLabel": "rosabelleelhafi22@gmail.com",
+    "projectId": "idea_my6ld9pl",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1569,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6le36a_f6a3397948",
+    "timestampMs": 1798420935826,
+    "userId": "1GEgV5KfkAgvpejyI4z3FMcLeWi2",
+    "userLabel": "rosabelleelhafi22@gmail.com",
+    "projectId": "idea_my6ld9pl",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 847,
+      "audioSeconds": 33.85
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0085265
+  },
+  {
+    "id": "aiu_my6ow8uv_5758ec2cdc",
+    "timestampMs": 1798426821847,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 420,
+      "outputTokens": 74
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.000311,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6ow9bi_c78af88bfb",
+    "timestampMs": 1798426822446,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 835,
+      "outputTokens": 1522
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0040555,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6ox6oo_97be9c881a",
+    "timestampMs": 1798426865688,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 1528,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6oxs1q_ed1186fd0b",
+    "timestampMs": 1798426893374,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 1442,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6oyk1b_62a1e99cc9",
+    "timestampMs": 1798426929647,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 138,
+      "outputTokens": 1460,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6oz93u_fce215f69e",
+    "timestampMs": 1798426962138,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 131,
+      "outputTokens": 1561,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6p02cu_b950c50440",
+    "timestampMs": 1798427000046,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 130,
+      "outputTokens": 1551,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6p0ewf_42d92ad577",
+    "timestampMs": 1798427016303,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 130,
+      "outputTokens": 1563,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6p0tto_e6116ed3cc",
+    "timestampMs": 1798427035644,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 1562,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6p10xx_55f5c615a7",
+    "timestampMs": 1798427044869,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 126,
+      "outputTokens": 1499,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6p21a4_efd60e01e6",
+    "timestampMs": 1798427091964,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my6ow8gz",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 203,
+      "outputTokens": 1798,
+      "audioSeconds": 71.91
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0180815,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my6prame_811b32b5ff",
+    "timestampMs": 1798428270470,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3948,
+      "outputTokens": 379
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0021319,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6ptb1b_352a84d3eb",
+    "timestampMs": 1798428364319,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4090,
+      "outputTokens": 307
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0019945,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6ptvgc_6c949398cf",
+    "timestampMs": 1798428390780,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4172,
+      "outputTokens": 252
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0018816,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6q6172_b324485f18",
+    "timestampMs": 1798428958094,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4315,
+      "outputTokens": 906
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0035595,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6qafti_070a378b99",
+    "timestampMs": 1798429163670,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4596,
+      "outputTokens": 781
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0033313,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6qk6dg_d1f25f027c",
+    "timestampMs": 1798429617988,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4895,
+      "outputTokens": 337
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.002311,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6qmrip_4d75776be2",
+    "timestampMs": 1798429738705,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4951,
+      "outputTokens": 405
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0024978,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6r7dso_fa4b53b2cc",
+    "timestampMs": 1798430700696,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3851,
+      "outputTokens": 693
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028878,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6r9p5w_19c3ce6298",
+    "timestampMs": 1798430808740,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4155,
+      "outputTokens": 647
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.002864,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6rclz9_f5719b67c4",
+    "timestampMs": 1798430944581,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4435,
+      "outputTokens": 312
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0021105,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6regrw_2dd5fb0f61",
+    "timestampMs": 1798431031148,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4691,
+      "outputTokens": 498
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0026523,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6reulk_2e33f4752b",
+    "timestampMs": 1798431049063,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4908,
+      "outputTokens": 326
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0022874,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6rfxj9_f74c92a0a4",
+    "timestampMs": 1798431099525,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 5130,
+      "outputTokens": 277
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0022315,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6riktb_e34a35da76",
+    "timestampMs": 1798431223007,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 5078,
+      "outputTokens": 467
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0026909,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6rjcta_0f89554c34",
+    "timestampMs": 1798431259294,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 5111,
+      "outputTokens": 258
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0021783,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6rkwpo_37c3dc7216",
+    "timestampMs": 1798431331740,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 5091,
+      "outputTokens": 307
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0022948,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6slqr4_e781d52b93",
+    "timestampMs": 1798433050288,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my6slno1",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1591,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6slt23_b6848f6e5c",
+    "timestampMs": 1798433053275,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my6slno1",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1628,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6slva9_568f00baa1",
+    "timestampMs": 1798433056161,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my6slno1",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1614,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6slxn7_34b896f2be",
+    "timestampMs": 1798433059219,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my6slno1",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 95,
+      "outputTokens": 1614,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my6sm0ic_a858ca351f",
+    "timestampMs": 1798433062932,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my6slno1",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 56,
+      "outputTokens": 463,
+      "audioSeconds": 18.49
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.004658
+  },
+  {
+    "id": "aiu_my6tifup_166876ef90",
+    "timestampMs": 1798434575809,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3830,
+      "outputTokens": 762
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.003054,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my6tk3kc_a391527e32",
+    "timestampMs": 1798434653196,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4120,
+      "outputTokens": 670
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.002911,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7chd7x_d62dcc739b",
+    "timestampMs": 1798466438445,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 466,
+      "outputTokens": 68
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003098,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7chd81_637078ada5",
+    "timestampMs": 1798466438449,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 804,
+      "outputTokens": 983
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0026987,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7chfjj_4107e0f3da",
+    "timestampMs": 1798466441455,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 84,
+      "outputTokens": 1505,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7chiqa_0fb21d0020",
+    "timestampMs": 1798466445586,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 81,
+      "outputTokens": 1505,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7chkt0_464222550e",
+    "timestampMs": 1798466448276,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 89,
+      "outputTokens": 1495,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7chn1w_75685d2f74",
+    "timestampMs": 1798466451188,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 90,
+      "outputTokens": 1522,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7chp74_5bec243fac",
+    "timestampMs": 1798466453968,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7chd7w",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 89,
+      "outputTokens": 1494,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cif8x_6e3a580e14",
+    "timestampMs": 1798466487729,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 466,
+      "outputTokens": 81
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003423,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cifse_5ad2ac025a",
+    "timestampMs": 1798466488430,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 804,
+      "outputTokens": 1147
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0031087,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7ckto2_4490900e29",
+    "timestampMs": 1798466599730,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 105,
+      "outputTokens": 1529,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cmv4h_8eecf023ab",
+    "timestampMs": 1798466694929,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 103,
+      "outputTokens": 1588,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cogop_c497d410b8",
+    "timestampMs": 1798466769529,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 98,
+      "outputTokens": 1505,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cpmia_26126d0954",
+    "timestampMs": 1798466823730,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 89,
+      "outputTokens": 1486,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cqglw_140d152352",
+    "timestampMs": 1798466862740,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 100,
+      "outputTokens": 1511,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7cqp7p_2800889270",
+    "timestampMs": 1798466873893,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "You gotta hear this",
+    "projectId": "lr_my7cif0m",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 145,
+      "outputTokens": 1235,
+      "audioSeconds": 49.4
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0124225,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7exojc_a320087363",
+    "timestampMs": 1798470558840,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1255,
+      "outputTokens": 1708
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0046465
+  },
+  {
+    "id": "aiu_my7f1rg1_297662ec6c",
+    "timestampMs": 1798470749233,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 198,
+      "outputTokens": 1185,
+      "audioSeconds": 47.38
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.011949
+  },
+  {
+    "id": "aiu_my7f3l7f_40145dc28b",
+    "timestampMs": 1798470834459,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 127,
+      "outputTokens": 1648,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7f3p23_d58efdd7c3",
+    "timestampMs": 1798470839451,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 120,
+      "outputTokens": 1622,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7f3tlr_2d80c84e8a",
+    "timestampMs": 1798470845343,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 103,
+      "outputTokens": 1629,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7f3wxc_c13c057a69",
+    "timestampMs": 1798470849648,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 107,
+      "outputTokens": 1579,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7f413c_9f582f670a",
+    "timestampMs": 1798470855048,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 109,
+      "outputTokens": 1617,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7f45k6_7ce985c3d7",
+    "timestampMs": 1798470860838,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7exogr",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 116,
+      "outputTokens": 1628,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7r5mij_dc70e2bc60",
+    "timestampMs": 1798491084859,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3872,
+      "outputTokens": 727
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0029791,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7r69a3_b1c5f5ad22",
+    "timestampMs": 1798491114363,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4124,
+      "outputTokens": 433
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0023197,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7rf2g7_bd81772d0f",
+    "timestampMs": 1798491525415,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4313,
+      "outputTokens": 121
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0015964,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7rfnen_02314229b0",
+    "timestampMs": 1798491552575,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4508,
+      "outputTokens": 388
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0023224,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7rhhyu_3874876c99",
+    "timestampMs": 1798491638838,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4652,
+      "outputTokens": 115
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0016831,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7ri1rk_4fd33b150b",
+    "timestampMs": 1798491664496,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4693,
+      "outputTokens": 73
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0015904,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7s07ox_92dc7d0f96",
+    "timestampMs": 1798492511985,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3852,
+      "outputTokens": 684
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028656,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7s17bi_61f3b311fb",
+    "timestampMs": 1798492558158,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4190,
+      "outputTokens": 469
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0024295,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7ugnaj_c0f5d58b63",
+    "timestampMs": 1798496637931,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3862,
+      "outputTokens": 735
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0029961,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7umi5s_27cd80b3ea",
+    "timestampMs": 1798496911216,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4140,
+      "outputTokens": 400
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.002242,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7uqg35_e270b96ea7",
+    "timestampMs": 1798497095153,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4441,
+      "outputTokens": 121
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0016348,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my7vpwtl_cd541d2940",
+    "timestampMs": 1798498749801,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 227,
+      "outputTokens": 1463,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7vpzt8_2d792c38ed",
+    "timestampMs": 1798498753676,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1381,
+      "outputTokens": 1402,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7vq2q9_4707e3d4e5",
+    "timestampMs": 1798498757457,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1381,
+      "outputTokens": 1528,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7vq550_549d296be9",
+    "timestampMs": 1798498760580,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1394,
+      "outputTokens": 1441,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7vqavv_8feccc9fc6",
+    "timestampMs": 1798498768027,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2876,
+      "outputTokens": 60
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010128
+  },
+  {
+    "id": "aiu_my7vqgsy_e3cbd93d0f",
+    "timestampMs": 1798498775698,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2876,
+      "outputTokens": 54
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0009978
+  },
+  {
+    "id": "aiu_my7vqnbi_f8020419cc",
+    "timestampMs": 1798498784142,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2876,
+      "outputTokens": 55
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010003
+  },
+  {
+    "id": "aiu_my7vqpwv_cce1111f11",
+    "timestampMs": 1798498787503,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my7mgjd0",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 60,
+      "outputTokens": 471,
+      "audioSeconds": 18.83
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.00474
+  },
+  {
+    "id": "aiu_my7x6swk_f96a93abab",
+    "timestampMs": 1798501217492,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1711,
+      "outputTokens": 1953
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0053958
+  },
+  {
+    "id": "aiu_my7x7j47_d51c5a7a5e",
+    "timestampMs": 1798501251463,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 246,
+      "outputTokens": 1646,
+      "audioSeconds": 65.82
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.016583
+  },
+  {
+    "id": "aiu_my7x7vzj_497e8b9110",
+    "timestampMs": 1798501268143,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 414,
+      "outputTokens": 1435,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x7yyq_4541d96b16",
+    "timestampMs": 1798501272002,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1546,
+      "outputTokens": 1518,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x81it_212a5e0740",
+    "timestampMs": 1798501275317,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1535,
+      "outputTokens": 1442,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x84ge_a45b188dbd",
+    "timestampMs": 1798501279118,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1541,
+      "outputTokens": 1496,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x87en_72d2cd06bf",
+    "timestampMs": 1798501282943,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1553,
+      "outputTokens": 1506,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x8a09_bed01c0d5b",
+    "timestampMs": 1798501286313,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1538,
+      "outputTokens": 1503,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x8cll_ef9fc6dd81",
+    "timestampMs": 1798501289673,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1472,
+      "outputTokens": 1487,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7x8hn2_1d6f8076c2",
+    "timestampMs": 1798501296206,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 68
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010568
+  },
+  {
+    "id": "aiu_my7x8ob7_2aed0e69e6",
+    "timestampMs": 1798501304851,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 74
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010718
+  },
+  {
+    "id": "aiu_my7x8u4w_d08f83c242",
+    "timestampMs": 1798501312400,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 65
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010493
+  },
+  {
+    "id": "aiu_my7x90yc_b48723f355",
+    "timestampMs": 1798501321236,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 58
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010318
+  },
+  {
+    "id": "aiu_my7x97fu_3ed8749f24",
+    "timestampMs": 1798501329642,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 68
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010568
+  },
+  {
+    "id": "aiu_my7x9dgv_78910054d6",
+    "timestampMs": 1798501337455,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7x6swi",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 50
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010118
+  },
+  {
+    "id": "aiu_my7xuyci_e0d41e1c25",
+    "timestampMs": 1798502344290,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1591,
+      "outputTokens": 2098
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0057223
+  },
+  {
+    "id": "aiu_my7xvg5b_4ab3d4800d",
+    "timestampMs": 1798502367359,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 209,
+      "outputTokens": 1290,
+      "audioSeconds": 51.57
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0130045
+  },
+  {
+    "id": "aiu_my7xw48k_f3b68ecc34",
+    "timestampMs": 1798502398580,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 384,
+      "outputTokens": 1472,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xw79e_187efe3f57",
+    "timestampMs": 1798502402498,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1528,
+      "outputTokens": 1465,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwbjc_4e507ed93d",
+    "timestampMs": 1798502408040,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1516,
+      "outputTokens": 1520,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwege_ae7536bba7",
+    "timestampMs": 1798502411822,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1525,
+      "outputTokens": 1518,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwhj3_ac968ad2ad",
+    "timestampMs": 1798502415807,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1529,
+      "outputTokens": 1521,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwk97_2d4309b1a5",
+    "timestampMs": 1798502419339,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1517,
+      "outputTokens": 1507,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwmt8_33811b285b",
+    "timestampMs": 1798502422652,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1535,
+      "outputTokens": 1489,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwpga_6b5807c957",
+    "timestampMs": 1798502426074,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1536,
+      "outputTokens": 1504,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7xwv1e_fb17ce98e2",
+    "timestampMs": 1798502433314,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 60
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010368
+  },
+  {
+    "id": "aiu_my7xx059_20e842381c",
+    "timestampMs": 1798502439933,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 54
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010218
+  },
+  {
+    "id": "aiu_my7xx28w_a6828609ba",
+    "timestampMs": 1798502442656,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 458,
+      "outputTokens": 85
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0003499,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xx290_51a71f7089",
+    "timestampMs": 1798502442660,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 990,
+      "outputTokens": 1317
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0035895,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xx4p8_ad2327e9d6",
+    "timestampMs": 1798502445836,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 327,
+      "outputTokens": 1492,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xx86r_5270d3d033",
+    "timestampMs": 1798502450355,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1452,
+      "outputTokens": 1528,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xx8mq_b1131d84a6",
+    "timestampMs": 1798502450930,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 69
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010593
+  },
+  {
+    "id": "aiu_my7xxb6g_442d9634df",
+    "timestampMs": 1798502454232,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1467,
+      "outputTokens": 1497,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xxdi0_87f491df5a",
+    "timestampMs": 1798502457240,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 75
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010743
+  },
+  {
+    "id": "aiu_my7xxe5g_163658a137",
+    "timestampMs": 1798502458084,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1461,
+      "outputTokens": 1514,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xxhj0_d8205f9552",
+    "timestampMs": 1798502462460,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1450,
+      "outputTokens": 1502,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xxjpi_b32114dd05",
+    "timestampMs": 1798502465286,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 61
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010393
+  },
+  {
+    "id": "aiu_my7xxmvl_df46910875",
+    "timestampMs": 1798502469393,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2919,
+      "outputTokens": 48
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0009957,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xxp9d_84b05f7d2b",
+    "timestampMs": 1798502472481,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 54
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010218
+  },
+  {
+    "id": "aiu_my7xxu0n_7882c74bf9",
+    "timestampMs": 1798502478647,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2919,
+      "outputTokens": 75
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010632,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xxuo9_57a33cd273",
+    "timestampMs": 1798502479497,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7xuya5",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2956,
+      "outputTokens": 54
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010218
+  },
+  {
+    "id": "aiu_my7xy0mk_e69a9e9e00",
+    "timestampMs": 1798502487212,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2919,
+      "outputTokens": 53
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010082,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xy7pw_a5233666cb",
+    "timestampMs": 1798502496404,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2919,
+      "outputTokens": 82
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010807,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7xycqb_19a64b804a",
+    "timestampMs": 1798502502899,
+    "userId": "owner_abeelhafi83_daily",
+    "userLabel": "You Gotta Hear This (@the1storyteller4you)",
+    "projectId": "lr_my7xx28v",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 135,
+      "outputTokens": 1022,
+      "audioSeconds": 40.87
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0102875,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my7ynnrj_965c49ac7c",
+    "timestampMs": 1798503683599,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1724,
+      "outputTokens": 2128
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0058372
+  },
+  {
+    "id": "aiu_my7yo5io_2a26a7bad5",
+    "timestampMs": 1798503706608,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 225,
+      "outputTokens": 1247,
+      "audioSeconds": 49.88
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0125825
+  },
+  {
+    "id": "aiu_my7yoqx4_016f7eba6c",
+    "timestampMs": 1798503734344,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 366,
+      "outputTokens": 1532,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7you0u_95af448412",
+    "timestampMs": 1798503738366,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1520,
+      "outputTokens": 1522,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yowah_c9ceca752e",
+    "timestampMs": 1798503741305,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1510,
+      "outputTokens": 1460,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yoyx8_ca3e540fc2",
+    "timestampMs": 1798503744716,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1515,
+      "outputTokens": 1458,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yp1e7_46953d9768",
+    "timestampMs": 1798503747919,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1508,
+      "outputTokens": 1412,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yp4f8_09fa39d973",
+    "timestampMs": 1798503751844,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1509,
+      "outputTokens": 1462,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yp6yi_3ec99f60d4",
+    "timestampMs": 1798503755130,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1501,
+      "outputTokens": 1440,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yp9hl_b8be583fd9",
+    "timestampMs": 1798503758409,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1510,
+      "outputTokens": 1477,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7ypc06_767564c5ec",
+    "timestampMs": 1798503761670,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1505,
+      "outputTokens": 1515,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7ypeui_26097bd287",
+    "timestampMs": 1798503765354,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1511,
+      "outputTokens": 1488,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yplbn_903a75a2c2",
+    "timestampMs": 1798503773747,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 77
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001076
+  },
+  {
+    "id": "aiu_my7yprof_f6bfa9fa33",
+    "timestampMs": 1798503781983,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 79
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001081
+  },
+  {
+    "id": "aiu_my7ypxul_202677d5ac",
+    "timestampMs": 1798503789981,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 81
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001086
+  },
+  {
+    "id": "aiu_my7yq0ok_675b969037",
+    "timestampMs": 1798503793652,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1558,
+      "outputTokens": 1512,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yq666_8bb7cee35d",
+    "timestampMs": 1798503800766,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 61
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001036
+  },
+  {
+    "id": "aiu_my7yqbtz_62554dd5bd",
+    "timestampMs": 1798503808103,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 72
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010635
+  },
+  {
+    "id": "aiu_my7yqjbw_7a21b5ea0b",
+    "timestampMs": 1798503817820,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 80
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010835
+  },
+  {
+    "id": "aiu_my7yqm0o_7ccc6dabca",
+    "timestampMs": 1798503821304,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1545,
+      "outputTokens": 1442,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my7yqrse_ee139ca25d",
+    "timestampMs": 1798503828782,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 57
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001026
+  },
+  {
+    "id": "aiu_my7yqxrx_a65274171e",
+    "timestampMs": 1798503836541,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2945,
+      "outputTokens": 71
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001061
+  },
+  {
+    "id": "aiu_my7yr68r_9955096048",
+    "timestampMs": 1798503847515,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "lr_my7ynnoy",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2946,
+      "outputTokens": 62
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010388
+  },
+  {
+    "id": "aiu_my81k8q2_eb56cd1d5e",
+    "timestampMs": 1798508562986,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3884,
+      "outputTokens": 607
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0026827,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81kmji_f60469dd5c",
+    "timestampMs": 1798508580894,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4138,
+      "outputTokens": 137
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0015839,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81l4qu_39774cec50",
+    "timestampMs": 1798508604486,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4226,
+      "outputTokens": 190
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0017428,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81mc53_334678e8a9",
+    "timestampMs": 1798508660727,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4362,
+      "outputTokens": 289
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0020311,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81mvag_bf28445799",
+    "timestampMs": 1798508685544,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4593,
+      "outputTokens": 298
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0021229,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81n7wx_d9b20c7909",
+    "timestampMs": 1798508701905,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4816,
+      "outputTokens": 270
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0021198,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81o9ul_b089ae51b1",
+    "timestampMs": 1798508751069,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4783,
+      "outputTokens": 302
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0021899,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81p14y_423546f42f",
+    "timestampMs": 1798508786434,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4936,
+      "outputTokens": 109
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0017533,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my81pprz_40e72b7a4f",
+    "timestampMs": 1798508818367,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 4865,
+      "outputTokens": 157
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.001852,
+    "automationSource": "manual"
+  },
+  {
+    "id": "aiu_my82mdf7_7811ac3762",
+    "timestampMs": 1798510342003,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 208,
+      "outputTokens": 1546,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my82mh2k_5f572d54c2",
+    "timestampMs": 1798510346732,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1365,
+      "outputTokens": 1470,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my82mjjb_7d0768dce0",
+    "timestampMs": 1798510349927,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1362,
+      "outputTokens": 1453,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my82mm81_a7e8c1ebf3",
+    "timestampMs": 1798510353409,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1364,
+      "outputTokens": 1487,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039
+  },
+  {
+    "id": "aiu_my82mqux_de965847cd",
+    "timestampMs": 1798510359417,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2875,
+      "outputTokens": 54
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0009975
+  },
+  {
+    "id": "aiu_my82mvvh_9778f288fa",
+    "timestampMs": 1798510365917,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2875,
+      "outputTokens": 66
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010275
+  },
+  {
+    "id": "aiu_my82n1uk_87e7a52150",
+    "timestampMs": 1798510373660,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2875,
+      "outputTokens": 50
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0009875
+  },
+  {
+    "id": "aiu_my82n5ob_247b076dbe",
+    "timestampMs": 1798510378619,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "projectId": "idea_my82mavz",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 113,
+      "outputTokens": 856,
+      "audioSeconds": 34.2
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0086165
+  },
+  {
+    "id": "aiu_my84c999_0fb811a89b",
+    "timestampMs": 1798513229277,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 445,
+      "outputTokens": 77
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.000326,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84c99f_48a12fe329",
+    "timestampMs": 1798513229283,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1015,
+      "outputTokens": 1936
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0051445,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84cdjr_addaf42e5c",
+    "timestampMs": 1798513234839,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 347,
+      "outputTokens": 1493,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84chm6_22688c8be1",
+    "timestampMs": 1798513240110,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1470,
+      "outputTokens": 1469,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84cl4t_64eca492f3",
+    "timestampMs": 1798513244669,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1469,
+      "outputTokens": 1509,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84cpkc_b32129cd62",
+    "timestampMs": 1798513250412,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1465,
+      "outputTokens": 1509,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84ct7i_28cc3fc37c",
+    "timestampMs": 1798513255134,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1451,
+      "outputTokens": 1465,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84cwxi_080dde5c0d",
+    "timestampMs": 1798513259958,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1463,
+      "outputTokens": 1448,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84d0f1_6d11acf7b1",
+    "timestampMs": 1798513264477,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1454,
+      "outputTokens": 1455,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84d3t7_67237b7bbd",
+    "timestampMs": 1798513268875,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1474,
+      "outputTokens": 1457,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84dau7_7f0614ed35",
+    "timestampMs": 1798513277983,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 56
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010181,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84dg3m_0191d9ed7d",
+    "timestampMs": 1798513284802,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 70
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010531,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84dkme_871ca9abdc",
+    "timestampMs": 1798513290662,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 445,
+      "outputTokens": 83
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.000341,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84dlbg_dd58251914",
+    "timestampMs": 1798513291564,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "script",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 1015,
+      "outputTokens": 1677
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.004497,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84dnlq_ebdab96c79",
+    "timestampMs": 1798513294526,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 52
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010081,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84dtuu_70e0845789",
+    "timestampMs": 1798513302630,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 50
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010031,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84e1an_a120c3e4eb",
+    "timestampMs": 1798513312271,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 63
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010356,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84e7g8_10d0138218",
+    "timestampMs": 1798513320248,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 55
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010156,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84ed1q_666657d18e",
+    "timestampMs": 1798513327502,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 2927,
+      "outputTokens": 68
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0010481,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84ejdy_327fb4dd35",
+    "timestampMs": 1798513335718,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84c997",
+    "featureType": "voiceover",
+    "model": "gemini-3.8-flash-lite-tts",
+    "usage": {
+      "inputTokens": 192,
+      "outputTokens": 1645,
+      "audioSeconds": 65.8
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.016546,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84eq4v_7b5b81f45c",
+    "timestampMs": 1798513344463,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 368,
+      "outputTokens": 1514,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84gp76_e64a5778dd",
+    "timestampMs": 1798513436562,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1471,
+      "outputTokens": 1463,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84il3o_47d75ab52e",
+    "timestampMs": 1798513524564,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1477,
+      "outputTokens": 1516,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84k6qm_c45776698a",
+    "timestampMs": 1798513599262,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1473,
+      "outputTokens": 1483,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84lxmj_99b9950105",
+    "timestampMs": 1798513680763,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1477,
+      "outputTokens": 1531,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my84nlvy_3c780cc427",
+    "timestampMs": 1798513758862,
+    "userId": "tUr8OwlCXoaWzsSpQPxdNz5pv4E3",
+    "userLabel": "@the1storyteller4you",
+    "projectId": "lr_my84dkgu",
+    "featureType": "image",
+    "model": "gemini-3.1-flash-lite-image",
+    "usage": {
+      "inputTokens": 1469,
+      "outputTokens": 1532,
+      "imageCount": 1
+    },
+    "estimated": true,
+    "estimatedCostUsd": 0.039,
+    "automationSource": "scheduled"
+  },
+  {
+    "id": "aiu_my87ams4_d844f2caea",
+    "timestampMs": 1798518192340,
+    "userId": "owner",
+    "userLabel": "abeelhafi83@gmail.com",
+    "featureType": "other",
+    "model": "gemini-helium",
+    "usage": {
+      "inputTokens": 3873,
+      "outputTokens": 684
+    },
+    "estimated": false,
+    "estimatedCostUsd": 0.0028719,
+    "automationSource": "manual"
+  }
+]

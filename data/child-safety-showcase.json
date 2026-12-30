@@ -1,0 +1,761 @@
+{
+  "success": true,
+  "showcase": {
+    "id": "child-safety",
+    "title": "ONE SECOND CHANGED EVERYTHING",
+    "topic": "A 2-year-old girl jumping on couch while dad does dishes, falls toward hookah table with hot coals, emergency hospital rush, and home safety message.",
+    "durationSec": 57.7,
+    "fileSizeMb": 13.99,
+    "videoUrl": "/api/renders/lr_child_safety_mxwrn2cf.mp4",
+    "coverUrl": "/api/renders/lr_child_safety_mxwrn2cf_cover.jpg",
+    "voiceoverUrl": "/api/renders/vo_child_safety_story.wav",
+    "job": {
+      "jobId": "lr_child_safety",
+      "title": "ONE SECOND CHANGED EVERYTHING",
+      "description": "It only took one second for our entire world to change. My two-year-old daughter was laughing and jumping on the couch. I was doing dishes at the sink, yelling ",
+      "hashtags": [
+        "#ParentingAdvice",
+        "#ChildSafety",
+        "#LifeLessons",
+        "#FamilyFirst",
+        "#TrueStory",
+        "#shorts"
+      ],
+      "visualStylePreset": "Hyper-Realistic 8K Cinema",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scenes": [
+        {
+          "id": "sc-safety-1",
+          "durationSec": 8.1,
+          "transition": "cut",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_1.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "dust",
+          "promptNotes": "Two-year-old girl jumping joyfully on living room couch"
+        },
+        {
+          "id": "sc-safety-2",
+          "durationSec": 8.1,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_2.jpg",
+          "cameraMotion": "slow-zoom-out",
+          "overlay": "dust",
+          "promptNotes": "Father washing dishes at sink shouting warning"
+        },
+        {
+          "id": "sc-safety-3",
+          "durationSec": 8.1,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_3.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "dust",
+          "promptNotes": "Glowing red charcoal cubes on low glass coffee table"
+        },
+        {
+          "id": "sc-safety-4",
+          "durationSec": 8.1,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_4.jpg",
+          "cameraMotion": "slow-zoom-out",
+          "overlay": "dust",
+          "promptNotes": "Father sprinting desperately across living room to catch toddler"
+        },
+        {
+          "id": "sc-safety-5",
+          "durationSec": 8.1,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_5.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "dust",
+          "promptNotes": "Father frantically carrying child through emergency room doors"
+        },
+        {
+          "id": "sc-safety-6",
+          "durationSec": 8.6,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_6.jpg",
+          "cameraMotion": "slow-zoom-out",
+          "overlay": "dust",
+          "promptNotes": "Pediatric doctor and nurse gently caring for child with father watching"
+        },
+        {
+          "id": "sc-safety-7",
+          "durationSec": 8.6,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/story_scene_7.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "dust",
+          "promptNotes": "Emotional father hugging healthy child safely at home"
+        }
+      ],
+      "audio": {
+        "voiceoverUrl": "/api/renders/vo_child_safety_story.wav",
+        "backgroundMusicUrl": "https://cdn.freesound.org/previews/612/612610_5674468-lq.mp3",
+        "musicVolume": 0.12
+      },
+      "captions": {
+        "enabled": true,
+        "style": "hormozi-bold",
+        "position": "bottom",
+        "fontSize": 60,
+        "highlightColor": "#FACC15",
+        "words": [
+          {
+            "word": "IT",
+            "startSec": 0.12,
+            "endSec": 0.29
+          },
+          {
+            "word": "ONLY",
+            "startSec": 0.3,
+            "endSec": 0.64
+          },
+          {
+            "word": "TOOK",
+            "startSec": 0.67,
+            "endSec": 1
+          },
+          {
+            "word": "ONE",
+            "startSec": 1.03,
+            "endSec": 1.28
+          },
+          {
+            "word": "SECOND",
+            "startSec": 1.31,
+            "endSec": 1.81
+          },
+          {
+            "word": "FOR",
+            "startSec": 1.85,
+            "endSec": 2.1
+          },
+          {
+            "word": "OUR",
+            "startSec": 2.13,
+            "endSec": 2.38
+          },
+          {
+            "word": "ENTIRE",
+            "startSec": 2.4,
+            "endSec": 2.9
+          },
+          {
+            "word": "WORLD",
+            "startSec": 2.95,
+            "endSec": 3.37
+          },
+          {
+            "word": "TO",
+            "startSec": 3.4,
+            "endSec": 3.57
+          },
+          {
+            "word": "CHANGE.",
+            "startSec": 3.58,
+            "endSec": 4.36
+          },
+          {
+            "word": "MY",
+            "startSec": 4.42,
+            "endSec": 4.59
+          },
+          {
+            "word": "TWO-YEAR-OLD",
+            "startSec": 4.6,
+            "endSec": 5.44
+          },
+          {
+            "word": "DAUGHTER",
+            "startSec": 5.52,
+            "endSec": 6.19
+          },
+          {
+            "word": "WAS",
+            "startSec": 6.25,
+            "endSec": 6.5
+          },
+          {
+            "word": "LAUGHING",
+            "startSec": 6.52,
+            "endSec": 7.19
+          },
+          {
+            "word": "AND",
+            "startSec": 7.25,
+            "endSec": 7.5
+          },
+          {
+            "word": "JUMPING",
+            "startSec": 7.52,
+            "endSec": 8.11
+          },
+          {
+            "word": "ON",
+            "startSec": 8.16,
+            "endSec": 8.33
+          },
+          {
+            "word": "THE",
+            "startSec": 8.34,
+            "endSec": 8.59
+          },
+          {
+            "word": "COUCH.",
+            "startSec": 8.62,
+            "endSec": 9.3
+          },
+          {
+            "word": "I",
+            "startSec": 9.36,
+            "endSec": 9.53
+          },
+          {
+            "word": "WAS",
+            "startSec": 9.55,
+            "endSec": 9.8
+          },
+          {
+            "word": "DOING",
+            "startSec": 9.82,
+            "endSec": 10.24
+          },
+          {
+            "word": "DISHES",
+            "startSec": 10.27,
+            "endSec": 10.78
+          },
+          {
+            "word": "AT",
+            "startSec": 10.82,
+            "endSec": 10.99
+          },
+          {
+            "word": "THE",
+            "startSec": 11,
+            "endSec": 11.26
+          },
+          {
+            "word": "SINK,",
+            "startSec": 11.28,
+            "endSec": 11.75
+          },
+          {
+            "word": "YELLING",
+            "startSec": 11.79,
+            "endSec": 12.38
+          },
+          {
+            "word": "FOR",
+            "startSec": 12.43,
+            "endSec": 12.68
+          },
+          {
+            "word": "HER",
+            "startSec": 12.7,
+            "endSec": 12.95
+          },
+          {
+            "word": "TO",
+            "startSec": 12.97,
+            "endSec": 13.14
+          },
+          {
+            "word": "STOP.",
+            "startSec": 13.16,
+            "endSec": 13.76
+          },
+          {
+            "word": "SHE",
+            "startSec": 13.81,
+            "endSec": 14.06
+          },
+          {
+            "word": "DID",
+            "startSec": 14.09,
+            "endSec": 14.34
+          },
+          {
+            "word": "NOT",
+            "startSec": 14.36,
+            "endSec": 14.61
+          },
+          {
+            "word": "LISTEN.",
+            "startSec": 14.63,
+            "endSec": 15.4
+          },
+          {
+            "word": "RIGHT",
+            "startSec": 15.47,
+            "endSec": 15.89
+          },
+          {
+            "word": "BESIDE",
+            "startSec": 15.93,
+            "endSec": 16.43
+          },
+          {
+            "word": "HER",
+            "startSec": 16.47,
+            "endSec": 16.72
+          },
+          {
+            "word": "ON",
+            "startSec": 16.75,
+            "endSec": 16.91
+          },
+          {
+            "word": "A",
+            "startSec": 16.93,
+            "endSec": 17.1
+          },
+          {
+            "word": "LOW",
+            "startSec": 17.11,
+            "endSec": 17.36
+          },
+          {
+            "word": "GLASS",
+            "startSec": 17.38,
+            "endSec": 17.8
+          },
+          {
+            "word": "TABLE",
+            "startSec": 17.84,
+            "endSec": 18.26
+          },
+          {
+            "word": "WERE",
+            "startSec": 18.3,
+            "endSec": 18.63
+          },
+          {
+            "word": "TWO",
+            "startSec": 18.66,
+            "endSec": 18.91
+          },
+          {
+            "word": "RED-HOT",
+            "startSec": 18.93,
+            "endSec": 19.44
+          },
+          {
+            "word": "GLOWING",
+            "startSec": 19.48,
+            "endSec": 20.07
+          },
+          {
+            "word": "CHARCOAL",
+            "startSec": 20.12,
+            "endSec": 20.79
+          },
+          {
+            "word": "CUBES.",
+            "startSec": 20.85,
+            "endSec": 21.54
+          },
+          {
+            "word": "IN",
+            "startSec": 21.6,
+            "endSec": 21.76
+          },
+          {
+            "word": "A",
+            "startSec": 21.78,
+            "endSec": 21.95
+          },
+          {
+            "word": "HEARTBEAT,",
+            "startSec": 21.96,
+            "endSec": 22.85
+          },
+          {
+            "word": "HER",
+            "startSec": 22.93,
+            "endSec": 23.18
+          },
+          {
+            "word": "FOOT",
+            "startSec": 23.2,
+            "endSec": 23.54
+          },
+          {
+            "word": "SLIPPED",
+            "startSec": 23.57,
+            "endSec": 24.15
+          },
+          {
+            "word": "AND",
+            "startSec": 24.2,
+            "endSec": 24.46
+          },
+          {
+            "word": "SHE",
+            "startSec": 24.48,
+            "endSec": 24.73
+          },
+          {
+            "word": "FELL",
+            "startSec": 24.75,
+            "endSec": 25.09
+          },
+          {
+            "word": "TOWARD",
+            "startSec": 25.11,
+            "endSec": 25.62
+          },
+          {
+            "word": "THE",
+            "startSec": 25.66,
+            "endSec": 25.91
+          },
+          {
+            "word": "BURNING",
+            "startSec": 25.94,
+            "endSec": 26.52
+          },
+          {
+            "word": "COALS.",
+            "startSec": 26.57,
+            "endSec": 27.26
+          },
+          {
+            "word": "I",
+            "startSec": 27.32,
+            "endSec": 27.49
+          },
+          {
+            "word": "SPRINTED",
+            "startSec": 27.5,
+            "endSec": 28.17
+          },
+          {
+            "word": "ACROSS",
+            "startSec": 28.23,
+            "endSec": 28.74
+          },
+          {
+            "word": "THE",
+            "startSec": 28.78,
+            "endSec": 29.03
+          },
+          {
+            "word": "LIVING",
+            "startSec": 29.05,
+            "endSec": 29.56
+          },
+          {
+            "word": "ROOM",
+            "startSec": 29.6,
+            "endSec": 29.94
+          },
+          {
+            "word": "IN",
+            "startSec": 29.96,
+            "endSec": 30.13
+          },
+          {
+            "word": "TOTAL",
+            "startSec": 30.15,
+            "endSec": 30.57
+          },
+          {
+            "word": "PANIC.",
+            "startSec": 30.6,
+            "endSec": 31.29
+          },
+          {
+            "word": "WE",
+            "startSec": 31.35,
+            "endSec": 31.52
+          },
+          {
+            "word": "RUSHED",
+            "startSec": 31.53,
+            "endSec": 32.04
+          },
+          {
+            "word": "THROUGH",
+            "startSec": 32.08,
+            "endSec": 32.67
+          },
+          {
+            "word": "THE",
+            "startSec": 32.72,
+            "endSec": 32.97
+          },
+          {
+            "word": "EMERGENCY",
+            "startSec": 32.99,
+            "endSec": 33.75
+          },
+          {
+            "word": "ROOM",
+            "startSec": 33.81,
+            "endSec": 34.15
+          },
+          {
+            "word": "DOORS",
+            "startSec": 34.18,
+            "endSec": 34.6
+          },
+          {
+            "word": "WITH",
+            "startSec": 34.63,
+            "endSec": 34.97
+          },
+          {
+            "word": "SIRENS",
+            "startSec": 35,
+            "endSec": 35.5
+          },
+          {
+            "word": "FLASHING.",
+            "startSec": 35.54,
+            "endSec": 36.48
+          },
+          {
+            "word": "THE",
+            "startSec": 36.56,
+            "endSec": 36.82
+          },
+          {
+            "word": "DOCTORS",
+            "startSec": 36.84,
+            "endSec": 37.42
+          },
+          {
+            "word": "AND",
+            "startSec": 37.48,
+            "endSec": 37.73
+          },
+          {
+            "word": "NURSES",
+            "startSec": 37.75,
+            "endSec": 38.25
+          },
+          {
+            "word": "WORKED",
+            "startSec": 38.3,
+            "endSec": 38.8
+          },
+          {
+            "word": "TIRELESSLY",
+            "startSec": 38.84,
+            "endSec": 39.68
+          },
+          {
+            "word": "TO",
+            "startSec": 39.75,
+            "endSec": 39.92
+          },
+          {
+            "word": "TREAT",
+            "startSec": 39.94,
+            "endSec": 40.36
+          },
+          {
+            "word": "HER",
+            "startSec": 40.39,
+            "endSec": 40.64
+          },
+          {
+            "word": "BURNS",
+            "startSec": 40.67,
+            "endSec": 41.09
+          },
+          {
+            "word": "AND",
+            "startSec": 41.12,
+            "endSec": 41.37
+          },
+          {
+            "word": "PROTECT",
+            "startSec": 41.4,
+            "endSec": 41.98
+          },
+          {
+            "word": "HER.",
+            "startSec": 42.03,
+            "endSec": 42.55
+          },
+          {
+            "word": "THANK",
+            "startSec": 42.6,
+            "endSec": 43.02
+          },
+          {
+            "word": "GOD",
+            "startSec": 43.05,
+            "endSec": 43.31
+          },
+          {
+            "word": "SHE",
+            "startSec": 43.33,
+            "endSec": 43.58
+          },
+          {
+            "word": "RECOVERED",
+            "startSec": 43.6,
+            "endSec": 44.36
+          },
+          {
+            "word": "AND",
+            "startSec": 44.42,
+            "endSec": 44.67
+          },
+          {
+            "word": "IS",
+            "startSec": 44.7,
+            "endSec": 44.86
+          },
+          {
+            "word": "SAFE",
+            "startSec": 44.88,
+            "endSec": 45.21
+          },
+          {
+            "word": "BACK",
+            "startSec": 45.24,
+            "endSec": 45.58
+          },
+          {
+            "word": "IN",
+            "startSec": 45.61,
+            "endSec": 45.77
+          },
+          {
+            "word": "MY",
+            "startSec": 45.79,
+            "endSec": 45.96
+          },
+          {
+            "word": "ARMS.",
+            "startSec": 45.97,
+            "endSec": 46.58
+          },
+          {
+            "word": "TO",
+            "startSec": 46.63,
+            "endSec": 46.8
+          },
+          {
+            "word": "EVERY",
+            "startSec": 46.81,
+            "endSec": 47.23
+          },
+          {
+            "word": "PARENT",
+            "startSec": 47.27,
+            "endSec": 47.77
+          },
+          {
+            "word": "LISTENING:",
+            "startSec": 47.81,
+            "endSec": 48.7
+          },
+          {
+            "word": "PLEASE",
+            "startSec": 48.78,
+            "endSec": 49.28
+          },
+          {
+            "word": "NEVER",
+            "startSec": 49.33,
+            "endSec": 49.75
+          },
+          {
+            "word": "LEAVE",
+            "startSec": 49.78,
+            "endSec": 50.2
+          },
+          {
+            "word": "HOT",
+            "startSec": 50.24,
+            "endSec": 50.49
+          },
+          {
+            "word": "COALS",
+            "startSec": 50.51,
+            "endSec": 50.93
+          },
+          {
+            "word": "OR",
+            "startSec": 50.97,
+            "endSec": 51.13
+          },
+          {
+            "word": "DANGEROUS",
+            "startSec": 51.15,
+            "endSec": 51.9
+          },
+          {
+            "word": "ITEMS",
+            "startSec": 51.97,
+            "endSec": 52.39
+          },
+          {
+            "word": "NEAR",
+            "startSec": 52.43,
+            "endSec": 52.76
+          },
+          {
+            "word": "CHILDREN.",
+            "startSec": 52.79,
+            "endSec": 53.73
+          },
+          {
+            "word": "ONE",
+            "startSec": 53.81,
+            "endSec": 54.06
+          },
+          {
+            "word": "SINGLE",
+            "startSec": 54.08,
+            "endSec": 54.59
+          },
+          {
+            "word": "SECOND",
+            "startSec": 54.63,
+            "endSec": 55.13
+          },
+          {
+            "word": "CAN",
+            "startSec": 55.18,
+            "endSec": 55.43
+          },
+          {
+            "word": "CHANGE",
+            "startSec": 55.45,
+            "endSec": 55.95
+          },
+          {
+            "word": "YOUR",
+            "startSec": 56,
+            "endSec": 56.33
+          },
+          {
+            "word": "FAMILY",
+            "startSec": 56.36,
+            "endSec": 56.87
+          },
+          {
+            "word": "FOREVER.",
+            "startSec": 56.91,
+            "endSec": 57.77
+          }
+        ]
+      }
+    }
+  }
+}

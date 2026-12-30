@@ -1,0 +1,369 @@
+{
+  "id": "ai-promo",
+  "title": "Automate Your Viral Shorts",
+  "topic": "LoopReel Studio Official True AI Video Promo (tryloopreel.com)",
+  "durationSec": 24,
+  "fileSizeMb": 3.9,
+  "videoUrl": "/assets/promo/loopreel_promo_final.mp4",
+  "coverUrl": "/assets/promo/loopreel_promo_cover.jpg",
+  "voiceoverUrl": "/assets/promo/loopreel_promo_voiceover.mp3",
+  "job": {
+    "jobId": "loopreel_promo_ai",
+    "title": "Automate Your Viral Shorts",
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "scenes": [
+      {
+        "id": "promo_s1",
+        "index": 0,
+        "startSec": 0,
+        "endSec": 8,
+        "durationSec": 8,
+        "script": "Still spending four hours editing one Short? Watch what one click does in LoopReel Studio.",
+        "prompt": "Ultra-cinematic dark gold creator studio at night, a sleek floating vertical smartphone hovering above a glass desk radiating glowing golden cinema film frames and warm amber light particles, smooth slow push-in dolly camera motion, commercial product cinematography, shallow depth of field",
+        "mediaType": "image",
+        "mediaUrl": "/assets/promo/loopreel_promo_scene_1.jpg",
+        "cameraMotion": "slow-zoom-in",
+        "transition": "fade",
+        "overlay": "none"
+      },
+      {
+        "id": "promo_s2",
+        "index": 1,
+        "startSec": 8,
+        "endSec": 16,
+        "durationSec": 8,
+        "script": "Type any idea and it writes the script, animates real AI video scenes, records a studio voiceover, and burns viral captions automatically.",
+        "prompt": "Dramatic living holographic movie worlds bursting dynamically out of a glowing vertical smartphone screen into the air: a stormy ancient galleon on glowing waves morphing into a neon cyberpunk rain alley and a warm golden floating lantern, sweeping cinematic orbit camera, rich atmospheric depth and sparks",
+        "mediaType": "image",
+        "mediaUrl": "/assets/promo/loopreel_promo_scene_2.jpg",
+        "cameraMotion": "pan-right",
+        "transition": "fade",
+        "overlay": "none"
+      },
+      {
+        "id": "promo_s3",
+        "index": 2,
+        "startSec": 16,
+        "endSec": 24,
+        "durationSec": 8,
+        "script": "One tap auto-posts daily to YouTube, Instagram, and TikTok while you sleep. Try it today at bit dot L Y slash LoopReel — link in bio!",
+        "prompt": "Confident young filmmaker smiling warmly in a luxury moody amber-lit studio as glowing golden streams of light and abstract rising play shapes soar upward behind them in smooth slow motion, triumphant cinematic camera glide, warm rim light, crisp 8K commercial film look",
+        "mediaType": "image",
+        "mediaUrl": "/assets/promo/loopreel_promo_scene_3.jpg",
+        "cameraMotion": "slow-zoom-out",
+        "transition": "fade",
+        "overlay": "none"
+      }
+    ],
+    "audio": {
+      "voiceoverUrl": "/assets/promo/loopreel_promo_voiceover.mp3",
+      "voiceoverVolume": 1,
+      "backgroundMusicUrl": "",
+      "musicVolume": 0.12
+    },
+    "captions": {
+      "enabled": true,
+      "style": "hormozi-bold",
+      "highlightColor": "#FACC15",
+      "fontSize": 64,
+      "position": "top",
+      "words": [
+        {
+          "word": "STILL",
+          "startSec": 0.12,
+          "endSec": 0.47
+        },
+        {
+          "word": "SPENDING",
+          "startSec": 0.5,
+          "endSec": 1.06
+        },
+        {
+          "word": "FOUR",
+          "startSec": 1.11,
+          "endSec": 1.39
+        },
+        {
+          "word": "HOURS",
+          "startSec": 1.42,
+          "endSec": 1.77
+        },
+        {
+          "word": "EDITING",
+          "startSec": 1.8,
+          "endSec": 2.29
+        },
+        {
+          "word": "ONE",
+          "startSec": 2.33,
+          "endSec": 2.54
+        },
+        {
+          "word": "SHORT?",
+          "startSec": 2.56,
+          "endSec": 3.13
+        },
+        {
+          "word": "WATCH",
+          "startSec": 3.18,
+          "endSec": 3.53
+        },
+        {
+          "word": "WHAT",
+          "startSec": 3.56,
+          "endSec": 3.85
+        },
+        {
+          "word": "ONE",
+          "startSec": 3.87,
+          "endSec": 4.08
+        },
+        {
+          "word": "CLICK",
+          "startSec": 4.1,
+          "endSec": 4.45
+        },
+        {
+          "word": "DOES",
+          "startSec": 4.48,
+          "endSec": 4.76
+        },
+        {
+          "word": "IN",
+          "startSec": 4.78,
+          "endSec": 4.92
+        },
+        {
+          "word": "LOOPREEL",
+          "startSec": 4.94,
+          "endSec": 5.5
+        },
+        {
+          "word": "STUDIO.",
+          "startSec": 5.55,
+          "endSec": 6.19
+        },
+        {
+          "word": "TYPE",
+          "startSec": 6.25,
+          "endSec": 6.53
+        },
+        {
+          "word": "ANY",
+          "startSec": 6.55,
+          "endSec": 6.76
+        },
+        {
+          "word": "IDEA",
+          "startSec": 6.78,
+          "endSec": 7.06
+        },
+        {
+          "word": "AND",
+          "startSec": 7.09,
+          "endSec": 7.3
+        },
+        {
+          "word": "IT",
+          "startSec": 7.31,
+          "endSec": 7.45
+        },
+        {
+          "word": "WRITES",
+          "startSec": 7.47,
+          "endSec": 7.89
+        },
+        {
+          "word": "THE",
+          "startSec": 7.92,
+          "endSec": 8.13
+        },
+        {
+          "word": "SCRIPT,",
+          "startSec": 8.15,
+          "endSec": 8.69
+        },
+        {
+          "word": "ANIMATES",
+          "startSec": 8.73,
+          "endSec": 9.29
+        },
+        {
+          "word": "REAL",
+          "startSec": 9.34,
+          "endSec": 9.62
+        },
+        {
+          "word": "AI",
+          "startSec": 9.65,
+          "endSec": 9.79
+        },
+        {
+          "word": "VIDEO",
+          "startSec": 9.8,
+          "endSec": 10.15
+        },
+        {
+          "word": "SCENES,",
+          "startSec": 10.18,
+          "endSec": 10.71
+        },
+        {
+          "word": "RECORDS",
+          "startSec": 10.76,
+          "endSec": 11.25
+        },
+        {
+          "word": "A",
+          "startSec": 11.29,
+          "endSec": 11.43
+        },
+        {
+          "word": "STUDIO",
+          "startSec": 11.45,
+          "endSec": 11.87
+        },
+        {
+          "word": "VOICEOVER,",
+          "startSec": 11.9,
+          "endSec": 12.65
+        },
+        {
+          "word": "AND",
+          "startSec": 12.71,
+          "endSec": 12.92
+        },
+        {
+          "word": "BURNS",
+          "startSec": 12.94,
+          "endSec": 13.29
+        },
+        {
+          "word": "VIRAL",
+          "startSec": 13.32,
+          "endSec": 13.67
+        },
+        {
+          "word": "CAPTIONS",
+          "startSec": 13.7,
+          "endSec": 14.26
+        },
+        {
+          "word": "AUTOMATICALLY.",
+          "startSec": 14.31,
+          "endSec": 15.45
+        },
+        {
+          "word": "ONE",
+          "startSec": 15.55,
+          "endSec": 15.76
+        },
+        {
+          "word": "TAP",
+          "startSec": 15.77,
+          "endSec": 15.98
+        },
+        {
+          "word": "AUTO-POSTS",
+          "startSec": 16,
+          "endSec": 16.63
+        },
+        {
+          "word": "DAILY",
+          "startSec": 16.69,
+          "endSec": 17.04
+        },
+        {
+          "word": "TO",
+          "startSec": 17.07,
+          "endSec": 17.21
+        },
+        {
+          "word": "YOUTUBE,",
+          "startSec": 17.22,
+          "endSec": 17.83
+        },
+        {
+          "word": "INSTAGRAM,",
+          "startSec": 17.88,
+          "endSec": 18.62
+        },
+        {
+          "word": "AND",
+          "startSec": 18.69,
+          "endSec": 18.9
+        },
+        {
+          "word": "TIKTOK",
+          "startSec": 18.91,
+          "endSec": 19.34
+        },
+        {
+          "word": "WHILE",
+          "startSec": 19.37,
+          "endSec": 19.72
+        },
+        {
+          "word": "YOU",
+          "startSec": 19.75,
+          "endSec": 19.96
+        },
+        {
+          "word": "SLEEP.",
+          "startSec": 19.98,
+          "endSec": 20.56
+        },
+        {
+          "word": "TRY",
+          "startSec": 20.61,
+          "endSec": 20.82
+        },
+        {
+          "word": "IT",
+          "startSec": 20.84,
+          "endSec": 20.98
+        },
+        {
+          "word": "TODAY",
+          "startSec": 20.99,
+          "endSec": 21.34
+        },
+        {
+          "word": "AT",
+          "startSec": 21.37,
+          "endSec": 21.51
+        },
+        {
+          "word": "TRYLOOPREEL.COM",
+          "startSec": 21.52,
+          "endSec": 23.15
+        },
+        {
+          "word": "LINK",
+          "startSec": 23.18,
+          "endSec": 23.45
+        },
+        {
+          "word": "IN",
+          "startSec": 23.46,
+          "endSec": 23.65
+        },
+        {
+          "word": "BIO!",
+          "startSec": 23.66,
+          "endSec": 24
+        }
+      ]
+    },
+    "hashtags": [
+      "#shorts",
+      "#aivideo",
+      "#loopreel",
+      "#contentcreator",
+      "#automation"
+    ]
+  }
+}

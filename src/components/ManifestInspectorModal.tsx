@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RenderJob } from '../types/renderManifest';
 import { Check, Copy, Download, FileJson, Sparkles, X } from 'lucide-react';
+import { copyTextToClipboard } from '../utils/clipboard';
 
 interface ManifestInspectorModalProps {
   job: RenderJob;
@@ -21,10 +22,12 @@ export const ManifestInspectorModal: React.FC<ManifestInspectorModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(JSON.stringify(job, null, 2));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    const ok = await copyTextToClipboard(JSON.stringify(job, null, 2));
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const handleApply = () => {

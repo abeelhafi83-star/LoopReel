@@ -1,0 +1,576 @@
+{
+  "success": true,
+  "showcase": {
+    "id": "promo",
+    "title": "HOW TO AUTOMATE YOUR SHORTS",
+    "topic": "Animated presenter explaining how LoopReel AI puts video creation on autopilot, guiding clients to subscribe via link in bio at @the1storyteller4you.",
+    "durationSec": 37.85,
+    "fileSizeMb": 11.07,
+    "videoUrl": "/api/renders/lr_animated_presenter_mxwt4she.mp4",
+    "coverUrl": "/api/renders/lr_animated_presenter_mxwt4she_cover.jpg",
+    "voiceoverUrl": "/api/renders/vo_presenter_new.wav",
+    "job": {
+      "jobId": "lr_animated_presenter",
+      "title": "HOW TO AUTOMATE YOUR SHORTS",
+      "description": "Hey creators! Stop spending hours stuck editing short videos. With our studio, creating viral content is 100 percent automated. All you do is pick your story to",
+      "hashtags": [
+        "#CreatorTips",
+        "#VideoAutomation",
+        "#YouTubeShorts",
+        "#TikTokGrowth",
+        "#the1storyteller4you",
+        "#shorts"
+      ],
+      "visualStylePreset": "3D Animated Feature",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scenes": [
+        {
+          "id": "sc-pres-1",
+          "durationSec": 6.35,
+          "transition": "cut",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/presenter_scene_1.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "light-leaks",
+          "promptNotes": "Charismatic 3D animated presenter welcoming viewers and introducing automation studio"
+        },
+        {
+          "id": "sc-pres-2",
+          "durationSec": 6.3,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/presenter_scene_2.jpg",
+          "cameraMotion": "slow-zoom-out",
+          "overlay": "light-leaks",
+          "promptNotes": "Presenter pointing enthusiastically at floating holographic smartphone with 1-click create button"
+        },
+        {
+          "id": "sc-pres-3",
+          "durationSec": 6.3,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/presenter_scene_3.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "dust",
+          "promptNotes": "Presenter demonstrating as floating video scenes and audio waveforms dance in mid-air"
+        },
+        {
+          "id": "sc-pres-4",
+          "durationSec": 6.3,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/presenter_scene_4.jpg",
+          "cameraMotion": "slow-zoom-out",
+          "overlay": "light-leaks",
+          "promptNotes": "Presenter holding phone with glowing TikTok, YouTube, and Instagram auto-post icons"
+        },
+        {
+          "id": "sc-pres-5",
+          "durationSec": 6.3,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/presenter_scene_5.jpg",
+          "cameraMotion": "slow-zoom-in",
+          "overlay": "light-leaks",
+          "promptNotes": "Presenter smiling warmly and pointing downward directly at the link in bio"
+        },
+        {
+          "id": "sc-pres-6",
+          "durationSec": 6.3,
+          "transition": "crossfade",
+          "mediaType": "image",
+          "mediaUrl": "/api/renders/presenter_scene_6.jpg",
+          "cameraMotion": "slow-zoom-out",
+          "overlay": "light-leaks",
+          "promptNotes": "Presenter giving confident thumbs up beside glowing START NOW badge"
+        }
+      ],
+      "audio": {
+        "voiceoverUrl": "/api/renders/vo_presenter_new.wav",
+        "backgroundMusicUrl": "https://cdn.freesound.org/previews/612/612610_5674468-lq.mp3",
+        "musicVolume": 0.08
+      },
+      "captions": {
+        "enabled": true,
+        "style": "hormozi-bold",
+        "position": "bottom",
+        "fontSize": 62,
+        "highlightColor": "#FACC15",
+        "words": [
+          {
+            "word": "HEY",
+            "startSec": 0.12,
+            "endSec": 0.33
+          },
+          {
+            "word": "CREATORS!",
+            "startSec": 0.34,
+            "endSec": 1.12
+          },
+          {
+            "word": "STOP",
+            "startSec": 1.18,
+            "endSec": 1.46
+          },
+          {
+            "word": "SPENDING",
+            "startSec": 1.48,
+            "endSec": 2.03
+          },
+          {
+            "word": "HOURS",
+            "startSec": 2.08,
+            "endSec": 2.43
+          },
+          {
+            "word": "STUCK",
+            "startSec": 2.46,
+            "endSec": 2.8
+          },
+          {
+            "word": "EDITING",
+            "startSec": 2.83,
+            "endSec": 3.31
+          },
+          {
+            "word": "SHORT",
+            "startSec": 3.35,
+            "endSec": 3.7
+          },
+          {
+            "word": "VIDEOS.",
+            "startSec": 3.73,
+            "endSec": 4.36
+          },
+          {
+            "word": "WITH",
+            "startSec": 4.42,
+            "endSec": 4.69
+          },
+          {
+            "word": "OUR",
+            "startSec": 4.72,
+            "endSec": 4.92
+          },
+          {
+            "word": "STUDIO,",
+            "startSec": 4.94,
+            "endSec": 5.47
+          },
+          {
+            "word": "CREATING",
+            "startSec": 5.51,
+            "endSec": 6.06
+          },
+          {
+            "word": "VIRAL",
+            "startSec": 6.11,
+            "endSec": 6.45
+          },
+          {
+            "word": "CONTENT",
+            "startSec": 6.48,
+            "endSec": 6.97
+          },
+          {
+            "word": "IS",
+            "startSec": 7.01,
+            "endSec": 7.15
+          },
+          {
+            "word": "100",
+            "startSec": 7.16,
+            "endSec": 7.36
+          },
+          {
+            "word": "PERCENT",
+            "startSec": 7.38,
+            "endSec": 7.86
+          },
+          {
+            "word": "AUTOMATED.",
+            "startSec": 7.91,
+            "endSec": 8.75
+          },
+          {
+            "word": "ALL",
+            "startSec": 8.82,
+            "endSec": 9.03
+          },
+          {
+            "word": "YOU",
+            "startSec": 9.04,
+            "endSec": 9.25
+          },
+          {
+            "word": "DO",
+            "startSec": 9.27,
+            "endSec": 9.41
+          },
+          {
+            "word": "IS",
+            "startSec": 9.42,
+            "endSec": 9.56
+          },
+          {
+            "word": "PICK",
+            "startSec": 9.57,
+            "endSec": 9.84
+          },
+          {
+            "word": "YOUR",
+            "startSec": 9.87,
+            "endSec": 10.14
+          },
+          {
+            "word": "STORY",
+            "startSec": 10.17,
+            "endSec": 10.51
+          },
+          {
+            "word": "TOPIC,",
+            "startSec": 10.54,
+            "endSec": 11
+          },
+          {
+            "word": "AND",
+            "startSec": 11.04,
+            "endSec": 11.24
+          },
+          {
+            "word": "WITH",
+            "startSec": 11.26,
+            "endSec": 11.54
+          },
+          {
+            "word": "ONE",
+            "startSec": 11.56,
+            "endSec": 11.77
+          },
+          {
+            "word": "SINGLE",
+            "startSec": 11.78,
+            "endSec": 12.2
+          },
+          {
+            "word": "TAP,",
+            "startSec": 12.23,
+            "endSec": 12.55
+          },
+          {
+            "word": "OUR",
+            "startSec": 12.58,
+            "endSec": 12.79
+          },
+          {
+            "word": "AI",
+            "startSec": 12.8,
+            "endSec": 12.94
+          },
+          {
+            "word": "WRITES",
+            "startSec": 12.95,
+            "endSec": 13.37
+          },
+          {
+            "word": "AN",
+            "startSec": 13.4,
+            "endSec": 13.54
+          },
+          {
+            "word": "EMOTIONAL",
+            "startSec": 13.55,
+            "endSec": 14.17
+          },
+          {
+            "word": "HOOK,",
+            "startSec": 14.23,
+            "endSec": 14.61
+          },
+          {
+            "word": "GENERATES",
+            "startSec": 14.64,
+            "endSec": 15.26
+          },
+          {
+            "word": "STUNNING",
+            "startSec": 15.32,
+            "endSec": 15.87
+          },
+          {
+            "word": "CINEMATIC",
+            "startSec": 15.92,
+            "endSec": 16.54
+          },
+          {
+            "word": "VISUALS,",
+            "startSec": 16.59,
+            "endSec": 17.18
+          },
+          {
+            "word": "ADDS",
+            "startSec": 17.24,
+            "endSec": 17.51
+          },
+          {
+            "word": "STUDIO",
+            "startSec": 17.53,
+            "endSec": 17.95
+          },
+          {
+            "word": "VOICEOVERS,",
+            "startSec": 17.98,
+            "endSec": 18.78
+          },
+          {
+            "word": "AND",
+            "startSec": 18.85,
+            "endSec": 19.06
+          },
+          {
+            "word": "SYNCS",
+            "startSec": 19.08,
+            "endSec": 19.42
+          },
+          {
+            "word": "BOLD",
+            "startSec": 19.45,
+            "endSec": 19.73
+          },
+          {
+            "word": "KINETIC",
+            "startSec": 19.75,
+            "endSec": 20.23
+          },
+          {
+            "word": "SUBTITLES.",
+            "startSec": 20.28,
+            "endSec": 21.12
+          },
+          {
+            "word": "BEST",
+            "startSec": 21.19,
+            "endSec": 21.46
+          },
+          {
+            "word": "OF",
+            "startSec": 21.49,
+            "endSec": 21.63
+          },
+          {
+            "word": "ALL,",
+            "startSec": 21.64,
+            "endSec": 21.95
+          },
+          {
+            "word": "IT",
+            "startSec": 21.98,
+            "endSec": 22.12
+          },
+          {
+            "word": "AUTO-PUBLISHES",
+            "startSec": 22.13,
+            "endSec": 23.03
+          },
+          {
+            "word": "DIRECTLY",
+            "startSec": 23.11,
+            "endSec": 23.66
+          },
+          {
+            "word": "TO",
+            "startSec": 23.7,
+            "endSec": 23.84
+          },
+          {
+            "word": "TIKTOK,",
+            "startSec": 23.85,
+            "endSec": 24.38
+          },
+          {
+            "word": "INSTAGRAM,",
+            "startSec": 24.42,
+            "endSec": 25.15
+          },
+          {
+            "word": "AND",
+            "startSec": 25.22,
+            "endSec": 25.42
+          },
+          {
+            "word": "YOUTUBE",
+            "startSec": 25.44,
+            "endSec": 25.92
+          },
+          {
+            "word": "SHORTS",
+            "startSec": 25.97,
+            "endSec": 26.38
+          },
+          {
+            "word": "EVERY",
+            "startSec": 26.41,
+            "endSec": 26.76
+          },
+          {
+            "word": "SINGLE",
+            "startSec": 26.79,
+            "endSec": 27.2
+          },
+          {
+            "word": "DAY.",
+            "startSec": 27.24,
+            "endSec": 27.67
+          },
+          {
+            "word": "STOP",
+            "startSec": 27.7,
+            "endSec": 27.98
+          },
+          {
+            "word": "GRINDING",
+            "startSec": 28,
+            "endSec": 28.55
+          },
+          {
+            "word": "AND",
+            "startSec": 28.6,
+            "endSec": 28.81
+          },
+          {
+            "word": "PUT",
+            "startSec": 28.83,
+            "endSec": 29.03
+          },
+          {
+            "word": "YOUR",
+            "startSec": 29.05,
+            "endSec": 29.33
+          },
+          {
+            "word": "CHANNEL",
+            "startSec": 29.35,
+            "endSec": 29.83
+          },
+          {
+            "word": "ON",
+            "startSec": 29.87,
+            "endSec": 30.01
+          },
+          {
+            "word": "AUTOPILOT.",
+            "startSec": 30.02,
+            "endSec": 30.86
+          },
+          {
+            "word": "CLICK",
+            "startSec": 30.94,
+            "endSec": 31.28
+          },
+          {
+            "word": "THE",
+            "startSec": 31.31,
+            "endSec": 31.52
+          },
+          {
+            "word": "LINK",
+            "startSec": 31.54,
+            "endSec": 31.81
+          },
+          {
+            "word": "RIGHT",
+            "startSec": 31.84,
+            "endSec": 32.18
+          },
+          {
+            "word": "DOWN",
+            "startSec": 32.21,
+            "endSec": 32.49
+          },
+          {
+            "word": "IN",
+            "startSec": 32.51,
+            "endSec": 32.65
+          },
+          {
+            "word": "OUR",
+            "startSec": 32.66,
+            "endSec": 32.87
+          },
+          {
+            "word": "BIO",
+            "startSec": 32.88,
+            "endSec": 33.09
+          },
+          {
+            "word": "AT",
+            "startSec": 33.11,
+            "endSec": 33.25
+          },
+          {
+            "word": "THE",
+            "startSec": 33.26,
+            "endSec": 33.46
+          },
+          {
+            "word": "1",
+            "startSec": 33.48,
+            "endSec": 33.62
+          },
+          {
+            "word": "STORYTELLER",
+            "startSec": 33.63,
+            "endSec": 34.39
+          },
+          {
+            "word": "4",
+            "startSec": 34.46,
+            "endSec": 34.59
+          },
+          {
+            "word": "YOU",
+            "startSec": 34.61,
+            "endSec": 34.81
+          },
+          {
+            "word": "TO",
+            "startSec": 34.83,
+            "endSec": 34.97
+          },
+          {
+            "word": "SUBSCRIBE",
+            "startSec": 34.98,
+            "endSec": 35.6
+          },
+          {
+            "word": "AND",
+            "startSec": 35.65,
+            "endSec": 35.86
+          },
+          {
+            "word": "START",
+            "startSec": 35.88,
+            "endSec": 36.22
+          },
+          {
+            "word": "CREATING",
+            "startSec": 36.25,
+            "endSec": 36.8
+          },
+          {
+            "word": "RIGHT",
+            "startSec": 36.85,
+            "endSec": 37.2
+          },
+          {
+            "word": "NOW!",
+            "startSec": 37.23,
+            "endSec": 37.65
+          }
+        ]
+      }
+    }
+  }
+}
